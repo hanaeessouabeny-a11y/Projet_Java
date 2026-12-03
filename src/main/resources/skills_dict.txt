@@ -1,0 +1,25 @@
+﻿Java
+Spring Boot
+Python
+SQL
+MySQL
+PostgreSQL
+React
+Angular
+JavaScript
+TypeScript
+HTML
+CSS
+Docker
+Kubernetes
+Git
+Linux
+Machine Learning
+Deep Learning
+NLP
+Power BI
+Excel
+C++
+C#
+PHP
+Laravel
