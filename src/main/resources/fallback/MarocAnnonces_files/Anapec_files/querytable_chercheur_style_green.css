@@ -1,0 +1,61 @@
+/* tables */
+table.tablesorter {
+	font-family:arial;
+	background-color: #CDCDCD;
+	margin:10px 0pt 15px;
+	font-size: 8pt;
+	width: 100%;
+	text-align: left;
+	margin-top: 2%;
+}
+table.tablesorter a{
+	color: #858383;
+}
+table.tablesorter a:hover{
+	color: #463F32;
+}
+table.tablesorter thead tr th, table.tablesorter tfoot tr th {
+	background: none repeat scroll 0 0 #b2c15c;
+	color:#FFF;
+	width: 140px;
+	font-size: 8pt;
+	padding: 8px 0;
+	text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+}
+table.tablesorter thead tr .header {
+	background-image: url(../img/bg.gif);
+	background-repeat: no-repeat;
+	background-position: center right;
+	cursor: pointer;
+	border: none;
+	
+}
+table.tablesorter tbody td {
+	background: url("../../img/img_new/bg-repeat-ligne2-entreprise.png");
+	color: #858383;
+	padding: 4px;
+	background-color: #FEFEFE;
+	vertical-align: top;
+	font-weight: bold;
+	text-align: center;
+	width: 140px;
+}
+table.tablesorter tbody tr.odd td {
+	background:#E9F0C6 !important;
+	color: #858383;
+	font-weight: bold;
+	text-align: center;
+	width: 140px;
+}
+table.tablesorter thead tr .headerSortUp {
+	background-image: url(../img/asc.gif);
+}
+table.tablesorter thead tr .headerSortDown {
+	background-image: url(../img/desc.gif);
+}
+table.tablesorter thead tr .headerSortDown, table.tablesorter thead tr .headerSortUp {
+background-color: #9db22b;
+}

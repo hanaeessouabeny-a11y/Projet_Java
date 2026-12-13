@@ -1,0 +1,2 @@
+function affiche(menu, nav) {document.getElementById(menu).style.display = 'block';document.getElementById(nav).className = nav+"_on";}
+function cache(menu, nav) {document.getElementById(menu).style.display = 'none';document.getElementById(nav).className = " ";}

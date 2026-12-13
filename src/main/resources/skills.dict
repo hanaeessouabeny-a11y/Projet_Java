@@ -1,0 +1,91 @@
+﻿# ==========================================
+# DICTIONNAIRE MULTI-DOMAINES (skills.dict)
+# Format : mot_cle_recherche=Nom Normalise
+# ==========================================
+
+# --- 1. INFORMATIQUE, DEV & DATA (IT) ---
+java=Java
+python=Python
+javascript=JavaScript
+typescript=TypeScript
+php=PHP
+c#=C#
+c++=C++
+kotlin=Kotlin
+swift=Swift
+spring boot=Spring Boot
+spring=Spring
+angular=Angular
+react=React
+vue.js=Vue.js
+node.js=Node.js
+laravel=Laravel
+.net=.NET
+flutter=Flutter
+android=Android
+sql=SQL
+mysql=MySQL
+postgresql=PostgreSQL
+mongodb=MongoDB
+oracle=Oracle
+docker=Docker
+kubernetes=Kubernetes
+aws=AWS
+azure=Azure
+linux=Linux
+git=Git
+jenkins=Jenkins
+machine learning=Machine Learning
+deep learning=Deep Learning
+tensorflow=TensorFlow
+scikit-learn=Scikit-learn
+power bi=Power BI
+big data=Big Data
+rest api=REST API
+cybersécurité=Cybersécurité
+réseaux=Réseaux
+
+# --- 2. AUDIT, COMPTABILITE & FINANCE ---
+audit=Audit
+audit interne=Audit Interne
+audit financier=Audit Financier
+comptabilité=Comptabilité
+contrôle de gestion=Contrôle de Gestion
+fiscalité=Fiscalité
+analyse financière=Analyse Financière
+trésorerie=Trésorerie
+ifrs=Normes IFRS
+sage=Sage
+sap=SAP
+excel=Excel
+
+# --- 3. COMMERCE, VENTE & MARKETING ---
+prospection=Prospection
+négociation=Négociation
+vente=Techniques de Vente
+b2b=Vente B2B
+b2c=Vente B2C
+crm=CRM
+relation client=Relation Client
+marketing digital=Marketing Digital
+seo=SEO
+e-commerce=E-commerce
+
+# --- 4. GESTION, MANAGEMENT & RH ---
+gestion de projet=Gestion de Projet
+management=Management
+recrutement=Recrutement
+paie=Gestion de la Paie
+ressources humaines=Ressources Humaines
+logistique=Logistique
+supply chain=Supply Chain
+erp=ERP
+agile=Méthode Agile
+scrum=Scrum
+anglais=Anglais
+
+software engineer=Génie Logiciel
+développeur=Développement Logiciel
+administratif=Gestion Administrative
+commercial=Action Commerciale
+comptable=Comptabilité

@@ -1,0 +1,99 @@
+/*!
+ * media-devices.css -http://rekrute.com
+ * Copyright (c) 2020 ReKrute
+ */
+
+
+/* portrait e-readers (Nook/Kindle), smaller tablets @ 600 or @ 640 wide. */
+
+@media (max-width: 600px) {
+    .sortby-sec {
+        float: left;
+        margin-top: 1px !important;
+        width: 100%;
+        display: grid;
+    }
+    .sortby-sec a {
+        margin: 5px 0px !important;
+    }
+    .rek-list-thumb {
+        display: inline-flex;
+        position: absolute;
+        width: 89%;
+        /*background-color: rgb(228, 228, 228);*/
+        border-radius: 5px;
+    }
+	.rek-list-thumb a:nth-child(1) {
+        margin-top: 15px !important;
+    }
+    .rek-pstn {
+        padding-top: 30%;
+    }
+    .rek-list-info {
+        padding-top: 30%;
+    }
+	.top-rekruteurs-logo{
+        width: 170px;
+    }
+	.rek-list-thumb > a {
+	z-index:900 !important;
+}
+.rek-list-thumb > a img {
+    width: 90px;
+    padding: 0 !important;
+    margin-top: 0px !important;
+    max-height: 60px;
+}
+#menu-item {
+    display: none;
+}
+.nlogue{
+    display: none;
+}
+#logo {
+    margin: 5px 22px;
+}
+.navbar-toggle-rek {
+    display: inline !important;
+}
+}
+
+@media (max-width:980px) {
+    #menu-item {
+        display: none;
+    }
+    .nlogue {
+        display: none;
+    }
+    #logo {
+        margin: 5px 22px;
+    }
+    .navbar-toggle-rek {
+        display: inline !important;
+    }
+}
+
+@media (max-width:1230px) {
+    #menu-item {
+        display: none;
+    }
+    .nlogue {
+        display: none;
+    }
+    #logo {
+        margin: 5px 22px;
+    }
+    .navbar-toggle-rek {
+        display: inline !important;
+    }
+	
+		.class15ansMob{
+   
+    display: none !important;
+}
+
+.classOnlyforMob{
+   
+    display: initial !important;
+}
+}

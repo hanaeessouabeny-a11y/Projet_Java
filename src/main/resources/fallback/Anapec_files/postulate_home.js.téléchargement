@@ -1,0 +1,40 @@
+$(document)
+		.ready(
+				function() {
+
+					var validator = $("#FormPostule")
+							.validate(
+									{
+
+										rules : {
+
+											"ref" : {
+												minlength : 14,
+												required : true
+											}
+										},
+										messages : {
+											"ref" : {
+												required : "Veuillez entrer la reférence de l'offre",
+												minlength : "La reférence de l\'offre doit comporter aux moins 14 caract&egrave;res"
+											}
+										},
+										errorPlacement : function(error,
+												element) {
+											if (element.is(":radio"))
+												error.appendTo(element.parent()
+														.next().next());
+											else if (element.is(":checkbox"))
+												error.appendTo(element.next());
+											else
+												error.appendTo(element.parent()
+														.parent());
+										},
+										success : function(label) {
+											// set &nbsp; as text for IE
+											label.html("&nbsp;").addClass(
+													"checked");
+										}
+									});
+
+				});

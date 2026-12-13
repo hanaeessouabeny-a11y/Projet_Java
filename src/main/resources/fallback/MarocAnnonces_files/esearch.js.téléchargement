@@ -1,0 +1,112 @@
+jQuery(function() {
+    jQuery('form.advsearch').each(function(id) {
+    	var fid = '#' + this.id;
+    	jQuery(fid + ' select').change(function() {
+    		
+			if(jQuery(this).attr("id") == "select-cat")
+			{
+				jQuery(fid + ' .kw').val('');
+				jQuery(fid + ' .ajax-fields').html('');
+				jQuery(fid + ' #psort').attr('checked', false);
+			}
+			if(jQuery(this).attr("id") == "select-marque")
+			{
+				jQuery(fid + ' #select-modele').val('');
+			}
+			
+			jQuery(this).closest('form').trigger('submit');
+    	});
+    	
+        /*
+        jQuery(fid + ' #select-cat').change(function() {
+            jQuery(fid + ' .ajax-fields').html('');
+            jQuery(fid + ' .ajax-fields').addClass('esearch-loading');
+            jQuery.ajax({
+                "url": "/maroc/loadfields",
+                "type": "post",
+                "data": {"cat": jQuery(this).val()},
+                "success": function (data) {
+                    jQuery(fid + ' .ajax-fields').removeClass('esearch-loading');
+                    jQuery(fid + ' .ajax-fields').html(data);
+                }
+            });
+        })
+
+        jQuery(fid + ' #select-ville').change(function() {
+            jQuery(fid + ' .ajax-quartiers').html('');
+            jQuery(fid + ' .ajax-quartiers').addClass('esearch-loading');
+            jQuery.ajax({
+            	
+                "url": "/maroc/quartiers",
+                "type": "post",
+                "data": {"city": jQuery(this).val(), "cat": jQuery("#select-cat :selected").val()},
+                "success": function (data) {
+                    jQuery(fid + ' .ajax-quartiers').removeClass('esearch-loading');
+                    jQuery(fid + ' .ajax-quartiers').html(data);
+                }
+            });
+        });*/
+    });
+    
+    
+    jQuery('form.advsearch2').each(function(id) {
+    	var fid = '#' + this.id;
+    	
+        
+        jQuery(fid + ' #select-cat').change(function() {
+            var excat = [304,309,310,311,312,385,353,394];
+            var cid = parseInt(jQuery(this).val());
+            
+        	jQuery(fid + ' .ajax-fields').html('');
+            jQuery(fid + ' .ajax-fields').addClass('esearch-loading');
+
+            if (jQuery.inArray(cid, excat) > -1) {
+				jQuery(fid + ' .search-price').hide();
+				jQuery(fid + ' #psort').attr('checked', false);
+			} else {
+				jQuery(fid + ' .search-price').show();
+			}
+            
+            jQuery.ajax({
+                "url": "/maroc/loadfields",
+                "type": "post",
+                "data": {"cat": jQuery(this).val()},
+                "success": function (data) {
+                    jQuery(fid + ' .ajax-fields').removeClass('esearch-loading');
+                    jQuery(fid + ' .ajax-fields').html(data);
+                }
+            });
+        })
+
+        jQuery(fid + ' #select-ville').change(function() {
+            jQuery(fid + ' .ajax-quartiers').html('');
+            jQuery(fid + ' .ajax-quartiers').addClass('esearch-loading');
+            jQuery.ajax({
+            	
+                "url": "/maroc/quartiers",
+                "type": "post",
+                "data": {"city": jQuery(this).val(), "cat": jQuery("#select-cat :selected").val()},
+                "success": function (data) {
+                    jQuery(fid + ' .ajax-quartiers').removeClass('esearch-loading');
+                    jQuery(fid + ' .ajax-quartiers').html(data);
+                }
+            });
+        });
+    });
+    
+});
+
+function getModels(frm) {
+    var fid = '#' + frm.id;
+    jQuery(fid + ' .models').html('');
+    jQuery(fid + ' .models').addClass('esearch-loading');
+    jQuery.ajax({
+        "url": "/maroc/modeles",
+        "type": "post",
+        "data": {"cat": jQuery(fid + ' #select-cat').val(), "marque": jQuery(fid + ' #select-marque').val()},
+        "success": function (data) {
+            jQuery(fid + ' .models').removeClass('esearch-loading');
+            jQuery(fid + ' .models').html(data);
+        }
+    });
+}

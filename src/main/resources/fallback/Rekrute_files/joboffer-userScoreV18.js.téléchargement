@@ -1,0 +1,469 @@
+$( document ).ready(function() {
+	
+	$('#LINK_USER_JOB_OFFER_INDEX').submit(function() {
+        $('#suggRechResult').html("");
+        $('#suggRechResult').hide();
+    });
+	
+	///////////////recents search/
+	 $("#keywordSearch").click(function() {
+		 
+		var serviceUrl = "rekrute/searchMenu/index";
+		var keyword = $(this).val();
+
+        ajaxReq = $.ajax({
+                url: serviceUrl,
+                type: 'POST',
+                data: {keyword:keyword},
+				/*beforeSend : function() {
+                            if(ajaxReq != 'ToCancelPrevReq' && ajaxReq.readyState < 4) {
+                                ajaxReq.abort();
+                            }
+				},*/
+                success:function(data){
+					 
+					if(data.length > 0){
+						$('#suggRechResult').html(data);
+						$('#suggRechResult').show();
+					}
+                }
+            });
+    });
+	///////////////
+
+    ///////////////////////suggestion
+    var ajaxReq = 'ToCancelPrevReq';
+    var debounceTimer; // Pour gérer le debounce
+    var throttleTimer; // Pour gérer le throttling
+    var userInteracted = false; // Détection d'interaction humaine (souris ou tactile)
+
+// Détection des mouvements de souris (Desktop)
+    document.addEventListener("mousemove", function () {
+        userInteracted = true;
+    });
+
+// Détection des interactions tactiles (Mobile)
+    document.addEventListener("touchstart", function () {
+        userInteracted = true;
+    });
+
+// Fonction principale avec gestion du debounce et du throttling
+    $(document).on("keyup", "input[id^='keywordSearch']", function () {
+        var min_length = 3;
+        var keyword = $(this).val();
+        var serviceUrl = "rekrute/UserJobOffer/suggRechResult/page/job";
+
+        if (!userInteracted) {
+            console.log("Suspicious behavior detected: No human interaction!");
+            $('#suggRechResult').html("<div style='text-align:center; color:red;'>Suspicious behavior detected. Search blocked.</div>");
+            return;
+        }
+
+        if (keyword.length == min_length) {
+            $(".search-job2").addClass("issuggRech");
+        }
+
+
+
+        if (keyword.length >= min_length) {
+            clearTimeout(debounceTimer);
+
+            debounceTimer = setTimeout(function () {
+                if (throttleTimer) return;
+
+                $('#suggRechResult').html("<div style='text-align:center;min-height:120px; width:100%'><img src='https://www.rekrute.com/images/loading-red.gif' style='width:100px; margin-left:50px;padding-top:5px;'></div>");
+                $('#suggRechResult').show();
+
+                ajaxReq = $.ajax({
+                    url: serviceUrl,
+                    type: 'POST',
+                    data: { keyword: keyword },
+                    beforeSend: function () {
+                        if (ajaxReq != 'ToCancelPrevReq' && ajaxReq.readyState < 4) {
+                            ajaxReq.abort(); // Annuler la requête précédente
+                        }
+                    },
+                    success: function (data) {
+                        $('#suggRechResult').html(data);
+                        $('#suggRechResult').show();
+                    },
+                    complete: function () {
+                        throttleTimer = setTimeout(function () {
+                            throttleTimer = null;
+                        }, 2000); // Délai de 1 seconde entre les requêtes
+                    }
+                });
+            }, 1000); // Délai de debounce (300 ms après la dernière frappe)
+        } else {
+            $('#suggRechResult').hide();
+            $(".search-job2").removeClass("issuggRech");
+        }
+    });
+
+    ///////////////////////suggestion
+	
+    $("a").click(function() {
+		
+		var attr = $(this).attr('href');		 
+		 
+		if (typeof attr !== typeof undefined && attr !== false) {
+			var link = $(this).attr('href').split('?')[0];  
+			link = link.replace('/', '');
+			if(link == "offres.html"){
+				$("#preloadDiv").show();
+			}
+		}       
+    });
+    
+    $( "form" ).submit(function( event ) {
+                $("#preloadDiv").show();
+    });
+        
+        
+    // Fonction / région de la recherche classique (#SearchHpBoutonForm) : simple choix, la recherche part au bouton.
+    $( "select" ).not("#SearchHpBoutonForm select").change(function( event ) {
+        $("#preloadDiv").show();
+    });
+    
+    $(':checkbox').click(function() {
+        //$("#preloadDiv").show();
+    }); 
+    
+    $('.faclink').click(function() {
+        //$("#preloadDiv").show();
+    });  
+    
+    $( "a[id^='alertUserAction_']" ).click(function() {
+        if(confirm("Êtes-vous sûr de vouloir supprimer définitivement l'Alerte ? ")){
+            var alerteId = $(this).attr("id").split('alertUserAction_')[1];
+            $("#alertUser_"+alerteId).hide();
+            var alerteId = $(this).attr("id").split('alertUserAction_')[1];
+            $("#alertUser_"+alerteId).hide();
+            var serviceUrl = $('#alertUserUrlRemove_'+alerteId).val();
+
+            $.ajax({
+               url: serviceUrl,
+               type: 'POST',
+               //data: {alerteId:alerteId},
+               success:function(data){
+                       $('#liste_tags_recruiter').html(data);
+                       $('#liste_tags_recruiter').show();
+               }
+            });
+        }
+    }); 
+    
+    
+    $("input:checkbox[id^='userAlert_Email']").click(function() {
+       // if(confirm("Êtes-vous sûr de vouloir supprimer définitivement l'alerte")){
+            if($(this).val() == 'n'){
+                var newvar = "y";
+            }else{
+                var newvar = "n";
+            }
+             var alerteId = $(this).attr("id").split('userAlert_Email')[1];
+            var serviceUrl = $('#RecruiterAlertsDisabled'+alerteId).val();
+            $.ajax({
+                url: serviceUrl,
+                type: 'POST',
+                data: {newvar:newvar},
+                success:function(data){
+                       
+                }
+            });            
+       // }
+    }); 
+	
+	
+	
+   $("#filterdivpositionfacets").on("keyup", function() {
+	    
+        var value = $(this).val().toLowerCase();
+
+        $("#divpositionfacets div").filter(function() {
+			 
+            $(this).toggle($(this).attr("title").toLowerCase().indexOf(value) > -1)
+        }); 
+		
+        /*$("#divpositionfacetsAjax div").filter(function() {
+            $(this).toggle($(this).attr("title").toLowerCase().indexOf(value) > -1)
+        }); */
+		
+    });
+	
+   $("#filterdivsectorfacets").on("keyup", function() {
+	    
+        var value = $(this).val().toLowerCase();
+
+        $("#divsectorfacets div").filter(function() {
+            $(this).toggle($(this).attr("title").toLowerCase().indexOf(value) > -1)
+        }); 
+		
+        /*$("#divpositionfacetsAjax div").filter(function() {
+            $(this).toggle($(this).attr("title").toLowerCase().indexOf(value) > -1)
+        }); */
+		
+    });	
+	
+   $("#filterdivworkExperiencefacets").on("keyup", function() {
+	    
+        var value = $(this).val().toLowerCase();
+
+        $("#divworkExperiencefacets div").filter(function() {
+            $(this).toggle($(this).attr("title").toLowerCase().indexOf(value) > -1)
+        }); 
+    });		
+	
+    $("#filterdivcountryfacets").on("keyup", function() {
+	    
+        var value = $(this).val().toLowerCase();
+
+        $("#listeCountryDiv li").filter(function() {
+			
+            $(this).toggle($(this).attr("title").toLowerCase().indexOf(value) > -1)
+        }); 
+    });	
+
+    $("#filterdivrecruiterfacet").on("keyup", function() {
+	    
+        var value = $(this).val().toLowerCase();
+
+        $("#listeclientsdiv li").filter(function() {
+			 
+            $(this).toggle($(this).attr("title").toLowerCase().indexOf(value) > -1)
+        }); 
+    });	
+
+
+   
+	
+	
+	$(document).on("click", "[id^='addlikebtnsAction']", function() {
+       var jobofferId = $(this).attr('id');
+			
+			var jobofferId = parseFloat(jobofferId.match(/-?(?:\d+(?:\.\d*)?|\.\d+)/)[0]);
+			var addlikebtnsValue = $("#addlikebtnsValue" + jobofferId).val();
+			var addlikebtnsJobofferId = $("#addlikebtnsJobofferId" + jobofferId).val();
+				
+			
+            if(addlikebtnsValue == 'o'){
+                var newvar = "add";
+				$("#addlikebtnsValue" + jobofferId).val('');
+            }else{
+                var newvar = "delete";
+				$("#addlikebtnsValue" + jobofferId).val('o')
+            }
+			
+			 
+			 if(newvar == "add") 	$('#addlikebtnsCo' + addlikebtnsJobofferId).removeClass('fa fa-heart-o').addClass('fa fa-heart');
+			 else 				    $('#addlikebtnsCo' + addlikebtnsJobofferId).removeClass('fa fa-heart').addClass('fa fa-heart-o');
+             
+             
+			
+			var serviceUrl = "rekrute/userJobOffer/likedPage";
+            $.ajax({
+                url: serviceUrl,
+                type: 'POST',
+                data: {newvar:newvar,addlikebtnsJobofferId:addlikebtnsJobofferId},
+                success:function(data){
+					 
+                    $("#addlikebtnsCompteur" + addlikebtnsJobofferId ).text(data);  
+						
+                }
+            });            
+    });
+	
+	$(document).on("click", "[id^='suivreRec']", function() {
+       var recruiterId = $(this).attr('id');
+			
+			var recruiterId = parseFloat(recruiterId.match(/-?(?:\d+(?:\.\d*)?|\.\d+)/)[0]);
+			                   
+            $("#NotsuivreRec" + recruiterId ).show(); 
+			$(this).hide();
+			var serviceUrl = "rekrute/userJobOffer/likedEnteprise";
+            $.ajax({
+                url: serviceUrl,
+                type: 'POST',
+                data: {recruiterId:recruiterId},
+                success:function(data){
+					 
+					$("#recruiter_like" + recruiterId ).text(data);
+					$("#NotsuivreRec" + recruiterId ).attr('aria-label',data);
+                   
+						
+                }
+            });            
+    });
+	
+	$(document).on("click", "[id^='NotsuivreRec']", function() {
+       var recruiterId = $(this).attr('id');
+			
+			var recruiterId = parseFloat(recruiterId.match(/-?(?:\d+(?:\.\d*)?|\.\d+)/)[0]);
+			                   
+            $("#suivreRec" + recruiterId ).show(); 
+			$(this).hide();
+			var serviceUrl = "rekrute/userJobOffer/NotlikedEnteprise";
+            $.ajax({
+                url: serviceUrl,
+                type: 'POST',
+                data: {recruiterId:recruiterId},
+                success:function(data){
+					 
+					$("#recruiter_like" + recruiterId ).text(data); 
+					$("#suivreRec" + recruiterId ).attr('aria-label',data);
+											
+                }
+            });            
+    });	
+	
+	$(document).on("click", "[id^='connecteTolike']", function() {
+        $("#connecter").show(); 
+    });	
+	
+	 // masquez demasquer
+    $(document).on("click", "[id^='MasquerRecruiter']", function() {
+            var recruiterId = $(this).attr('id');
+            var recruiterId = parseFloat(recruiterId.match(/-?(?:\d+(?:\.\d*)?|\.\d+)/)[0]);
+            $('#footerMask').html('');
+            $('#footerMask').hide();
+            $('#MaskpreloadDiv').show();
+			$("#preloadDiv").show();
+            
+            $(this).hide();
+            var serviceUrl = "rekrute/recruitermasked/mask";
+            
+            $.ajax({
+                url: serviceUrl,
+                type: 'POST',
+                data: {recruiterId:recruiterId},
+                success:function(data){
+                    //document.location.href = 'entreprise-masquee.html?rec=' + data;
+					location.reload();
+                }
+            });            
+    });
+    
+    $(document).on("click", "[id^='RemoveMaskRecruiter']", function() {
+            var recruiterId = $(this).attr('id');
+            var recruiterId = parseFloat(recruiterId.match(/-?(?:\d+(?:\.\d*)?|\.\d+)/)[0]);
+            
+            $('#mask' + recruiterId).hide();
+            
+            
+            $(this).hide();
+            var serviceUrl = "rekrute/recruitermasked/removemask";
+            
+            $.ajax({
+                url: serviceUrl,
+                type: 'POST',
+                data: {recruiterId:recruiterId},
+                success:function(data){
+                    //document.location.href = 'entreprise-masquee.html?rec=' + data;
+                }
+            });            
+    });    
+    
+        //
+	
+    
+});
+
+function readTitleFacetsJob(url,facet,divID) {
+	
+	var loadActionCheck =  $("#readTitleFacets" + divID ).val();
+		
+		var elementClick = $("#HrefSearch" + divID);
+		
+		var listeFacet = elementClick.attr('class');
+		 
+		if(listeFacet == "slide-holder ng-scope slide-open"){
+			$("#filter" + divID ).show();
+		}else{
+			$("#filter" + divID ).hide();
+		}
+			
+	if(loadActionCheck !== "readTitleFacetsJob") {
+		 
+		var urlAjax = url +"/facet/" + facet ; 
+		$.ajax({
+			url: urlAjax,
+			type: 'POST',
+			success:function(data){
+				$('#' + divID).html(data);
+			}
+		});
+		 
+	}
+	$("#readTitleFacets" + divID ).val("readTitleFacetsJob");
+			
+    
+} 
+
+$( document ).ready(function() {
+	
+	/*$('body').css('-webkit-user-drag', 'auto');
+ 
+	$(window).scroll(function() {	
+		if($(window).scrollTop() + $(window).height() >= $(document).height()) {
+			var last_id = $(".post-id:last").attr("id");	
+			$('#preloadDiv').show();
+			
+			$.ajax({
+			   url: '/rekrute/UserJobOffer/GetJobOfferPagination/last_id/' + last_id,
+			   type: 'POST',               
+			   success:function(data){
+						$('#preloadDiv').hide();
+						//alert(data);
+						$("#post-data").append(data);
+			   }
+			});
+		}
+	});*/
+
+
+/*function loadMoreData(last_id){
+  $.ajax(
+		{
+			url: '/rekrute/UserJobOffer/GetJobOfferPagination/last_id/' + last_id,
+			type: "get",
+			beforeSend: function()
+			{
+				$('.ajax-load').show();
+			}
+		})
+		.done(function(data)
+		{
+			
+			$('.ajax-load').hide();
+			$("#post-data").append(data);
+			 
+		})
+		.fail(function(jqXHR, ajaxOptions, thrownError)
+		{
+			  alert('server not responding...');
+		});
+}*/
+
+
+ 
+
+/*$(window).scroll(function() {
+   if($(window).scrollTop() + $(window).height() > $(document).height() - 100) {
+        //////////////////////////////////
+		   	var last_id = $(".post-id:last").attr("id");	
+			$('#preloadDiv').show();
+			
+			$.ajax({
+			   url: '/rekrute/UserJobOffer/GetJobOfferPagination/last_id/' + last_id,
+			   type: 'POST',               
+			   success:function(data){
+						$('#preloadDiv').hide();
+						//alert(data);
+						$("#post-data").append(data);
+			   }
+			});
+		   /////////////////////////////////
+   }
+});*/
+
+});

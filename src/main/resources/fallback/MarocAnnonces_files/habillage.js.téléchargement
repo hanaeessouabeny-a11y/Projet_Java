@@ -1,0 +1,42 @@
+jQuery( document ).ready(function() {
+
+var tab=new Array;
+   tab[0]="Ma_Habillage_Home";
+   tab[1]="Ma_Habillage_Auto";
+   tab[2]="Ma_Habillage_Immo";
+   tab[3]="Ma_Habillage_Emploi";
+   tab[4]="Ma_Habillage_Multimedia";
+   tab[5]="Ma_Habillage_Services";
+   tab[6]="Ma_Habillage_Divers";
+   tab[7]="Ma_Habillage_Standard";
+
+for (var i = 0; i < tab.length; i++) {
+  element = tab[i];
+
+  if(document.getElementById('google_ads_div_'+element+'_ad_container')){
+    jQuery("#wrapper").css("margin-top", "60px"); 	
+  	jQuery("#wrapper").css("background-color", "#FFFFFF");
+  	
+  	// footer
+  	jQuery("#footer").css("background-color", "#FFFFFF");
+  	jQuery("#footer").css("margin", "0 auto");
+  	jQuery("#footer").css("padding-left", "11px");
+  	jQuery("#footer").css("width", "960px");
+  	jQuery("#footer").css("position", "relative");
+  	
+  }
+  //For IE since it seems DFP outputs a different div for IE.
+  if(document.getElementById('google_ads_div_'+element)){
+	jQuery("#wrapper").css("margin-top", "60px"); 	
+	jQuery("#wrapper").css("background-color", "#FFFFFF"); 
+	
+	// footer
+	jQuery("#footer").css("background-color", "#FFFFFF");
+  	jQuery("#footer").css("margin", "0 auto");
+  	jQuery("#footer").css("padding-left", "11px");
+  	jQuery("#footer").css("width", "960px");
+  	jQuery("#footer").css("position", "relative");
+	
+  }
+  }
+});

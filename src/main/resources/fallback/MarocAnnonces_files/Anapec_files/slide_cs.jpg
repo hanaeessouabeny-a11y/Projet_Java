@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html class="no-js" lang="fr"
+    dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="apple-touch-icon" sizes="57x57" href="https://anapec.ma/assets/img/favicons/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="https://anapec.ma/assets/img/favicons/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="https://anapec.ma/assets/img/favicons/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="https://anapec.ma/assets/img/favicons/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="https://anapec.ma/assets/img/favicons/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="https://anapec.ma/assets/img/favicons/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="https://anapec.ma/assets/img/favicons/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="https://anapec.ma/assets/img/favicons/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://anapec.ma/assets/img/favicons/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192"
+        href="https://anapec.ma/assets/img/favicons/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://anapec.ma/assets/img/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="https://anapec.ma/assets/img/favicons/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://anapec.ma/assets/img/favicons/favicon-16x16.png">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="https://anapec.ma/assets/img/favicons/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <title>ANAPEC - Agence Nationale de Promotion de l&#039;Emploi et des Compétences – Accompagnement engagé </title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K6BP473QQJ"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WHQWN6GP6Q"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-WHQWN6GP6Q');
+    </script>
+    <!--==============================
+        Google Fonts
+        ============================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Roboto:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+
+    <!--==============================
+            All CSS File
+        ============================== -->
+
+    <!-- Bootstrap -->
+
+    <!-- Fontawesome Icon -->
+    <link rel="stylesheet" href="https://anapec.ma/assets/css/fontawesome.min.css">
+    <!-- Magnific Popup -->
+    <link rel="stylesheet" href="https://anapec.ma/assets/css/magnific-popup.min.css">
+    <!-- Swiper Slider -->
+    <link rel="stylesheet" href="https://anapec.ma/assets/css/swiper-bundle.min.css">
+    <!-- Theme Custom CSS -->
+        <link rel="preload" as="style" href="https://anapec.ma/build/assets/app-CVPgC9dR.css" /><link rel="stylesheet" href="https://anapec.ma/build/assets/app-CVPgC9dR.css" data-navigate-track="reload" />    
+    <!-- Livewire Styles --><style >[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.list-item][wire\:loading\.list-item], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak] {display: none !important;}[wire\:cloak] {display: none !important;}dialog#livewire-error::backdrop {background-color: rgba(0, 0, 0, .6);}</style>
+</head>
+
+<body>
+
+    <div id="preloader" class="preloader ">
+        <div id="loader" class="th-preloader">
+            <div class="animation-preloader">
+                <div class="txt-loading">
+                    <span preloader-text="A" class="characters">A</span>
+
+                    <span preloader-text="N" class="characters">N</span>
+
+                    <span preloader-text="A" class="characters">A</span>
+
+                    <span preloader-text="P" class="characters">P</span>
+
+                    <span preloader-text="E" class="characters">E</span>
+                    <span preloader-text="C" class="characters">C</span>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div wire:key="lw-3437951620-0-1" wire:snapshot="{&quot;data&quot;:[],&quot;memo&quot;:{&quot;id&quot;:&quot;SkQUL0OrjEr0KOJtP9IP&quot;,&quot;name&quot;:&quot;layouts.components.menu&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:{&quot;lw-2859001888-0-1&quot;:[&quot;ul&quot;,&quot;VqaEp1ov7bEYVcWPVgFi&quot;],&quot;lw-2859001888-1-2&quot;:[&quot;div&quot;,&quot;U9JrHfJWTdBMWHJmZw5k&quot;],&quot;lw-2859001888-2-2&quot;:[&quot;ul&quot;,&quot;ArsdCBEWFpJTL6hytJrW&quot;]},&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;8796e03aad163555e091d18a9136321fdf0918f396634b56b8a824be95d8d888&quot;}" wire:effects="{&quot;partials&quot;:[]}" wire:id="SkQUL0OrjEr0KOJtP9IP" wire:name="layouts.components.menu">
+    <!--==============================
+    Sidemenu
+============================== -->
+
+    <!--==============================
+    Mobile Menu
+  ============================== -->
+    <div class="th-menu-wrapper">
+        <div class="th-menu-area text-center">
+            <button class="th-menu-toggle"><i class="fal fa-times"></i></button>
+            <div class="mobile-logo">
+                <a class="icon-masking" href="https://anapec.ma"><img src="https://anapec.ma/img/logo.png"
+                        alt="ANAPEC"></a>
+            </div>
+
+            <div class="th-mobile-menu">
+                <ul wire:key="lw-2859001888-0-1" wire:snapshot="{&quot;data&quot;:{&quot;menuItems&quot;:[{&quot;menu&quot;:[{&quot;label&quot;:&quot;Anapec&quot;,&quot;children&quot;:[{&quot;0&quot;:[{&quot;label&quot;:&quot;Mot du Directeur&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/anapec\/mot_du_directeur&quot;},{&quot;s&quot;:&quot;arr&quot;}],&quot;1&quot;:[{&quot;label&quot;:&quot;Missions&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/anapec\/missions&quot;},{&quot;s&quot;:&quot;arr&quot;}],&quot;2&quot;:[{&quot;label&quot;:&quot;Organisation&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/anapec\/organisation&quot;},{&quot;s&quot;:&quot;arr&quot;}],&quot;3&quot;:[{&quot;label&quot;:&quot;Textes l\u00e9gislatifs&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/anapec\/textes_legislatifs&quot;},{&quot;s&quot;:&quot;arr&quot;}],&quot;actualit\u00e9&quot;:[{&quot;label&quot;:&quot;News&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/blog\/posts&quot;},{&quot;s&quot;:&quot;arr&quot;}],&quot;webtv&quot;:[{&quot;label&quot;:&quot;Web-TV&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/tv&quot;},{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}],&quot;chercheurs&quot;:[{&quot;label&quot;:&quot;Chercheurs&quot;,&quot;children&quot;:[[[{&quot;label&quot;:&quot;Offres d&#039;emploi&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/chercheurs\/offres&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Services aux chercheurs d&#039;emploi&quot;,&quot;route&quot;:&quot;#&quot;,&quot;children&quot;:[[[{&quot;label&quot;:&quot;Diplom\u00e9s&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/chercheurs\/diplomes&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Non diplom\u00e9s&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/chercheurs\/non-diplomes&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Etudiants&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/chercheurs\/etudiants&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Populations sp\u00e9cifiques&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/chercheurs\/populations-specifiques&quot;},{&quot;s&quot;:&quot;arr&quot;}]],{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Offres de formation&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/chercheurs\/offres_formation&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;March\u00e9 d&#039;emploi&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/chercheurs\/marche_emploi&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Mon projet professionnel&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/chercheurs\/mon_projet_professionnel&quot;},{&quot;s&quot;:&quot;arr&quot;}]],{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}],&quot;employeurs&quot;:[{&quot;label&quot;:&quot;Employeurs&quot;,&quot;children&quot;:[[[{&quot;label&quot;:&quot;Services aux employeurs&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/employeurs\/services_employeurs&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Etudes et rapports&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/employeurs\/etudes_rapports&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Attestations d&#039;activit\u00e9s&quot;,&quot;route&quot;:&quot;https:\/\/www.anapec.org\/sigec-app-rv\/fr\/entreprises\/recrutement_etrangers&quot;},{&quot;s&quot;:&quot;arr&quot;}]],{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}],&quot;entrepreneuriat_tpe&quot;:[{&quot;label&quot;:&quot;Entrepreneuriat &amp; TPE&quot;,&quot;children&quot;:[[[{&quot;label&quot;:&quot;Services pour l\u2019Entrepreneuriat la TPE&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/entrepreneuriat_tpe\/services_entrepreneuriat_tpe&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Porteur de projet&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/entrepreneuriat_tpe\/porteur_projet&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;TPE&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/entrepreneuriat_tpe\/tpe&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Unit\u00e9 Economique Informelle&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/entrepreneuriat_tpe\/unite_economique_informelle&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Auto Entrepreneur&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/entrepreneuriat_tpe\/auto_entrepreneur&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Les mesures incitatives&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/entrepreneuriat_tpe\/les_mesures_incitatives&quot;},{&quot;s&quot;:&quot;arr&quot;}]],{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}],&quot;mobilite_internationale&quot;:[{&quot;label&quot;:&quot;Placement \u00e0 l&#039;International&quot;,&quot;children&quot;:[[[{&quot;label&quot;:&quot;Placement \u00e0 l&#039;International&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/mobilite_internationale\/services_mobilite_internationale&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Guides Pays&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/mobilite_internationale\/migration&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Infos et Outils&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/mobilite_internationale\/mes_outils&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;S\u00e9curit\u00e9&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/mobilite_internationale\/securite&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Migration de retour&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/mobilite_internationale\/migration-retour&quot;},{&quot;s&quot;:&quot;arr&quot;}]],{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}]},&quot;memo&quot;:{&quot;id&quot;:&quot;VqaEp1ov7bEYVcWPVgFi&quot;,&quot;name&quot;:&quot;layouts.components.menu-items&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;fb41a369e7d493a74094cb506c15bddf51d88806201894970d542386285e5615&quot;}" wire:effects="{&quot;partials&quot;:[]}" wire:id="VqaEp1ov7bEYVcWPVgFi" wire:name="layouts.components.menu-items">
+    <!--[if BLOCK]><![endif]-->        <!--[if BLOCK]><![endif]-->            <li class="menu-item-has-children">
+                <a href="#">Anapec</a>
+                <ul class="sub-menu">
+                    <!--[if BLOCK]><![endif]-->                        <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/anapec/mot_du_directeur">Mot du Directeur</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/anapec/missions">Missions</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/anapec/organisation">Organisation</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/anapec/textes_legislatifs">Textes législatifs</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/blog/posts">News</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/tv">Web-TV</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                    <!--[if ENDBLOCK]><![endif]-->
+
+                </ul>
+            </li>
+        <!--[if ENDBLOCK]><![endif]-->            <!--[if BLOCK]><![endif]-->            <li class="menu-item-has-children">
+                <a href="#">Chercheurs</a>
+                <ul class="sub-menu">
+                    <!--[if BLOCK]><![endif]-->                        <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/chercheurs/offres">Offres d&#039;emploi</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li class="menu-item-has-children">
+                                <a href="#">Services aux chercheurs d&#039;emploi</a>
+                                <ul class="sub-menu">
+                                    <!--[if BLOCK]><![endif]-->                                        <li><a href="https://anapec.ma/chercheurs/diplomes">Diplomés</a>
+                                        </li>
+
+                                                                            <li><a href="https://anapec.ma/chercheurs/non-diplomes">Non diplomés</a>
+                                        </li>
+
+                                                                            <li><a href="https://anapec.ma/chercheurs/etudiants">Etudiants</a>
+                                        </li>
+
+                                                                            <li><a href="https://anapec.ma/chercheurs/populations-specifiques">Populations spécifiques</a>
+                                        </li>
+
+                                    <!--[if ENDBLOCK]><![endif]-->
+                                </ul>
+                            </li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/chercheurs/offres_formation">Offres de formation</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/chercheurs/marche_emploi">Marché d&#039;emploi</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/chercheurs/mon_projet_professionnel">Mon projet professionnel</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                    <!--[if ENDBLOCK]><![endif]-->
+
+                </ul>
+            </li>
+        <!--[if ENDBLOCK]><![endif]-->            <!--[if BLOCK]><![endif]-->            <li class="menu-item-has-children">
+                <a href="#">Employeurs</a>
+                <ul class="sub-menu">
+                    <!--[if BLOCK]><![endif]-->                        <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/employeurs/services_employeurs">Services aux employeurs</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/employeurs/etudes_rapports">Etudes et rapports</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://www.anapec.org/sigec-app-rv/fr/entreprises/recrutement_etrangers">Attestations d&#039;activités</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                    <!--[if ENDBLOCK]><![endif]-->
+
+                </ul>
+            </li>
+        <!--[if ENDBLOCK]><![endif]-->            <!--[if BLOCK]><![endif]-->            <li class="menu-item-has-children">
+                <a href="#">Entrepreneuriat &amp; TPE</a>
+                <ul class="sub-menu">
+                    <!--[if BLOCK]><![endif]-->                        <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/entrepreneuriat_tpe/services_entrepreneuriat_tpe">Services pour l’Entrepreneuriat la TPE</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/entrepreneuriat_tpe/porteur_projet">Porteur de projet</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/entrepreneuriat_tpe/tpe">TPE</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/entrepreneuriat_tpe/unite_economique_informelle">Unité Economique Informelle</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/entrepreneuriat_tpe/auto_entrepreneur">Auto Entrepreneur</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/entrepreneuriat_tpe/les_mesures_incitatives">Les mesures incitatives</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                    <!--[if ENDBLOCK]><![endif]-->
+
+                </ul>
+            </li>
+        <!--[if ENDBLOCK]><![endif]-->            <!--[if BLOCK]><![endif]-->            <li class="menu-item-has-children">
+                <a href="#">Placement à l&#039;International</a>
+                <ul class="sub-menu">
+                    <!--[if BLOCK]><![endif]-->                        <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/mobilite_internationale/services_mobilite_internationale">Placement à l&#039;International</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/mobilite_internationale/migration">Guides Pays</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/mobilite_internationale/mes_outils">Infos et Outils</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/mobilite_internationale/securite">Sécurité</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/mobilite_internationale/migration-retour">Migration de retour</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                    <!--[if ENDBLOCK]><![endif]-->
+
+                </ul>
+            </li>
+        <!--[if ENDBLOCK]><![endif]-->    <!--[if ENDBLOCK]><![endif]-->
+
+</ul>            </div>
+        </div>
+    </div>
+    <!--==============================
+	Header Area
+==============================-->
+    <header class="th-header header-layout2">
+        <div class="header-top">
+            <div class="container">
+                <div class="row justify-content-center justify-content-lg-between align-items-center gy-2">
+                    <div class="col-auto d-none d-lg-block">
+                        <div class="header-social">
+                            <span class="social-title">Suivez-nous sur : </span>
+                            <a href="https://www.facebook.com/anapec.org"><i class="fab fa-facebook-f"></i></a>
+                            
+                            <a href="https://www.linkedin.com/company/anapec?originalSubdomain=ma"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="https://www.instagram.com/anapec_officiel/?hl=en"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.youtube.com/@ANAPECTV"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <div class="header-social">
+
+                            <div wire:key="lw-2859001888-1-2" wire:snapshot="{&quot;data&quot;:{&quot;selectedLanguage&quot;:&quot;fr&quot;,&quot;label&quot;:&quot;Fran\u00e7ais&quot;,&quot;flag&quot;:&quot;fr&quot;},&quot;memo&quot;:{&quot;id&quot;:&quot;U9JrHfJWTdBMWHJmZw5k&quot;,&quot;name&quot;:&quot;layouts.components.lang-switcher&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;1d317ed346c24b5f2abb4a26d2644e66b4d4fa8355870f56bcc21793df9a796b&quot;}" wire:effects="{&quot;partials&quot;:[]}" wire:id="U9JrHfJWTdBMWHJmZw5k" wire:name="layouts.components.lang-switcher" class="dropdown language_selector">
+    <a data-mdb-dropdown-init class="dropdown-toggle" href="#" id="Dropdown" role="button" data-mdb-toggle="dropdown"
+        aria-expanded="false">
+        <span class="fi fi-fr me-2"></span>
+        Français
+    </a>
+
+
+    <ul class="dropdown-menu " aria-labelledby="Dropdown">
+        <li>
+            <a class="dropdown-item" href="https://anapec.ma/lang/fr"> <span
+                    class="fi fi-fr me-2"></span>Français </a>
+        </li>
+        <li>
+            <hr class="dropdown-divider" />
+        </li>
+        <li>
+            <a class="dropdown-item" href="https://anapec.ma/lang/ar"> <span
+                    class="fi fi-ma me-2"></span>العربية</a>
+        </li>
+        <li>
+            <hr class="dropdown-divider" />
+        </li>
+        <li>
+            <a class="dropdown-item" href="https://anapec.ma/lang/en"> <span
+                    class="fi fi-us me-2"></span>English</a>
+        </li>
+    </ul>
+</div>                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="sticky-wrapper">
+            <!-- Main Menu Area -->
+            <div class="menu-area">
+                <div class="container">
+                    <div class="row align-items-center justify-content-between">
+                        <div class="col-auto">
+                            <div class="header-logo">
+                                <a class="icon-masking" href="https://anapec.ma"><img src="https://anapec.ma/img/logo.png"
+                                        alt="Anapec"></a>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <nav class="main-menu d-none d-lg-inline-block">
+                                <ul wire:key="lw-2859001888-2-2" wire:snapshot="{&quot;data&quot;:{&quot;menuItems&quot;:[{&quot;menu&quot;:[{&quot;label&quot;:&quot;Anapec&quot;,&quot;children&quot;:[{&quot;0&quot;:[{&quot;label&quot;:&quot;Mot du Directeur&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/anapec\/mot_du_directeur&quot;},{&quot;s&quot;:&quot;arr&quot;}],&quot;1&quot;:[{&quot;label&quot;:&quot;Missions&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/anapec\/missions&quot;},{&quot;s&quot;:&quot;arr&quot;}],&quot;2&quot;:[{&quot;label&quot;:&quot;Organisation&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/anapec\/organisation&quot;},{&quot;s&quot;:&quot;arr&quot;}],&quot;3&quot;:[{&quot;label&quot;:&quot;Textes l\u00e9gislatifs&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/anapec\/textes_legislatifs&quot;},{&quot;s&quot;:&quot;arr&quot;}],&quot;actualit\u00e9&quot;:[{&quot;label&quot;:&quot;News&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/blog\/posts&quot;},{&quot;s&quot;:&quot;arr&quot;}],&quot;webtv&quot;:[{&quot;label&quot;:&quot;Web-TV&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/tv&quot;},{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}],&quot;chercheurs&quot;:[{&quot;label&quot;:&quot;Chercheurs&quot;,&quot;children&quot;:[[[{&quot;label&quot;:&quot;Offres d&#039;emploi&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/chercheurs\/offres&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Services aux chercheurs d&#039;emploi&quot;,&quot;route&quot;:&quot;#&quot;,&quot;children&quot;:[[[{&quot;label&quot;:&quot;Diplom\u00e9s&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/chercheurs\/diplomes&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Non diplom\u00e9s&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/chercheurs\/non-diplomes&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Etudiants&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/chercheurs\/etudiants&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Populations sp\u00e9cifiques&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/chercheurs\/populations-specifiques&quot;},{&quot;s&quot;:&quot;arr&quot;}]],{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Offres de formation&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/chercheurs\/offres_formation&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;March\u00e9 d&#039;emploi&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/chercheurs\/marche_emploi&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Mon projet professionnel&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/chercheurs\/mon_projet_professionnel&quot;},{&quot;s&quot;:&quot;arr&quot;}]],{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}],&quot;employeurs&quot;:[{&quot;label&quot;:&quot;Employeurs&quot;,&quot;children&quot;:[[[{&quot;label&quot;:&quot;Services aux employeurs&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/employeurs\/services_employeurs&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Etudes et rapports&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/employeurs\/etudes_rapports&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Attestations d&#039;activit\u00e9s&quot;,&quot;route&quot;:&quot;https:\/\/www.anapec.org\/sigec-app-rv\/fr\/entreprises\/recrutement_etrangers&quot;},{&quot;s&quot;:&quot;arr&quot;}]],{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}],&quot;entrepreneuriat_tpe&quot;:[{&quot;label&quot;:&quot;Entrepreneuriat &amp; TPE&quot;,&quot;children&quot;:[[[{&quot;label&quot;:&quot;Services pour l\u2019Entrepreneuriat la TPE&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/entrepreneuriat_tpe\/services_entrepreneuriat_tpe&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Porteur de projet&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/entrepreneuriat_tpe\/porteur_projet&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;TPE&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/entrepreneuriat_tpe\/tpe&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Unit\u00e9 Economique Informelle&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/entrepreneuriat_tpe\/unite_economique_informelle&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Auto Entrepreneur&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/entrepreneuriat_tpe\/auto_entrepreneur&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Les mesures incitatives&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/entrepreneuriat_tpe\/les_mesures_incitatives&quot;},{&quot;s&quot;:&quot;arr&quot;}]],{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}],&quot;mobilite_internationale&quot;:[{&quot;label&quot;:&quot;Placement \u00e0 l&#039;International&quot;,&quot;children&quot;:[[[{&quot;label&quot;:&quot;Placement \u00e0 l&#039;International&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/mobilite_internationale\/services_mobilite_internationale&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Guides Pays&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/mobilite_internationale\/migration&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Infos et Outils&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/mobilite_internationale\/mes_outils&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;S\u00e9curit\u00e9&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/mobilite_internationale\/securite&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;label&quot;:&quot;Migration de retour&quot;,&quot;route&quot;:&quot;https:\/\/anapec.ma\/mobilite_internationale\/migration-retour&quot;},{&quot;s&quot;:&quot;arr&quot;}]],{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}]},&quot;memo&quot;:{&quot;id&quot;:&quot;ArsdCBEWFpJTL6hytJrW&quot;,&quot;name&quot;:&quot;layouts.components.menu-items&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;cc8d50ebf39cd3c2a89d7a13b40f254246a2d5b22c95e87f99d9ef2efe62b49a&quot;}" wire:effects="{&quot;partials&quot;:[]}" wire:id="ArsdCBEWFpJTL6hytJrW" wire:name="layouts.components.menu-items">
+    <!--[if BLOCK]><![endif]-->        <!--[if BLOCK]><![endif]-->            <li class="menu-item-has-children">
+                <a href="#">Anapec</a>
+                <ul class="sub-menu">
+                    <!--[if BLOCK]><![endif]-->                        <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/anapec/mot_du_directeur">Mot du Directeur</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/anapec/missions">Missions</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/anapec/organisation">Organisation</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/anapec/textes_legislatifs">Textes législatifs</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/blog/posts">News</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/tv">Web-TV</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                    <!--[if ENDBLOCK]><![endif]-->
+
+                </ul>
+            </li>
+        <!--[if ENDBLOCK]><![endif]-->            <!--[if BLOCK]><![endif]-->            <li class="menu-item-has-children">
+                <a href="#">Chercheurs</a>
+                <ul class="sub-menu">
+                    <!--[if BLOCK]><![endif]-->                        <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/chercheurs/offres">Offres d&#039;emploi</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li class="menu-item-has-children">
+                                <a href="#">Services aux chercheurs d&#039;emploi</a>
+                                <ul class="sub-menu">
+                                    <!--[if BLOCK]><![endif]-->                                        <li><a href="https://anapec.ma/chercheurs/diplomes">Diplomés</a>
+                                        </li>
+
+                                                                            <li><a href="https://anapec.ma/chercheurs/non-diplomes">Non diplomés</a>
+                                        </li>
+
+                                                                            <li><a href="https://anapec.ma/chercheurs/etudiants">Etudiants</a>
+                                        </li>
+
+                                                                            <li><a href="https://anapec.ma/chercheurs/populations-specifiques">Populations spécifiques</a>
+                                        </li>
+
+                                    <!--[if ENDBLOCK]><![endif]-->
+                                </ul>
+                            </li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/chercheurs/offres_formation">Offres de formation</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/chercheurs/marche_emploi">Marché d&#039;emploi</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/chercheurs/mon_projet_professionnel">Mon projet professionnel</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                    <!--[if ENDBLOCK]><![endif]-->
+
+                </ul>
+            </li>
+        <!--[if ENDBLOCK]><![endif]-->            <!--[if BLOCK]><![endif]-->            <li class="menu-item-has-children">
+                <a href="#">Employeurs</a>
+                <ul class="sub-menu">
+                    <!--[if BLOCK]><![endif]-->                        <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/employeurs/services_employeurs">Services aux employeurs</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/employeurs/etudes_rapports">Etudes et rapports</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://www.anapec.org/sigec-app-rv/fr/entreprises/recrutement_etrangers">Attestations d&#039;activités</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                    <!--[if ENDBLOCK]><![endif]-->
+
+                </ul>
+            </li>
+        <!--[if ENDBLOCK]><![endif]-->            <!--[if BLOCK]><![endif]-->            <li class="menu-item-has-children">
+                <a href="#">Entrepreneuriat &amp; TPE</a>
+                <ul class="sub-menu">
+                    <!--[if BLOCK]><![endif]-->                        <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/entrepreneuriat_tpe/services_entrepreneuriat_tpe">Services pour l’Entrepreneuriat la TPE</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/entrepreneuriat_tpe/porteur_projet">Porteur de projet</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/entrepreneuriat_tpe/tpe">TPE</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/entrepreneuriat_tpe/unite_economique_informelle">Unité Economique Informelle</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/entrepreneuriat_tpe/auto_entrepreneur">Auto Entrepreneur</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/entrepreneuriat_tpe/les_mesures_incitatives">Les mesures incitatives</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                    <!--[if ENDBLOCK]><![endif]-->
+
+                </ul>
+            </li>
+        <!--[if ENDBLOCK]><![endif]-->            <!--[if BLOCK]><![endif]-->            <li class="menu-item-has-children">
+                <a href="#">Placement à l&#039;International</a>
+                <ul class="sub-menu">
+                    <!--[if BLOCK]><![endif]-->                        <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/mobilite_internationale/services_mobilite_internationale">Placement à l&#039;International</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/mobilite_internationale/migration">Guides Pays</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/mobilite_internationale/mes_outils">Infos et Outils</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/mobilite_internationale/securite">Sécurité</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->                            <li><a href="https://anapec.ma/mobilite_internationale/migration-retour">Migration de retour</a></li>
+                        <!--[if ENDBLOCK]><![endif]-->
+                    <!--[if ENDBLOCK]><![endif]-->
+
+                </ul>
+            </li>
+        <!--[if ENDBLOCK]><![endif]-->    <!--[if ENDBLOCK]><![endif]-->
+
+</ul>                            </nav>
+                            <button type="button" class="th-menu-toggle d-block d-lg-none"><i
+                                    class="far fa-bars"></i></button>
+
+                        </div>
+
+                        <div class="col-auto d-none d-lg-block">
+
+                            <div class="header-button dropdown">
+                                <a type="button" class="icon-btn " id="dropdownMenuButton" data-mdb-dropdown-init
+                                    data-mdb-ripple-init aria-expanded="false"><i class="far fa-user"></i></a>
+
+                                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                    <li><a class="dropdown-item"
+                                            href="https://anapec.org/sigec-app-rv/chercheurs/authentification"
+                                            target="_blank">Chercheur d&#039;emploi</a></li>
+                                    <li><a class="dropdown-item"
+                                            href="https://anapec.org/sigec-app-rv/entreprises/authentification"
+                                            target="_blank">Employeur</a></li>
+                                </ul>
+
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+</div>    <div wire:snapshot="{&quot;data&quot;:[],&quot;memo&quot;:{&quot;id&quot;:&quot;i7CMeGZTjtcSxuoEknhk&quot;,&quot;name&quot;:&quot;pages::home&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:{&quot;lw-2358860366-0&quot;:[&quot;div&quot;,&quot;9MlmsnYgM4xU1KR6l4Hg&quot;],&quot;lw-2358860366-1-0&quot;:[&quot;section&quot;,&quot;qrRpDmt8ooITRa2o8TXS&quot;],&quot;lw-2358860366-2-0&quot;:[&quot;div&quot;,&quot;64k30muD6IbyKYAcr62f&quot;],&quot;lw-2358860366-3-0&quot;:[&quot;div&quot;,&quot;2Uk5boLBEwtHk184cFqV&quot;],&quot;lw-2358860366-4-0&quot;:[&quot;div&quot;,&quot;hLRJ4fvXJuRltqZkkB8y&quot;],&quot;lw-2358860366-5-0&quot;:[&quot;section&quot;,&quot;9aWapzMFEvLNFXkamuJF&quot;],&quot;lw-2358860366-6-1&quot;:[&quot;div&quot;,&quot;Q47b0Euaz8nes372oIQM&quot;],&quot;lw-2358860366-7-1&quot;:[&quot;div&quot;,&quot;qW9Lkiw4QA2AkCatpE2u&quot;]},&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;5cbe20d6e4d7ce6fcc810d367a5dc06d7dfaa9828f7d5ce00a4fe37077a17a1f&quot;}" wire:effects="{&quot;partials&quot;:[]}" wire:id="i7CMeGZTjtcSxuoEknhk" wire:name="pages::home">
+    <div wire:key="lw-2358860366-0" wire:snapshot="{&quot;data&quot;:[],&quot;memo&quot;:{&quot;id&quot;:&quot;9MlmsnYgM4xU1KR6l4Hg&quot;,&quot;name&quot;:&quot;shared.slider&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;ca2774267641e3a79341ef9611cdf0288246a6d7ef0aabbe48c1018d2f90329d&quot;}" wire:effects="{&quot;partials&quot;:[],&quot;styleModule&quot;:3869633978}" wire:id="9MlmsnYgM4xU1KR6l4Hg" wire:name="shared.slider" class="th-hero-wrapper hero-6 " id="hero">
+    <div class="swiper th-slider" id="heroSlide3" data-slider-options='{"effect":"fade"}'>
+        <div class="swiper-wrapper">
+            <!--[if BLOCK]><![endif]-->            <div class="swiper-slide">
+                <div class="hero-image-card ">
+                    <div class="hero-caption" data-ani="fadein" data-ani-delay="0.2s">
+                        <p class="caption-title" data-ani="slideinup" data-ani-delay="0.5s">تعلم اللغات مجانا </p>
+                        <p class="caption-subtitle" data-ani="slideinup" data-ani-delay="0.6s">الأماكن محدودة
+                        </p>
+                        <div class="caption-actions">
+                            <div class="btn-group justify-content-center">
+                                <!--[if BLOCK]><![endif]-->                                <div class="" data-ani="slideinleft" data-ani-delay="0.8s">
+                                    <a href="https://www.anapec-languages.ma" target="_blank"
+                                        class="th-btn style3 style-radius">Plus ..</a>
+                                </div>
+                                <!--[if ENDBLOCK]><![endif]-->
+                                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+                            </div>
+                        </div>
+                    </div>
+                    <img src="https://anapec.ma/storage/sliders/01M4X0AV08WXRJR73G8AA33SE4.jpg" alt="Vue aérienne d'un paysage marocain">
+                </div>
+            </div>
+                        <div class="swiper-slide">
+                <div class="hero-image-card ">
+                    <div class="hero-caption" data-ani="fadein" data-ani-delay="0.2s">
+                        <p class="caption-title" data-ani="slideinup" data-ani-delay="0.5s">عقد التدريب من أجل الإدماج</p>
+                        <p class="caption-subtitle" data-ani="slideinup" data-ani-delay="0.6s">دخول العقد الجديد حيز التنفيذ
+                        </p>
+                        <div class="caption-actions">
+                            <div class="btn-group justify-content-center">
+                                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+                            </div>
+                        </div>
+                    </div>
+                    <img src="https://anapec.ma/storage/sliders/01M4XJ5KBC5PM5BYJ83GDRQDEK.jpg" alt="Vue aérienne d'un paysage marocain">
+                </div>
+            </div>
+                        <div class="swiper-slide">
+                <div class="hero-image-card ">
+                    <div class="hero-caption" data-ani="fadein" data-ani-delay="0.2s">
+                        <p class="caption-title" data-ani="slideinup" data-ani-delay="0.5s">Contrat de stage de formation-insertion</p>
+                        <p class="caption-subtitle" data-ani="slideinup" data-ani-delay="0.6s">Entrée en vigueur du nouveau contrat
+                        </p>
+                        <div class="caption-actions">
+                            <div class="btn-group justify-content-center">
+                                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+                            </div>
+                        </div>
+                    </div>
+                    <img src="https://anapec.ma/storage/sliders/01M4XJEJVCKJXVQ33436G232J8.jpg" alt="Vue aérienne d'un paysage marocain">
+                </div>
+            </div>
+                        <div class="swiper-slide">
+                <div class="hero-image-card ">
+                    <div class="hero-caption" data-ani="fadein" data-ani-delay="0.2s">
+                        <p class="caption-title" data-ani="slideinup" data-ani-delay="0.5s">INSCRIVEZ-VOUS AU PROGRAMME TADAROJ</p>
+                        <p class="caption-subtitle" data-ani="slideinup" data-ani-delay="0.6s">Formation professionnelle par apprentissage
+                        </p>
+                        <div class="caption-actions">
+                            <div class="btn-group justify-content-center">
+                                <!--[if BLOCK]><![endif]-->                                <div class="" data-ani="slideinleft" data-ani-delay="0.8s">
+                                    <a href="https://anapec.org/sigec-app-rv/formations/inscription/3" target="_blank"
+                                        class="th-btn style3 style-radius">Plus ..</a>
+                                </div>
+                                <!--[if ENDBLOCK]><![endif]-->
+                                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+                            </div>
+                        </div>
+                    </div>
+                    <img src="https://anapec.ma/storage/sliders/01M07VVVWZ23GM87318JAR5K87.png" alt="Vue aérienne d'un paysage marocain">
+                </div>
+            </div>
+                        <div class="swiper-slide">
+                <div class="hero-image-card ">
+                    <div class="hero-caption" data-ani="fadein" data-ani-delay="0.2s">
+                        <p class="caption-title" data-ani="slideinup" data-ani-delay="0.5s">جائزة تميز للمرأة المغربية</p>
+                        <p class="caption-subtitle" data-ani="slideinup" data-ani-delay="0.6s"> الدورة الحادية عشرة
+                        </p>
+                        <div class="caption-actions">
+                            <div class="btn-group justify-content-center">
+                                <!--[if BLOCK]><![endif]-->                                <div class="" data-ani="slideinleft" data-ani-delay="0.8s">
+                                    <a href="https://tamayuz.social.gov.ma/#/inscription" target="_blank"
+                                        class="th-btn style3 style-radius">Plus ..</a>
+                                </div>
+                                <!--[if ENDBLOCK]><![endif]-->
+                                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+                            </div>
+                        </div>
+                    </div>
+                    <img src="https://anapec.ma/storage/sliders/01M6E27B1D0DWK6GXBVPDWQ72P.png" alt="Vue aérienne d'un paysage marocain">
+                </div>
+            </div>
+            <!--[if ENDBLOCK]><![endif]-->
+
+        </div>
+    </div>
+    <button data-slider-prev="#heroSlide3" class="slider-arrow slider-prev"><i class="far fa-arrow-left"></i></button>
+    <button data-slider-next="#heroSlide3" class="slider-arrow slider-next"><i class="far fa-arrow-right"></i></button>
+</div>    <section wire:key="lw-2358860366-1-0" wire:snapshot="{&quot;data&quot;:[],&quot;memo&quot;:{&quot;id&quot;:&quot;qrRpDmt8ooITRa2o8TXS&quot;,&quot;name&quot;:&quot;shared.inscription&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;bd36c061117d24ae142479399254ffa3a850d10b25ff3d4e530faf7ce19683e4&quot;}" wire:effects="{&quot;partials&quot;:[]}" wire:id="qrRpDmt8ooITRa2o8TXS" wire:name="shared.inscription" class="service-sec13 mt-5" id="service-sec">
+    <div class="container th-container4">
+
+
+        <div class="slider-area">
+            <div class="swiper th-slider has-shadow" id="sliderSibles"
+                data-slider-options='{"loop":true, "breakpoints":{"0":{"slidesPerView":1},"576":{"slidesPerView":"1"},"768":{"slidesPerView":"2"},"992":{"slidesPerView":"3"},"1200":{"slidesPerView":"3"}}}'>
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="service_card2" data-bg-src="https://anapec.ma/img/inscriptions/chercheurs.png">
+                            <div class="box-icon">
+                                <img src="https://anapec.ma/assets/img/icon/service_9_2.svg" alt="Icon">
+                            </div>
+                            <h3 class="box-title"><a
+                                    href="https://anapec.org/sigec-app-rv/fr/chercheurs/espace_candidat">Chercheur d&#039;emploi</a></h3>
+
+                            <a href="https://anapec.org/sigec-app-rv/fr/chercheurs/espace_candidat" class="line-btn">S&#039;inscrire<i class="fas fa-arrow-right ms-2"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="service_card2" data-bg-src="https://anapec.ma/img/inscriptions/employeurs.png">
+                            <div class="box-icon">
+                                <img src="https://anapec.ma/assets/img/icon/service_9_2.svg" alt="Icon">
+                            </div>
+                            <h3 class="box-title"><a
+                                    href="https://anapec.org/sigec-app-rv/entreprises/creation_compte_contrat">Employeur</a></h3>
+
+                            <a href="https://anapec.org/sigec-app-rv/entreprises/creation_compte_contrat"
+                                class="line-btn">Crée votre escpace<i
+                                    class="fas fa-arrow-right ms-2"></i></a>
+                        </div>
+                    </div>
+
+
+
+
+                    <div class="swiper-slide">
+                        <div class="service_card2" data-bg-src="https://anapec.ma/img/inscriptions/entrepreneurs.png">
+                            <div class="box-icon">
+                                <img src="https://anapec.ma/assets/img/icon/service_9_2.svg" alt="Icon">
+                            </div>
+                            <h3 class="box-title"><a href="">Auto Entrepreneur</a></h3>
+                            <a href="" class="line-btn">S&#039;inscrire<i
+                                    class="fas fa-arrow-right ms-2"></i></a>
+                        </div>
+                    </div>
+
+
+
+
+
+
+                </div>
+            </div>
+            <button data-slider-prev="#sliderSibles" class="slider-arrow slider-prev"><i
+                    class="fas fa-arrow-left"></i></button>
+            <button data-slider-next="#sliderSibles" class="slider-arrow slider-next"><i
+                    class="fas fa-arrow-right"></i></button>
+        </div>
+
+
+
+    </div>
+</section>    <div wire:key="lw-2358860366-2-0" wire:snapshot="{&quot;data&quot;:[],&quot;memo&quot;:{&quot;id&quot;:&quot;64k30muD6IbyKYAcr62f&quot;,&quot;name&quot;:&quot;shared.about&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;ebc6ae50dd1e7c860d886a780bcea2eb1542d46541cf75efbea3b0b54f163a36&quot;}" wire:effects="{&quot;partials&quot;:[],&quot;scriptModule&quot;:3869633978,&quot;styleModule&quot;:3869633978}" wire:id="64k30muD6IbyKYAcr62f" wire:name="shared.about" class="overflow-hidden space background-image bg-smoke mt-5"
+    style="background-image: url('assets/img/bg/team_bg_2.png');">
+    <div class="container th-container5">
+        <div class="row">
+            <div class="col-lg-6 offset-lg-3">
+                <div class="title-area text-center">
+                    <span class="sub-title">
+                        <div class="icon-masking me-2">
+                            <span class="mask-icon bg-mask"
+                                style="mask-image: url('assets/img/theme-img/title_shape_1.svg');"></span>
+                            <img src="assets/img/theme-img/title_shape_1.svg" alt="shape">
+                        </div>ANAPEC
+                    </span>
+                    <h2 class="sec-title ">Programmes et mesures incitatives</h2>
+                </div>
+            </div>
+        </div>
+        <div class="choose-tabs-wrapper">
+            <div class="nav nav-tabs choose-tabs-tabs" id="nav-tab" role="tablist">
+
+
+                <button class="nav-link active" id="nav-step3-tab" data-bs-toggle="tab" data-bs-target="#nav-step3"
+                    type="button">IDMAJ</button>
+                <button class="nav-link" id="nav-step2-tab" data-bs-toggle="tab" data-bs-target="#nav-step2"
+                    type="button">TAEHIL</button>
+                <button class="nav-link" id="nav-step4-tab" data-bs-toggle="tab" data-bs-target="#nav-step4"
+                    type="button">TAHFIZ</button>
+                <button class="nav-link" id="nav-step1-tab" data-bs-toggle="tab" data-bs-target="#nav-step1"
+                    type="button">KAFAAT</button>
+            </div>
+            <div class="tab-content" id="nav-tabContent">
+                <div class="tab-pane fade" id="nav-step1" role="tabpanel">
+                    <div class="choose-wrapper">
+                        <div class="choose-content">
+                            <div class="title-area mb-30">
+                                <h5 class="sec-title mb-3 text-white">Dispositif KAFAAT pour profils cadres</h5>
+                                <p class="box-text">QKAFAAT, en arabe كفاءات , est un dispositif qui vise à rapprocher
+                                    les candidats hautement qualifiés à des employeurs de
+                                    plus en plus exigeants.</p>
+                            </div>
+
+
+                        </div>
+                        <div class="choose-image th-anim"
+                            style="transform: translate(0px, 0px); opacity: 1; visibility: inherit;">
+                            <img src="https://anapec.ma/img/programes/kafaat.png" alt=""
+                                style="transform: translate(0px, 0px);">
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="nav-step2" role="tabpanel">
+                    <div class="choose-wrapper">
+                        <div class="choose-content">
+                            <div class="title-area mb-30">
+                                <h5 class="sec-title mb-3 text-white">Formation Contractualisée pour l'emploi</h5>
+                                <p class="box-text">TAEHIL a comme objectif de satisfaire les besoins des entreprises en
+                                    matière de compétences à travers une meilleure
+                                    adéquation entre les profils formés et les exigences des postes à pourvoir. Ce
+                                    programme prévoit trois mécanismes:</p>
+                            </div>
+                            <div class="checklist">
+                                <ul>
+                                    <li><i class="far fa-check-circle text-body"></i>Formation Contractualisée pour
+                                        l’Emploi (FCE ou Formation à la carte);</li>
+                                    <li><i class="far fa-check-circle text-body"></i>Dispositif d’appui aux secteurs
+                                        émergents;</li>
+                                    <li><i class="far fa-check-circle text-body"></i>PFormation qualifiante ou de
+                                        reconversion.</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                        <div class="choose-image th-anim"
+                            style="transform: translate(0px, 0px); opacity: 1; visibility: inherit;">
+                            <img src="https://anapec.ma/img/programes/taahil.png" alt=""
+                                style="transform: translate(0px, 0px);">
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade active show" id="nav-step3" role="tabpanel">
+                    <div class="choose-wrapper">
+                        <div class="choose-content">
+                            <div class="title-area mb-30 text-white">
+                                <h5 class="sec-title mb-3 text-white">Le nouveau contrat de stage de formation-insertion</h5>
+                                <p class="box-text text-white">
+                                    Institué par la loi n° 51.25, le nouveau contrat de stage de formation-insertion vise à promouvoir l’insertion des chercheurs d'emploi (diplômés ou non-diplômés) et à soutenir les Employeurs dans leurs recrutements.
+                                </p>
+                                <div class="checklist text-white">
+                                    
+                                <ul class="text-white">
+                                    <li><i class="far fa-check-circle text-body"></i><strong>Durée :</strong> 12 mois maximum.</li>
+                                    <li><i class="far fa-check-circle text-body"></i><strong>Indemnité :</strong> Plafonnée à 6 000 Dh/mois à la charge de l'employeur.</li>
+                                    <li><i class="far fa-check-circle text-body"></i><strong>Avantages :</strong> Exonération de l'IR, de la TFP et de la CNSS. Prise en charge de l'AMO par l'État</li>
+                                </ul>
+                                </div>
+                                <p class="box-text text-white">
+                                    Et d’autres incitations pour encourager les employeurs à embaucher les stagiaires pendant ou à l'issue du dispositif afin garantir une passerelle vers l'emploi durable.
+                                </p>
+                            </div>
+
+
+                        </div>
+                        <div class="choose-image th-anim"
+                            style="transform: translate(0px, 0px); opacity: 1; visibility: inherit;">
+                            <img src="https://anapec.ma/img/programes/idmaj.png" alt=""
+                                style="transform: translate(0px, 0px);">
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="nav-step4" role="tabpanel">
+                    <div class="choose-wrapper">
+                        <div class="choose-content">
+                            <div class="title-area mb-30">
+                                <h5 class="sec-title mb-3 text-white">Programme TAHFIZ</h5>
+                                <p class="box-text">TAHFIZ vient pour promouvoir la compétitivité de l’entreprise et
+                                    l’intégration du secteur formel en incitant les
+                                    entreprises et les associations nouvellement créées à recruter à travers une
+                                    exonération des charges fiscales et
+                                    sociales pour dix salariés recrutés dans le cadre d’un Contrat à Durée Indéterminée
+                                    (CDI), et ce pendant 2 ans.</p>
+                            </div>
+
+
+                        </div>
+                        <div class="choose-image th-anim"
+                            style="transform: translate(0px, 0px); opacity: 1; visibility: inherit;">
+                            <img src="https://anapec.ma/img/programes/tahfiz.png" alt=""
+                                style="transform: translate(0px, 0px);">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .choose-content .checklist li {
+        color: #fff !important;
+        display: inline-block;
+        line-height: 1.5;
+    }
+    .choose-content .checklist li i {
+        color: #fff !important;
+        margin-right: 10px;
+    }
+    .choose-content .checklist{
+        margin-bottom: 20px !important;
+        margin-left: 10px !important;
+    }
+</style>    <div wire:key="lw-2358860366-3-0" wire:snapshot="{&quot;data&quot;:[],&quot;memo&quot;:{&quot;id&quot;:&quot;2Uk5boLBEwtHk184cFqV&quot;,&quot;name&quot;:&quot;shared.chifres&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;d093215673ac031550d9943ea839ff3e0f6a97912e2e4fe24f056a86e9c60c9a&quot;}" wire:effects="{&quot;partials&quot;:[],&quot;scriptModule&quot;:3869633978,&quot;styleModule&quot;:3869633978}" wire:id="2Uk5boLBEwtHk184cFqV" wire:name="shared.chifres" class="counter-area-8 overflow-hidden bg-theme counter-area-8-f">
+    <div class="container th-container4">
+        <div class="row justify-content-md-between justify-content-center gy-40">
+            <div class="col-xl-auto col-sm-6">
+                <div class="counter-card6">
+                    <h3 class="box-number"><span class="">163259</span>
+                    </h3>
+                    <div class="media-body">
+                        <p class=" counter-text mb-n2">Insertion en 2025</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-auto col-sm-6">
+                <div class="counter-card6">
+                    <h3 class="box-number"><span class="">230618</span></h3>
+                    <div class="media-body">
+                        <p class=" counter-text mb-n2">Profils Inscrits en 2025</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-auto col-sm-6">
+                <div class="counter-card6">
+                    <h3 class="box-number"><span class="">22069</span>
+                    </h3>
+                    <div class="media-body">
+                        <p class=" counter-text mb-n2">Formation en 2025 </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-auto col-sm-6">
+                <div class="counter-card6">
+                    <h3 class="box-number"><span class="">107687</span>
+                    </h3>
+                    <div class="media-body">
+                        <p class=" counter-text mb-n2">Ateliers organisés en 2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>    <div wire:key="lw-2358860366-4-0" wire:snapshot="{&quot;data&quot;:{&quot;latestOffers&quot;:[[],{&quot;s&quot;:&quot;arr&quot;}]},&quot;memo&quot;:{&quot;id&quot;:&quot;hLRJ4fvXJuRltqZkkB8y&quot;,&quot;name&quot;:&quot;shared.jobs&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;lazyLoaded&quot;:false,&quot;lazyIsolated&quot;:true,&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;9e2f0518e27c5c7d01ad080d1c74b76e1fdb0fe77691a78e93a168746632a254&quot;}" wire:effects="{&quot;partials&quot;:[]}" wire:id="hLRJ4fvXJuRltqZkkB8y" wire:name="shared.jobs" x-intersect="$wire.__lazyLoad(&#039;eyJkYXRhIjp7ImZvck1vdW50IjpbW10seyJzIjoiYXJyIn1dfSwibWVtbyI6eyJpZCI6IjhFTFozelhkdVZjcXVLQTJselVJIiwibmFtZSI6Il9fbW91bnRQYXJhbXNDb250YWluZXIiLCJwYXRoIjoiXC8iLCJtZXRob2QiOiJHRVQiLCJyZWxlYXNlIjoiYS1hLWEifSwiY2hlY2tzdW0iOiJiNjZmYWVhMWMxY2Y0YjA1OGE0M2Q2ZmM2MzkwYmM2OTJmMzQ0Mjk1NmU0NjIwNjVlM2RhMTk4YmU2Njc4NWI5In0=&#039;)"></div>    <section wire:key="lw-2358860366-5-0" wire:snapshot="{&quot;data&quot;:[],&quot;memo&quot;:{&quot;id&quot;:&quot;9aWapzMFEvLNFXkamuJF&quot;,&quot;name&quot;:&quot;shared.latest-post&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;961c8db34e77834bb671b011ce9ff8069f8c8755d3d575619637172fa5767576&quot;}" wire:effects="{&quot;partials&quot;:[],&quot;scriptModule&quot;:3869633978,&quot;styleModule&quot;:3869633978}" wire:id="9aWapzMFEvLNFXkamuJF" wire:name="shared.latest-post" class="bg-top-right bg-smoke overflow-hidden space" id="blog-sec" data-bg-src="assets/img/bg/blog_bg_1.png">
+    <div class="container">
+        <div class="title-area text-center">
+            <div class="shadow-title color3">Actualités</div>
+            <span class="sub-title">
+                <div class="icon-masking me-2">
+                    <span class="mask-icon" data-mask-src="assets/img/theme-img/title_shape_2.svg"></span>
+                    <img src="assets/img/theme-img/title_shape_2.svg" alt="shape">
+                </div>
+                Actualités
+            </span>
+            <h2 class="sec-title">Des <span class="text-theme">actualités</span>, des événements, des opportunités d'emploi et de formation près de chez vous. </h2>
+        </div>
+
+        <div class="slider-area">
+            <div class="swiper th-slider has-shadow" id="blogSlider2"
+                data-slider-options='{"loop":true,"breakpoints":{"0":{"slidesPerView":1},"576":{"slidesPerView":"1"},"768":{"slidesPerView":"2"},"992":{"slidesPerView":"2"},"1200":{"slidesPerView":"3"}}}'>
+                <div class="swiper-wrapper">
+                    <!--[if BLOCK]><![endif]-->                    <div class="swiper-slide">
+                        <div class="blog-card">
+                            <div class="ribbon ribbon-top-left"><span>
+                                    Actualités
+                                </span></div>
+                            <div class="blog-img">
+                                <a href="https://anapec.ma/blog/post/lancement-officiel-du-programme-idmaj-au-profit-des-non-diplomes-un-nouveau-levier-pour-linsertion-professionnelle-des-jeunes">
+                                    <!--[if BLOCK]><![endif]-->                                    <img src="https://anapec.ma/storage/ink/01KTRC6W2XM510AX4W5SPA3AEX.jpg" alt="Lancement officiel du programme « IDMAJ » au profit des non-diplômés : un nouveau levier pour l’insertion professionnelle des jeunes"
+                                        loading="lazy" class="w-24 h-24 object-cover rounded-lg shrink-0">
+                                    <!--[if ENDBLOCK]><![endif]-->                                </a>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    
+                                    <a href="https://anapec.ma/blog/post/lancement-officiel-du-programme-idmaj-au-profit-des-non-diplomes-un-nouveau-levier-pour-linsertion-professionnelle-des-jeunes"><i
+                                            class="fa-light fa-calendar-days"></i>
+                                        <!--[if BLOCK]><![endif]-->                                        il y a 6 mois
+                                        <!--[if ENDBLOCK]><![endif]--></a>
+                                    <a href="https://anapec.ma/blog/post/lancement-officiel-du-programme-idmaj-au-profit-des-non-diplomes-un-nouveau-levier-pour-linsertion-professionnelle-des-jeunes"><i class="fa-light fa-clock"></i>
+                                        <!--[if BLOCK]><![endif]-->                                        2 min read
+                                        <!--[if ENDBLOCK]><![endif]--></a>
+
+                                </div>
+                                <h3 class="box-title"><a href="https://anapec.ma/blog/post/lancement-officiel-du-programme-idmaj-au-profit-des-non-diplomes-un-nouveau-levier-pour-linsertion-professionnelle-des-jeunes">Lancement officiel du programme « IDMAJ » au profit des non-diplômés : un nouveau levier pour l’insertion professionnelle des jeunes</a></h3>
+                                <p class="blog-text">La ville de Rabat a abrité, le vendredi 13 mars 2026, le lancement officiel du programme « IDMAJ » , en présence de M. Younes Sekkouri, Ministre de l’Inclusion économique, de la Petite Entreprise, de l’Emploi et des Compétences, et de M. Abdellah Chouikh, Directeur Général de l’Agence Nationale de Promotion de l’Emploi et des Compétences (ANAPEC).</p>
+                                <div class="blog-bottom">
+                                    <a href="https://anapec.ma/blog/post/lancement-officiel-du-programme-idmaj-au-profit-des-non-diplomes-un-nouveau-levier-pour-linsertion-professionnelle-des-jeunes" class="author"><img
+                                            src="https://anapec.ma/img/logo.png" alt="anapec"> By
+                                        ANAPEC</a>
+                                    <a href="https://anapec.ma/blog/post/lancement-officiel-du-programme-idmaj-au-profit-des-non-diplomes-un-nouveau-levier-pour-linsertion-professionnelle-des-jeunes" class="line-btn">Read More<i
+                                            class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="swiper-slide">
+                        <div class="blog-card">
+                            <div class="ribbon ribbon-top-left"><span>
+                                    Actualités
+                                </span></div>
+                            <div class="blog-img">
+                                <a href="https://anapec.ma/blog/post/signature-dune-convention-cadre-pour-un-emploi-saisonnier-agricole-structure-et-durable">
+                                    <!--[if BLOCK]><![endif]-->                                    <img src="https://anapec.ma/storage/ink/01KTRCMC83QPWM13FV9MXRKH7H.jpg" alt="Signature d&#039;une convention-cadre pour un emploi saisonnier agricole structuré et durable"
+                                        loading="lazy" class="w-24 h-24 object-cover rounded-lg shrink-0">
+                                    <!--[if ENDBLOCK]><![endif]-->                                </a>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    
+                                    <a href="https://anapec.ma/blog/post/signature-dune-convention-cadre-pour-un-emploi-saisonnier-agricole-structure-et-durable"><i
+                                            class="fa-light fa-calendar-days"></i>
+                                        <!--[if BLOCK]><![endif]-->                                        il y a 6 mois
+                                        <!--[if ENDBLOCK]><![endif]--></a>
+                                    <a href="https://anapec.ma/blog/post/signature-dune-convention-cadre-pour-un-emploi-saisonnier-agricole-structure-et-durable"><i class="fa-light fa-clock"></i>
+                                        <!--[if BLOCK]><![endif]-->                                        1 min read
+                                        <!--[if ENDBLOCK]><![endif]--></a>
+
+                                </div>
+                                <h3 class="box-title"><a href="https://anapec.ma/blog/post/signature-dune-convention-cadre-pour-un-emploi-saisonnier-agricole-structure-et-durable">Signature d&#039;une convention-cadre pour un emploi saisonnier agricole structuré et durable</a></h3>
+                                <p class="blog-text">Face à la saisonnalité et aux enjeux structurels qui caractérisent l&#039;emploi agricole, l’ANAPEC a pris part à la signature d’une convention-cadre aux côtés des acteurs publics et professionnels de l’emploi et de l’agriculture</p>
+                                <div class="blog-bottom">
+                                    <a href="https://anapec.ma/blog/post/signature-dune-convention-cadre-pour-un-emploi-saisonnier-agricole-structure-et-durable" class="author"><img
+                                            src="https://anapec.ma/img/logo.png" alt="anapec"> By
+                                        ANAPEC</a>
+                                    <a href="https://anapec.ma/blog/post/signature-dune-convention-cadre-pour-un-emploi-saisonnier-agricole-structure-et-durable" class="line-btn">Read More<i
+                                            class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="swiper-slide">
+                        <div class="blog-card">
+                            <div class="ribbon ribbon-top-left"><span>
+                                    Annonces
+                                </span></div>
+                            <div class="blog-img">
+                                <a href="https://anapec.ma/blog/post/%F0%9D%99%85%F0%9D%99%A4%F0%9D%99%97%20%F0%9D%98%BF%F0%9D%99%96%F0%9D%99%AE%20%E2%80%93%20%F0%9D%99%81%C3%A8%F0%9D%99%A8%20%F0%9D%99%88%F0%9D%99%9A%F0%9D%99%A0%F0%9D%99%A3%C3%A8%F0%9D%99%A8">
+                                    <!--[if BLOCK]><![endif]-->                                    <img src="https://anapec.ma/storage/ink/01KTP17DSFGW29155XA59GZTRR.jpg" alt="𝙅𝙤𝙗 𝘿𝙖𝙮 – 𝙁è𝙨 𝙈𝙚𝙠𝙣è𝙨"
+                                        loading="lazy" class="w-24 h-24 object-cover rounded-lg shrink-0">
+                                    <!--[if ENDBLOCK]><![endif]-->                                </a>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    
+                                    <a href="https://anapec.ma/blog/post/%F0%9D%99%85%F0%9D%99%A4%F0%9D%99%97%20%F0%9D%98%BF%F0%9D%99%96%F0%9D%99%AE%20%E2%80%93%20%F0%9D%99%81%C3%A8%F0%9D%99%A8%20%F0%9D%99%88%F0%9D%99%9A%F0%9D%99%A0%F0%9D%99%A3%C3%A8%F0%9D%99%A8"><i
+                                            class="fa-light fa-calendar-days"></i>
+                                        <!--[if BLOCK]><![endif]-->                                        il y a 6 mois
+                                        <!--[if ENDBLOCK]><![endif]--></a>
+                                    <a href="https://anapec.ma/blog/post/%F0%9D%99%85%F0%9D%99%A4%F0%9D%99%97%20%F0%9D%98%BF%F0%9D%99%96%F0%9D%99%AE%20%E2%80%93%20%F0%9D%99%81%C3%A8%F0%9D%99%A8%20%F0%9D%99%88%F0%9D%99%9A%F0%9D%99%A0%F0%9D%99%A3%C3%A8%F0%9D%99%A8"><i class="fa-light fa-clock"></i>
+                                        <!--[if BLOCK]><![endif]-->                                        1 min read
+                                        <!--[if ENDBLOCK]><![endif]--></a>
+
+                                </div>
+                                <h3 class="box-title"><a href="https://anapec.ma/blog/post/%F0%9D%99%85%F0%9D%99%A4%F0%9D%99%97%20%F0%9D%98%BF%F0%9D%99%96%F0%9D%99%AE%20%E2%80%93%20%F0%9D%99%81%C3%A8%F0%9D%99%A8%20%F0%9D%99%88%F0%9D%99%9A%F0%9D%99%A0%F0%9D%99%A3%C3%A8%F0%9D%99%A8">𝙅𝙤𝙗 𝘿𝙖𝙮 – 𝙁è𝙨 𝙈𝙚𝙠𝙣è𝙨</a></h3>
+                                <p class="blog-text">L’ANAPEC Fès-Meknès, en partenariat avec la Chambre de Commerce, d’Industrie et de Services de la région Fès-Meknès et la Fondation Forum Économique Fès-Meknès, vous donne rendez-vous au Job Day organisé sous le slogan:
+
+  « Le 25 Juin à Fès, Ton emploi t’appelle » </p>
+                                <div class="blog-bottom">
+                                    <a href="https://anapec.ma/blog/post/%F0%9D%99%85%F0%9D%99%A4%F0%9D%99%97%20%F0%9D%98%BF%F0%9D%99%96%F0%9D%99%AE%20%E2%80%93%20%F0%9D%99%81%C3%A8%F0%9D%99%A8%20%F0%9D%99%88%F0%9D%99%9A%F0%9D%99%A0%F0%9D%99%A3%C3%A8%F0%9D%99%A8" class="author"><img
+                                            src="https://anapec.ma/img/logo.png" alt="anapec"> By
+                                        ANAPEC</a>
+                                    <a href="https://anapec.ma/blog/post/%F0%9D%99%85%F0%9D%99%A4%F0%9D%99%97%20%F0%9D%98%BF%F0%9D%99%96%F0%9D%99%AE%20%E2%80%93%20%F0%9D%99%81%C3%A8%F0%9D%99%A8%20%F0%9D%99%88%F0%9D%99%9A%F0%9D%99%A0%F0%9D%99%A3%C3%A8%F0%9D%99%A8" class="line-btn">Read More<i
+                                            class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="swiper-slide">
+                        <div class="blog-card">
+                            <div class="ribbon ribbon-top-left"><span>
+                                    Actualités
+                                </span></div>
+                            <div class="blog-img">
+                                <a href="https://anapec.ma/blog/post/visite-tchad">
+                                    <!--[if BLOCK]><![endif]-->                                    <img src="https://anapec.ma/storage/ink/01KTNZZTT00280EF9KAJSD27BQ.jpg" alt="𝙇’𝘼𝙉𝘼𝙋𝙀𝘾 𝘼𝘾𝘾𝙐𝙀𝙄𝙇𝙇𝙀 𝙇’𝙊𝙉𝘼𝙋𝙀 𝘿𝙐 𝙏𝘾𝙃𝘼𝘿"
+                                        loading="lazy" class="w-24 h-24 object-cover rounded-lg shrink-0">
+                                    <!--[if ENDBLOCK]><![endif]-->                                </a>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    
+                                    <a href="https://anapec.ma/blog/post/visite-tchad"><i
+                                            class="fa-light fa-calendar-days"></i>
+                                        <!--[if BLOCK]><![endif]-->                                        il y a 8 mois
+                                        <!--[if ENDBLOCK]><![endif]--></a>
+                                    <a href="https://anapec.ma/blog/post/visite-tchad"><i class="fa-light fa-clock"></i>
+                                        <!--[if BLOCK]><![endif]-->                                        1 min read
+                                        <!--[if ENDBLOCK]><![endif]--></a>
+
+                                </div>
+                                <h3 class="box-title"><a href="https://anapec.ma/blog/post/visite-tchad">𝙇’𝘼𝙉𝘼𝙋𝙀𝘾 𝘼𝘾𝘾𝙐𝙀𝙄𝙇𝙇𝙀 𝙇’𝙊𝙉𝘼𝙋𝙀 𝘿𝙐 𝙏𝘾𝙃𝘼𝘿</a></h3>
+                                <p class="blog-text">L’ANAPEC a accueilli, du 06 au 08 avril 2026, une délégation de haut niveau de l’ONAPE, service public de l’emploi du Tchad, dans le cadre d’une visite d’étude stratégique.</p>
+                                <div class="blog-bottom">
+                                    <a href="https://anapec.ma/blog/post/visite-tchad" class="author"><img
+                                            src="https://anapec.ma/img/logo.png" alt="anapec"> By
+                                        ANAPEC</a>
+                                    <a href="https://anapec.ma/blog/post/visite-tchad" class="line-btn">Read More<i
+                                            class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="swiper-slide">
+                        <div class="blog-card">
+                            <div class="ribbon ribbon-top-left"><span>
+                                    Actualités
+                                </span></div>
+                            <div class="blog-img">
+                                <a href="https://anapec.ma/blog/post/e-ee">
+                                    <!--[if BLOCK]><![endif]-->                                    <img src="https://anapec.ma/storage/ink/01KTRGHXH0JD41WRXGQ89G0YPP.jpg" alt="𝙀𝙣𝙜𝙖𝙜𝙚𝙢𝙚𝙣𝙩 𝙨𝙩𝙧𝙖𝙩é𝙜𝙞𝙦𝙪𝙚 : 𝙡’𝘼𝙉𝘼𝙋𝙀𝘾, 𝙥𝙖𝙧𝙩𝙚𝙣𝙖𝙞𝙧𝙚 𝙙𝙚 𝙧é𝙛é𝙧𝙚𝙣𝙘𝙚 𝙙𝙪 𝙧𝙚𝙩𝙖𝙞𝙡 𝙢𝙖𝙧𝙤𝙘𝙖𝙞𝙣"
+                                        loading="lazy" class="w-24 h-24 object-cover rounded-lg shrink-0">
+                                    <!--[if ENDBLOCK]><![endif]-->                                </a>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    
+                                    <a href="https://anapec.ma/blog/post/e-ee"><i
+                                            class="fa-light fa-calendar-days"></i>
+                                        <!--[if BLOCK]><![endif]-->                                        il y a 10 mois
+                                        <!--[if ENDBLOCK]><![endif]--></a>
+                                    <a href="https://anapec.ma/blog/post/e-ee"><i class="fa-light fa-clock"></i>
+                                        <!--[if BLOCK]><![endif]-->                                        1 min read
+                                        <!--[if ENDBLOCK]><![endif]--></a>
+
+                                </div>
+                                <h3 class="box-title"><a href="https://anapec.ma/blog/post/e-ee">𝙀𝙣𝙜𝙖𝙜𝙚𝙢𝙚𝙣𝙩 𝙨𝙩𝙧𝙖𝙩é𝙜𝙞𝙦𝙪𝙚 : 𝙡’𝘼𝙉𝘼𝙋𝙀𝘾, 𝙥𝙖𝙧𝙩𝙚𝙣𝙖𝙞𝙧𝙚 𝙙𝙚 𝙧é𝙛é𝙧𝙚𝙣𝙘𝙚 𝙙𝙪 𝙧𝙚𝙩𝙖𝙞𝙡 𝙢𝙖𝙧𝙤𝙘𝙖𝙞𝙣</a></h3>
+                                <p class="blog-text">À l’occasion du Forum National du Commerce – Commerce du Maroc 2030 à Marrakech, l’ANAPEC confirme son rôle d’acteur clé dans l’accompagnement des dynamiques sectorielles, à travers un partenariat stratégique tripartite entre le Ministère de l’Industrie et du Commerce, représenté par Monsieur le Ministre Ryad Mezzour, l’ANAPEC représentée par le Directeur Général M. Abdellah Chouikh, et One Retail SA représentée par son Administrateur Directeur Général M. Hicham Kitane.</p>
+                                <div class="blog-bottom">
+                                    <a href="https://anapec.ma/blog/post/e-ee" class="author"><img
+                                            src="https://anapec.ma/img/logo.png" alt="anapec"> By
+                                        ANAPEC</a>
+                                    <a href="https://anapec.ma/blog/post/e-ee" class="line-btn">Read More<i
+                                            class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="swiper-slide">
+                        <div class="blog-card">
+                            <div class="ribbon ribbon-top-left"><span>
+                                    Actualités
+                                </span></div>
+                            <div class="blog-img">
+                                <a href="https://anapec.ma/blog/post/-1">
+                                    <!--[if BLOCK]><![endif]-->                                    <img src="https://anapec.ma/storage/ink/01KTRH25WMY08ZAPTC6P7AHJTZ.jpg" alt="𝐥’𝐀𝐍𝐀𝐏𝐄𝐂 𝐞𝐧 𝐚𝐩𝐩𝐮𝐢 𝐚𝐮𝐱 𝐭𝐚𝐥𝐞𝐧𝐭𝐬 𝐝𝐞 𝐥’𝐎𝐟𝐟𝐬𝐡𝐨𝐫𝐢𝐧𝐠"
+                                        loading="lazy" class="w-24 h-24 object-cover rounded-lg shrink-0">
+                                    <!--[if ENDBLOCK]><![endif]-->                                </a>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    
+                                    <a href="https://anapec.ma/blog/post/-1"><i
+                                            class="fa-light fa-calendar-days"></i>
+                                        <!--[if BLOCK]><![endif]-->                                        il y a 10 mois
+                                        <!--[if ENDBLOCK]><![endif]--></a>
+                                    <a href="https://anapec.ma/blog/post/-1"><i class="fa-light fa-clock"></i>
+                                        <!--[if BLOCK]><![endif]-->                                        1 min read
+                                        <!--[if ENDBLOCK]><![endif]--></a>
+
+                                </div>
+                                <h3 class="box-title"><a href="https://anapec.ma/blog/post/-1">𝐥’𝐀𝐍𝐀𝐏𝐄𝐂 𝐞𝐧 𝐚𝐩𝐩𝐮𝐢 𝐚𝐮𝐱 𝐭𝐚𝐥𝐞𝐧𝐭𝐬 𝐝𝐞 𝐥’𝐎𝐟𝐟𝐬𝐡𝐨𝐫𝐢𝐧𝐠</a></h3>
+                                <p class="blog-text">Mobilisée pour accompagner les dynamismes de la transition numérique, en soutenant la compétitivité des entreprises et l’employabilité des talents dans le secteur de l’Offshoring, l’ANAPEC, sous la tutelle du Ministère de l’Inclusion Économique, de la Petite Entreprise, de l’Emploi et des Compétences, a conclu, ce mardi 27 janvier, une convention de partenariat pour le déploiement de la Prime à la Formation au bénéfice des acteurs de ce secteur.</p>
+                                <div class="blog-bottom">
+                                    <a href="https://anapec.ma/blog/post/-1" class="author"><img
+                                            src="https://anapec.ma/img/logo.png" alt="anapec"> By
+                                        ANAPEC</a>
+                                    <a href="https://anapec.ma/blog/post/-1" class="line-btn">Read More<i
+                                            class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--[if ENDBLOCK]><![endif]-->
+
+
+
+
+
+                </div>
+            </div>
+            <button data-slider-prev="#blogSlider2" class="slider-arrow style3 slider-prev"><i
+                    class="far fa-arrow-left"></i></button>
+            <button data-slider-next="#blogSlider2" class="slider-arrow style3 slider-next"><i
+                    class="far fa-arrow-right"></i></button>
+        </div>
+    </div>
+    <div class="shape-mockup" data-bottom="0" data-left="0">
+        <div class="particle-2 small" id="particle-4"></div>
+    </div>
+</section>    <div wire:key="lw-2358860366-6-1" wire:snapshot="{&quot;data&quot;:{&quot;locations&quot;:[[[{&quot;id&quot;:53,&quot;agency&quot;:&quot;AIN SEBAA&quot;,&quot;address&quot;:&quot;El Oulja 2 lot 103 , Angle all\u00e9e des figues et all\u00e9e Mimouza, Ain Sebaa\n\n&quot;,&quot;city&quot;:&quot;CASABLANCA&quot;,&quot;phone&quot;:&quot;05 22 66 41 92&quot;,&quot;latitude&quot;:&quot;33.6031070&quot;,&quot;longitude&quot;:&quot;-7.5293260&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:55,&quot;agency&quot;:&quot;HAY EL HASSANI&quot;,&quot;address&quot;:&quot;239 bd Oum Rabii Oulfa Casablanca\n&quot;,&quot;city&quot;:&quot;CASABLANCA&quot;,&quot;phone&quot;:&quot;05 22 93 40 81&quot;,&quot;latitude&quot;:&quot;33.5595726&quot;,&quot;longitude&quot;:&quot;-7.6775877&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:56,&quot;agency&quot;:&quot;ZELLAQA&quot;,&quot;address&quot;:&quot;Bd des FAR, Place Zellaqa, 61 rue Zid ou Hmad Casablanca\n&quot;,&quot;city&quot;:&quot;Casablanca&quot;,&quot;phone&quot;:&quot;522 44 11 70&quot;,&quot;latitude&quot;:&quot;33.5968680&quot;,&quot;longitude&quot;:&quot;-7.6094650&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:57,&quot;agency&quot;:&quot;BERNOUSSI&quot;,&quot;address&quot;:&quot;Bd Lalla Asmae, Sidi Moumen Jdid, (Centre INDH) Casablanca\n&quot;,&quot;city&quot;:&quot;CASABLANCA&quot;,&quot;phone&quot;:&quot;05 22 72 45 51&quot;,&quot;latitude&quot;:&quot;33.6156890&quot;,&quot;longitude&quot;:&quot;-7.4854550&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:58,&quot;agency&quot;:&quot;BERRECHID&quot;,&quot;address&quot;:&quot;Rue Tarik Bnou Ziad et Moulay Hassan, Imm Municipalit\u00e9 de Berrechid\n&quot;,&quot;city&quot;:&quot;BERRECHID&quot;,&quot;phone&quot;:&quot;05 22 33 63 20&quot;,&quot;latitude&quot;:&quot;30.3468280&quot;,&quot;longitude&quot;:&quot;-7.5892670&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:63,&quot;agency&quot;:&quot;TAOUANATE&quot;,&quot;address&quot;:&quot;Demna Route De Taounate\n&quot;,&quot;city&quot;:&quot;TAOUANATE&quot;,&quot;phone&quot;:&quot;535 68 70 62&quot;,&quot;latitude&quot;:&quot;34.5359670&quot;,&quot;longitude&quot;:&quot;-4.6386160&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:64,&quot;agency&quot;:&quot;MISSOUR&quot;,&quot;address&quot;:&quot;Avenue Hassan II centre de Messour Immeuble Bou A\u00e2bidi\n&quot;,&quot;city&quot;:&quot;MISSOUR&quot;,&quot;phone&quot;:&quot;05 35 58 50 22&quot;,&quot;latitude&quot;:&quot;33.0452910&quot;,&quot;longitude&quot;:&quot;-3.9949040&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:65,&quot;agency&quot;:&quot;MARRAKECH ENNAKHIL&quot;,&quot;address&quot;:&quot;Boulevard Yaakoub Al mansour n\u00b01 Gu\u00e9liz Marrakech\n&quot;,&quot;city&quot;:&quot;MARRAKECH&quot;,&quot;phone&quot;:&quot;05 24 44 99 21 \/ 44 75 3&quot;,&quot;latitude&quot;:&quot;31.6392750&quot;,&quot;longitude&quot;:&quot;-8.0041700&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:66,&quot;agency&quot;:&quot;CHICHAOUA&quot;,&quot;address&quot;:&quot;Bloc B et C Quartier administratif pr\u00e8s de l&#039;h\u00f4pital provincial\n&quot;,&quot;city&quot;:&quot;CHICHAOUA&quot;,&quot;phone&quot;:&quot;05 24 35 38 90&quot;,&quot;latitude&quot;:&quot;31.5401230&quot;,&quot;longitude&quot;:&quot;-8.7678020&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:67,&quot;agency&quot;:&quot;BENGURIR&quot;,&quot;address&quot;:&quot;Lot Benhania N\u00b04 Bd Mohamed V\n&quot;,&quot;city&quot;:&quot;BENGUERIR&quot;,&quot;phone&quot;:&quot;05 24 31 65 24&quot;,&quot;latitude&quot;:&quot;32.2412545&quot;,&quot;longitude&quot;:&quot;-7.9581675&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:68,&quot;agency&quot;:&quot;SAFI&quot;,&quot;address&quot;:&quot;Villa Omnia, Av Moulay Youssef \n&quot;,&quot;city&quot;:&quot;SAFI&quot;,&quot;phone&quot;:&quot;05 24 62 40 06&quot;,&quot;latitude&quot;:&quot;32.2993473&quot;,&quot;longitude&quot;:&quot;-9.2346924&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:69,&quot;agency&quot;:&quot;MARRAKECH MENARA&quot;,&quot;address&quot;:&quot;Maison des associations et des initiatives locales MAIL-BD Essaouira, BD Hay Hassani-Marrakech\n&quot;,&quot;city&quot;:&quot;MARRAKECH&quot;,&quot;phone&quot;:&quot;05 24 49 29 88&quot;,&quot;latitude&quot;:&quot;31.6279474&quot;,&quot;longitude&quot;:&quot;-8.0438107&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:70,&quot;agency&quot;:&quot;EL HAOUZ&quot;,&quot;address&quot;:&quot;Lot Tisslit Route Mly Brahim Pr\u00e8s de Caf\u00e9 Tinmele\n&quot;,&quot;city&quot;:&quot;TAHANNAOUT&quot;,&quot;phone&quot;:&quot;05 24 48 40 80&quot;,&quot;latitude&quot;:&quot;31.3580730&quot;,&quot;longitude&quot;:&quot;-7.9488350&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:71,&quot;agency&quot;:&quot;LAAYOUNE&quot;,&quot;address&quot;:&quot;Angle Av 20 Aout et Rue 06 Hay Moulay Rachid\n&quot;,&quot;city&quot;:&quot;LAAYOUNE&quot;,&quot;phone&quot;:&quot;05 28 99 36 30&quot;,&quot;latitude&quot;:&quot;27.1513544&quot;,&quot;longitude&quot;:&quot;-13.1970960&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:72,&quot;agency&quot;:&quot;DAKHLA&quot;,&quot;address&quot;:&quot;7 Avenue Ahmed Benchekroun, Massira 1 Dakhla.\n&quot;,&quot;city&quot;:&quot;DAKHLA&quot;,&quot;phone&quot;:&quot;05 28 93 16 06&quot;,&quot;latitude&quot;:&quot;23.6899378&quot;,&quot;longitude&quot;:&quot;-15.9383535&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:73,&quot;agency&quot;:&quot;GUELMIM  &quot;,&quot;address&quot;:&quot;Avenue Mehdi Ben Toumarte Hay Al Fida Guelmim \n&quot;,&quot;city&quot;:&quot;GUELMIM  &quot;,&quot;phone&quot;:&quot;05 28 77 06 66&quot;,&quot;latitude&quot;:&quot;28.9940490&quot;,&quot;longitude&quot;:&quot;-10.0546450&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:74,&quot;agency&quot;:&quot;SOUS MASSA&quot;,&quot;address&quot;:&quot;3 Bd Abderrahim Bouabid 1er  \u00e9tage Agadir\n&quot;,&quot;city&quot;:&quot;AGADIR&quot;,&quot;phone&quot;:&quot;05 28 21 12 00&quot;,&quot;latitude&quot;:&quot;30.4096970&quot;,&quot;longitude&quot;:&quot;-9.5842280&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:75,&quot;agency&quot;:&quot;OUARZAZAT&quot;,&quot;address&quot;:&quot;AV Mohamed V Ouarzazate\n&quot;,&quot;city&quot;:&quot;OUARZAZAT&quot;,&quot;phone&quot;:&quot;05 24 88 88 10&quot;,&quot;latitude&quot;:&quot;30.9205280&quot;,&quot;longitude&quot;:&quot;-6.9142100&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:76,&quot;agency&quot;:&quot;ZAGORA&quot;,&quot;address&quot;:&quot;Av Mohamed V N\u00b0 284, Lot Draa Zagora\n&quot;,&quot;city&quot;:&quot;ZAGORA&quot;,&quot;phone&quot;:&quot;05 24 83 84 85&quot;,&quot;latitude&quot;:&quot;30.3452680&quot;,&quot;longitude&quot;:&quot;-5.8383090&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:77,&quot;agency&quot;:&quot;BIOUGRA&quot;,&quot;address&quot;:&quot;22 Av Hassan II Biougra\n&quot;,&quot;city&quot;:&quot;BIOUGRA&quot;,&quot;phone&quot;:&quot;05 28 81 92 19&quot;,&quot;latitude&quot;:&quot;30.2177620&quot;,&quot;longitude&quot;:&quot;-9.3719720&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:78,&quot;agency&quot;:&quot;AIT MELLOUL&quot;,&quot;address&quot;:&quot;N\u00b010 la Fourche AV Mohamed VI Ait Melloul\n&quot;,&quot;city&quot;:&quot;AIT MELLOUL&quot;,&quot;phone&quot;:&quot;05 28 24 51 06&quot;,&quot;latitude&quot;:&quot;30.3469340&quot;,&quot;longitude&quot;:&quot;-9.5015080&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:79,&quot;agency&quot;:&quot;AGADIR&quot;,&quot;address&quot;:&quot;3 Bd Abderrahim Bouabid  Agadir\n&quot;,&quot;city&quot;:&quot;AGADIR&quot;,&quot;phone&quot;:&quot;05 28 22 40 45 &quot;,&quot;latitude&quot;:&quot;30.4096970&quot;,&quot;longitude&quot;:&quot;-9.5842280&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:80,&quot;agency&quot;:&quot;TAROUDANT&quot;,&quot;address&quot;:&quot;Imm Ait Aazizou Route nationale 10 MHITA  Taroudant\n&quot;,&quot;city&quot;:&quot;TAROUDANT &quot;,&quot;phone&quot;:&quot;05 28 55 17 82&quot;,&quot;latitude&quot;:&quot;30.4773490&quot;,&quot;longitude&quot;:&quot;-8.8632150&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:81,&quot;agency&quot;:&quot;TIZNIT&quot;,&quot;address&quot;:&quot;7 Boulvard Hassan II Tiznit\n\n&quot;,&quot;city&quot;:&quot;TIZNIT &quot;,&quot;phone&quot;:&quot;05 28 60 29 23&quot;,&quot;latitude&quot;:&quot;29.6947088&quot;,&quot;longitude&quot;:&quot;-9.7309289&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:82,&quot;agency&quot;:&quot;SIDI IFNI&quot;,&quot;address&quot;:&quot;Service Technique Municipal Sidi Ifni \n&quot;,&quot;city&quot;:&quot;SIDI IFNI&quot;,&quot;phone&quot;:&quot;05 28 78 09 81&quot;,&quot;latitude&quot;:&quot;29.3809030&quot;,&quot;longitude&quot;:&quot;-10.1772900&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:83,&quot;agency&quot;:&quot;TINGHIR&quot;,&quot;address&quot;:&quot;AV des FAR Tinghir\n&quot;,&quot;city&quot;:&quot;TINGHIR&quot;,&quot;phone&quot;:&quot;05 24 83 33 84&quot;,&quot;latitude&quot;:&quot;31.5214920&quot;,&quot;longitude&quot;:&quot;-5.5330380&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:84,&quot;agency&quot;:&quot;TANGER&quot;,&quot;address&quot;:&quot;Angle Avenue Omar Ben Khattab et Rue Ibn Aachir N\u00b0 553 J, 6\u00e8me \u00e9tage, Tanger\n&quot;,&quot;city&quot;:&quot;TANGER&quot;,&quot;phone&quot;:&quot;05 39 94 61 58\/72\/83&quot;,&quot;latitude&quot;:&quot;35.7729293&quot;,&quot;longitude&quot;:&quot;-5.8078174&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:85,&quot;agency&quot;:&quot;TETOUAN&quot;,&quot;address&quot;:&quot;R\u00e9sidence Annouzha Imm A \u2013 Avenue AL Massira Al Khadra\n&quot;,&quot;city&quot;:&quot;TETOUAN&quot;,&quot;phone&quot;:&quot;05 39 99 71 18\/05 39 99 &quot;,&quot;latitude&quot;:&quot;35.5863420&quot;,&quot;longitude&quot;:&quot;-5.3564790&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:86,&quot;agency&quot;:&quot;M&#039;DIQ&quot;,&quot;address&quot;:&quot;Avenue Angle Moussa Ibn Noussair et Abdelkrim El Khattabi El M&#039;DIQ\n\n&quot;,&quot;city&quot;:&quot;LARACHE&quot;,&quot;phone&quot;:&quot;05 39 66 44 88&quot;,&quot;latitude&quot;:&quot;35.6851390&quot;,&quot;longitude&quot;:&quot;-5.3235270&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:87,&quot;agency&quot;:&quot;CHEFCHAOUEN&quot;,&quot;address&quot;:&quot;Rue Moulay Driss CHEFCHAOUN\n&quot;,&quot;city&quot;:&quot;CHEFCHAOUEN&quot;,&quot;phone&quot;:&quot;05 39 98 85 01&quot;,&quot;latitude&quot;:&quot;35.1673885&quot;,&quot;longitude&quot;:&quot;-5.2660839&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:88,&quot;agency&quot;:&quot;TANGER FAHS ENJARA&quot;,&quot;address&quot;:&quot;42, Lotissement Sabrine, Rue Tarik Ben Ziad - Drissia -Tanger\n\n&quot;,&quot;city&quot;:&quot;TANGER&quot;,&quot;phone&quot;:&quot;05 39 95 10 10&quot;,&quot;latitude&quot;:&quot;35.7444100&quot;,&quot;longitude&quot;:&quot;-5.7996040&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:89,&quot;agency&quot;:&quot;KENITRA&quot;,&quot;address&quot;:&quot;Angle My Abderrahmane et Rue Hassan Ibn Tabit, R\u00e9sid Rabwa, K\u00e9nitra\n&quot;,&quot;city&quot;:&quot;KENITRA&quot;,&quot;phone&quot;:&quot;05 37 36 17 86 05 37 36&quot;,&quot;latitude&quot;:&quot;34.2577710&quot;,&quot;longitude&quot;:&quot;-6.5848550&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:90,&quot;agency&quot;:&quot;L&#039;ORIENTAL&quot;,&quot;address&quot;:&quot;Angle Bd Med V et Rue d\u2019Agadir  \u2013 Oujda\n\n&quot;,&quot;city&quot;:&quot;OUJDA&quot;,&quot;phone&quot;:&quot;05 36 69 62 54&quot;,&quot;latitude&quot;:&quot;34.6867340&quot;,&quot;longitude&quot;:&quot;-1.9127000&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:91,&quot;agency&quot;:&quot;NADOR&quot;,&quot;address&quot;:&quot;Bd Sakia Hamra Rue 26 N\u00b0 24 \u2013 Nador\n\n&quot;,&quot;city&quot;:&quot;NADOR&quot;,&quot;phone&quot;:&quot;05 36 32 08 47&quot;,&quot;latitude&quot;:&quot;35.1702422&quot;,&quot;longitude&quot;:&quot;-2.9309668&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:92,&quot;agency&quot;:&quot;TAOURIRT&quot;,&quot;address&quot;:&quot;Boulevard Maghreb Arabi N\u00b0 499 Bis\n&quot;,&quot;city&quot;:&quot;TAOURIRT&quot;,&quot;phone&quot;:&quot;05 36 67 80 08&quot;,&quot;latitude&quot;:&quot;34.4153516&quot;,&quot;longitude&quot;:&quot;-2.8980873&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:93,&quot;agency&quot;:&quot;JERRADA&quot;,&quot;address&quot;:&quot;25 Boulevard Hassan II Hay Razi\n\n&quot;,&quot;city&quot;:&quot;JERRADA&quot;,&quot;phone&quot;:&quot;05 36 82 20 79&quot;,&quot;latitude&quot;:&quot;34.3114020&quot;,&quot;longitude&quot;:&quot;-2.1593640&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:95,&quot;agency&quot;:&quot;BERKANE &quot;,&quot;address&quot;:&quot; Angle Bd Mohamed V et Rue Sidi Ahmeda berkane ,  \n&quot;,&quot;city&quot;:&quot;BERKANE &quot;,&quot;phone&quot;:&quot;05 36 23 19 41&quot;,&quot;latitude&quot;:&quot;34.9287273&quot;,&quot;longitude&quot;:&quot;-2.3257223&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:96,&quot;agency&quot;:&quot;GUERCIF&quot;,&quot;address&quot;:&quot;&quot;,&quot;city&quot;:&quot;GUERCIF&quot;,&quot;phone&quot;:&quot;05 35 67 56 23&quot;,&quot;latitude&quot;:&quot;34.2266380&quot;,&quot;longitude&quot;:&quot;-3.3440160&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:98,&quot;agency&quot;:&quot;OUJDA&quot;,&quot;address&quot;:&quot;Angle Bd Med V et Rue d\u2019Agadir  \u2013 Oujda\n&quot;,&quot;city&quot;:&quot;OUJDA&quot;,&quot;phone&quot;:&quot;&quot;,&quot;latitude&quot;:&quot;34.6864900&quot;,&quot;longitude&quot;:&quot;-1.9125000&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:99,&quot;agency&quot;:&quot;GRAND CASA&quot;,&quot;address&quot;:&quot;7 \u00e8me Etage, N\u00b0213, Imm. Yousra Centre, Rond Poind d&#039;Europe Boulevard La r\u00e9sistance Casablanca \n&quot;,&quot;city&quot;:&quot;CASABLANCA&quot;,&quot;phone&quot;:&quot;05 22 26 04 64\/58\/66&quot;,&quot;latitude&quot;:&quot;33.5834009&quot;,&quot;longitude&quot;:&quot;-7.6167919&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:100,&quot;agency&quot;:&quot;BEN MSIK&quot;,&quot;address&quot;:&quot;24, Boulvard Alwahda L&#039;Ifriquiya Casablanca\n&quot;,&quot;city&quot;:&quot;CASABLANCA&quot;,&quot;phone&quot;:&quot;05 22 56 95 75\/38 64 19&quot;,&quot;latitude&quot;:&quot;33.5566780&quot;,&quot;longitude&quot;:&quot;-7.5879854&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:101,&quot;agency&quot;:&quot;LA RESISTANCE&quot;,&quot;address&quot;:&quot;RC, Imm. Youssra centre n\u00b0 213, Rond Point d\u2019Europe Boulevard la r\u00e9sistance  Casablanca\n&quot;,&quot;city&quot;:&quot;CASABLANCA&quot;,&quot;phone&quot;:&quot;05 22 27 17 43\/48 10 94\/&quot;,&quot;latitude&quot;:&quot;33.5834009&quot;,&quot;longitude&quot;:&quot;-7.6167919&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:102,&quot;agency&quot;:&quot;ANFA&quot;,&quot;address&quot;:&quot;17 Rue Dara\u00e2 Bd Hassan II Casablanca\n&quot;,&quot;city&quot;:&quot;CASABLANCA&quot;,&quot;phone&quot;:&quot;05 22 27 32 67\/27 92 58\/&quot;,&quot;latitude&quot;:&quot;33.5780552&quot;,&quot;longitude&quot;:&quot;-7.6245473&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:103,&quot;agency&quot;:&quot;MOHAMMEDIA&quot;,&quot;address&quot;:&quot;Avenue des FAR, Immeuble Lachgar Mohammedia\n&quot;,&quot;city&quot;:&quot;CASABLANCA&quot;,&quot;phone&quot;:&quot;05 23 30 24 42&quot;,&quot;latitude&quot;:&quot;33.7015290&quot;,&quot;longitude&quot;:&quot;-7.3906150&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:106,&quot;agency&quot;:&quot;SETTAT&quot;,&quot;address&quot;:&quot;Angle Boulevard G\u00e9n\u00e9ral Kettani et place la libert\u00e9 \u2013 Settat\n&quot;,&quot;city&quot;:&quot;SETTAT&quot;,&quot;phone&quot;:&quot;05 23 72 46 74\/73\/72&quot;,&quot;latitude&quot;:&quot;33.0020770&quot;,&quot;longitude&quot;:&quot;-7.6221515&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:107,&quot;agency&quot;:&quot;BOUZNIKA&quot;,&quot;address&quot;:&quot;N\u00b062 Lotissement Ibnou Toumert My Driss 1 Avenue Hassan II Bouznika\n&quot;,&quot;city&quot;:&quot;BOUZNIKA&quot;,&quot;phone&quot;:&quot;05 37 74 58 67&quot;,&quot;latitude&quot;:&quot;33.7851151&quot;,&quot;longitude&quot;:&quot;-7.2102826&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:108,&quot;agency&quot;:&quot;KHOURIBGA&quot;,&quot;address&quot;:&quot;Boulevard Med VI BP 2039 Khouribga\n&quot;,&quot;city&quot;:&quot;KHOURIBGA&quot;,&quot;phone&quot;:&quot;05 23 49 93 63\/64&quot;,&quot;latitude&quot;:&quot;32.8869475&quot;,&quot;longitude&quot;:&quot;-6.9030357&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:109,&quot;agency&quot;:&quot;BENI MELLAL&quot;,&quot;address&quot;:&quot;R\u00e9sidence Houria Blvd Mohamed VI\n&quot;,&quot;city&quot;:&quot;BENI MELLAL&quot;,&quot;phone&quot;:&quot;0523486809\/481261&quot;,&quot;latitude&quot;:&quot;32.3303990&quot;,&quot;longitude&quot;:&quot;-6.3709327&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:111,&quot;agency&quot;:&quot;SEFROU&quot;,&quot;address&quot;:&quot;3 Avenue La marche Verte\n&quot;,&quot;city&quot;:&quot;SEFROU&quot;,&quot;phone&quot;:&quot;05 35 66 00 33\/49&quot;,&quot;latitude&quot;:&quot;33.9329680&quot;,&quot;longitude&quot;:&quot;-5.0556328&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:112,&quot;agency&quot;:&quot;TENSIFT ATLANTIQUE&quot;,&quot;address&quot;:&quot;Boulevard Yaakoub Al mansour n\u00b01 Gu\u00e9liz Marrakech\n&quot;,&quot;city&quot;:&quot;MARRAKECH&quot;,&quot;phone&quot;:&quot;05 24 45 73 46\/44 75 52&quot;,&quot;latitude&quot;:&quot;31.6392750&quot;,&quot;longitude&quot;:&quot;-8.0041700&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:113,&quot;agency&quot;:&quot;EL JADIDA&quot;,&quot;address&quot;:&quot;70, BD MED VI\u00a0\u00a0 El Jadida\n&quot;,&quot;city&quot;:&quot;EL JADIDA&quot;,&quot;phone&quot;:&quot;05 23 37 11 12\/15\/16&quot;,&quot;latitude&quot;:&quot;34.0240690&quot;,&quot;longitude&quot;:&quot;-6.8308680&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:114,&quot;agency&quot;:&quot;ESSAOUIRA&quot;,&quot;address&quot;:&quot;Chambre de Commerce et d&#039;industrie-Cit\u00e9 Administrative-Borj 1 Avenue Alaqaba\n&quot;,&quot;city&quot;:&quot;ESSAOUIRA&quot;,&quot;phone&quot;:&quot;05 24 78 54 05\/22&quot;,&quot;latitude&quot;:&quot;31.5012449&quot;,&quot;longitude&quot;:&quot;-9.7584244&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:115,&quot;agency&quot;:&quot;KELAA DES SRAGHNA&quot;,&quot;address&quot;:&quot;22 Bande El Mers Route de Beni Mellal El Kel\u00e2a des Sraghna\n&quot;,&quot;city&quot;:&quot;KELAA DES SRAGHNA&quot;,&quot;phone&quot;:&quot;05 24 41 01 02&quot;,&quot;latitude&quot;:&quot;32.0533481&quot;,&quot;longitude&quot;:&quot;-7.3980699&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:116,&quot;agency&quot;:&quot;ESSMARA&quot;,&quot;address&quot;:&quot;Boulevard Hassan II En face de la CNSS\n&quot;,&quot;city&quot;:&quot;ESSMARA&quot;,&quot;phone&quot;:&quot;05 28 80 23 33 &quot;,&quot;latitude&quot;:&quot;26.7424190&quot;,&quot;longitude&quot;:&quot;-11.6659908&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:117,&quot;agency&quot;:&quot;BOUJDOUR&quot;,&quot;address&quot;:&quot;AV HASSAN II IMM COMMUNE RURALE LAMSID\n&quot;,&quot;city&quot;:&quot;BOUJDOUR&quot;,&quot;phone&quot;:&quot;05 28 88 09 70&quot;,&quot;latitude&quot;:&quot;26.1299804&quot;,&quot;longitude&quot;:&quot;-14.4779343&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:118,&quot;agency&quot;:&quot;TATA&quot;,&quot;address&quot;:&quot;Lot N\u00b0 615 Avenue Hassan II-Lot  Annasr\n&quot;,&quot;city&quot;:&quot;TATA&quot;,&quot;phone&quot;:&quot;05 28 80 66 60 &quot;,&quot;latitude&quot;:&quot;29.7435970&quot;,&quot;longitude&quot;:&quot;-7.9580390&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:119,&quot;agency&quot;:&quot;TATA&quot;,&quot;address&quot;:&quot;Lot N\u00b0 615 Avenue Hassan II-Lot  Annasr\n&quot;,&quot;city&quot;:&quot;TATA&quot;,&quot;phone&quot;:&quot;05 28 80 66 60 &quot;,&quot;latitude&quot;:&quot;29.7435970&quot;,&quot;longitude&quot;:&quot;-7.9580390&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:121,&quot;agency&quot;:&quot;ASSA&quot;,&quot;address&quot;:&quot;Av Hassan II-Hay Zaouia Tijania\n&quot;,&quot;city&quot;:&quot;ASSA ZAG&quot;,&quot;phone&quot;:&quot;05 28 70 00 76 &quot;,&quot;latitude&quot;:&quot;28.6121873&quot;,&quot;longitude&quot;:&quot;-9.4346783&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:123,&quot;agency&quot;:&quot;LARACHE&quot;,&quot;address&quot;:&quot;31,Av Omar Ibn Abd El Aziz ,Lot Ismail Larache\n&quot;,&quot;city&quot;:&quot;LARACHE&quot;,&quot;phone&quot;:&quot;05 39 52 00 68&quot;,&quot;latitude&quot;:&quot;35.4798851&quot;,&quot;longitude&quot;:&quot;-5.9902405&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:124,&quot;agency&quot;:&quot;MEKNES TAFILALET&quot;,&quot;address&quot;:&quot;Rue Kiffa Immeuble Hakim Ville Nouvelle Mekn\u00e8s\n&quot;,&quot;city&quot;:&quot;MEKNES&quot;,&quot;phone&quot;:&quot;05 35 52 10 17&quot;,&quot;latitude&quot;:&quot;33.8961551&quot;,&quot;longitude&quot;:&quot;-5.5478368&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:125,&quot;agency&quot;:&quot;KHENIFRA&quot;,&quot;address&quot;:&quot;Imm Yachfin Avenue Zerktouni en face de l&#039;agence urbaine\n&quot;,&quot;city&quot;:&quot;KHENIFRA&quot;,&quot;phone&quot;:&quot;05 35 58 74 77&quot;,&quot;latitude&quot;:&quot;32.9339318&quot;,&quot;longitude&quot;:&quot;-5.6681092&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:126,&quot;agency&quot;:&quot;EL HAJEB&quot;,&quot;address&quot;:&quot;13 Avenue Mohamed V\n&quot;,&quot;city&quot;:&quot;EL HAJEB&quot;,&quot;phone&quot;:&quot;05 35 54 18 77&quot;,&quot;latitude&quot;:&quot;33.6855865&quot;,&quot;longitude&quot;:&quot;-5.3709774&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:127,&quot;agency&quot;:&quot;ERRACHIDIA&quot;,&quot;address&quot;:&quot;Boulevard Moulay Al ch\u00e9rif \u00e0 cot\u00e9 de l\u2019h\u00f4tel Meski\n&quot;,&quot;city&quot;:&quot;ERRACHIDIA&quot;,&quot;phone&quot;:&quot;05 35 57 10 96&quot;,&quot;latitude&quot;:&quot;31.9237134&quot;,&quot;longitude&quot;:&quot;-4.4328625&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:128,&quot;agency&quot;:&quot;AZROU&quot;,&quot;address&quot;:&quot;Bd Med VI - Azrou\n&quot;,&quot;city&quot;:&quot;AZROU&quot;,&quot;phone&quot;:&quot;05 35 56 03 95&quot;,&quot;latitude&quot;:&quot;33.4355274&quot;,&quot;longitude&quot;:&quot;-5.2188460&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:132,&quot;agency&quot;:&quot;RABAT IRFANE&quot;,&quot;address&quot;:&quot;Avenue Mohamed ben Abdellah Regragui \n&quot;,&quot;city&quot;:&quot;RABAT &quot;,&quot;phone&quot;:&quot;05 37 68 64 24&quot;,&quot;latitude&quot;:&quot;33.9914650&quot;,&quot;longitude&quot;:&quot;-6.8603430&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:133,&quot;agency&quot;:&quot;SALE&quot;,&quot;address&quot;:&quot;Num\u00e9ro 27 Hay essalam Blvd Abdelkarim el Khattabi\n&quot;,&quot;city&quot;:&quot;SALE&quot;,&quot;phone&quot;:&quot;05 37 81 00 34&quot;,&quot;latitude&quot;:&quot;34.0441003&quot;,&quot;longitude&quot;:&quot;-6.7860692&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:134,&quot;agency&quot;:&quot;TEMARA&quot;,&quot;address&quot;:&quot;Bd Hassan II Immeuble 6, 5 Massrour 1. quartier Al alaouiyine Temara\n&quot;,&quot;city&quot;:&quot;TEMARA&quot;,&quot;phone&quot;:&quot;05 37 64 30 18&quot;,&quot;latitude&quot;:&quot;33.9169123&quot;,&quot;longitude&quot;:&quot;-6.9278562&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:135,&quot;agency&quot;:&quot;KHEMISSET&quot;,&quot;address&quot;:&quot;299, Av Med VI, Lot Al Mouna-Kh\u00e9misset 15000\n&quot;,&quot;city&quot;:&quot;KHEMISSET&quot;,&quot;phone&quot;:&quot;05 37 55 97 14&quot;,&quot;latitude&quot;:&quot;33.8265510&quot;,&quot;longitude&quot;:&quot;-6.0803080&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:136,&quot;agency&quot;:&quot;SIDI KACEM&quot;,&quot;address&quot;:&quot;Ikamat Azlaf, Bd Med V n\u00b025 Sidi Kacem\n&quot;,&quot;city&quot;:&quot;SIDI KACEM&quot;,&quot;phone&quot;:&quot;05 37 59 71 55&quot;,&quot;latitude&quot;:&quot;34.0000000&quot;,&quot;longitude&quot;:&quot;-5.0000000&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:137,&quot;agency&quot;:&quot;RABAT CENTRE&quot;,&quot;address&quot;:&quot;BD Allal El Fassi Rabat Irfane\n&quot;,&quot;city&quot;:&quot;RABAT&quot;,&quot;phone&quot;:&quot;05 37 72 41 47&quot;,&quot;latitude&quot;:&quot;33.9914650&quot;,&quot;longitude&quot;:&quot;-6.8603430&quot;},{&quot;s&quot;:&quot;arr&quot;}],[{&quot;id&quot;:141,&quot;agency&quot;:&quot;MIDELT&quot;,&quot;address&quot;:&quot;Quartier Administratif MIDELT&quot;,&quot;city&quot;:&quot;MIDELT&quot;,&quot;phone&quot;:&quot;535580883&quot;,&quot;latitude&quot;:&quot;32.6803228&quot;,&quot;longitude&quot;:&quot;-4.7374993&quot;},{&quot;s&quot;:&quot;arr&quot;}]],{&quot;s&quot;:&quot;arr&quot;}],&quot;villes&quot;:[[&quot;GUELMIM  &quot;,&quot;BOUARFA&quot;,&quot;RABAT&quot;,&quot;KENITRA&quot;,&quot;MISSOUR&quot;,&quot;CHICHAOUA&quot;,&quot;TEMARA&quot;,&quot;BENI MELLAL&quot;,&quot;BERKANE &quot;,&quot;TETOUAN&quot;,&quot;EL HOCEIMA&quot;,&quot;RABAT &quot;,&quot;KHOURIBGA&quot;,&quot;SAFI&quot;,&quot;KHEMISSET&quot;,&quot;LARACHE&quot;,&quot;SEFROU&quot;,&quot;BERRECHID&quot;,&quot;GUERCIF&quot;,&quot;NADOR&quot;,&quot;TATA&quot;,&quot;TANGER&quot;,&quot;ERRACHIDIA&quot;,&quot;AGADIR&quot;,&quot;ESSAOUIRA&quot;,&quot;AZILAL&quot;,&quot;CASABLANCA&quot;,&quot;TAZA&quot;,&quot;SIDI KACEM&quot;,&quot;KELAA DES SRAGHNA&quot;,&quot;TAROUDANT &quot;,&quot;ASSA ZAG&quot;,&quot;SIDI IFNI&quot;,&quot;AZROU&quot;,&quot;EL HAJEB&quot;,&quot;FES&quot;,&quot;TANGER &quot;,&quot;TAOUANATE&quot;,&quot;DAKHLA&quot;,&quot;Casablanca&quot;,&quot;CHEFCHAOUEN&quot;,&quot;BENGUERIR&quot;,&quot;KHENIFRA&quot;,&quot;JERRADA&quot;,&quot;BOUZNIKA&quot;,&quot;TAHANNAOUT&quot;,&quot;ESSMARA&quot;,&quot;OUARZAZAT&quot;,&quot;MIDELT&quot;,&quot;AIT MELLOUL&quot;,&quot;BOUJDOUR&quot;,&quot;ZAGORA&quot;,&quot;TINGHIR&quot;,&quot;SETTAT&quot;,&quot;BIOUGRA&quot;,&quot;MEKNES&quot;,&quot;SALE&quot;,&quot;TIZNIT &quot;,&quot;MARRAKECH&quot;,&quot;TAOURIRT&quot;,&quot;EL JADIDA&quot;,&quot;OUJDA&quot;,&quot;LAAYOUNE&quot;],{&quot;s&quot;:&quot;arr&quot;}],&quot;selectedVille&quot;:&quot;&quot;},&quot;memo&quot;:{&quot;id&quot;:&quot;Q47b0Euaz8nes372oIQM&quot;,&quot;name&quot;:&quot;shared.map&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;692e493834d010a8bfd1ef834066f89610343df6eb474adc5a3270899f987303&quot;}" wire:effects="{&quot;partials&quot;:[],&quot;scriptModule&quot;:3869633978,&quot;styleModule&quot;:3869633978,&quot;dispatches&quot;:[{&quot;name&quot;:&quot;loadVille&quot;,&quot;params&quot;:[]}]}" wire:id="Q47b0Euaz8nes372oIQM" wire:name="shared.map" class="space-bottom space-top" id="about-sec">
+    <div class="container th-container4">
+        <div class="row">
+            <div class="col-xl-6 mb-30 mb-xl-0">
+                <div class="img-box17 pe-xl-5" id="map" wire:ignore
+                    style="width:100%;height:500px;border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);">
+
+                </div>
+            </div>
+            <div class="col-xl-6">
+                <div class="title-area mb-35">
+                    <span class="sub-title text-capitalize fs-20">
+                        <div class="icon-masking me-2">
+                            <img src="assets/img/theme-img/title_shape_4.svg" alt="shape">
+                        </div>Réseau de l’ANAPEC
+                    </span>
+                    <h2 class="sec-title">Proximité et extension continue</h2>
+                </div>
+                <p class="mt-n2 mb-25">L’ANAPEC compte 12 Agences régionales, et plus de 90 Agences provinciales,
+                    préfectorales et universitaires à travers le
+                    Royaume, soutenus par des Agences partenariales et 8 unités mobiles. Son réseau s’élargie
+                    progressivement pour assurer
+                    un maillage territorial optimal pour tous les usagers.</p>
+                <div class="about-feature-wrap style5">
+                    <div>
+                        <div class="about-feature style5">
+                            <div class="about-feature_icon">
+                                <img src="assets/img/icon/service_card_3.svg" alt="Icon">
+                            </div>
+                            <div class="media-body">
+                                <h3 class="about-feature_title">Horaires d’ouverture : lundi au vendredi de 9h00 à 16h00
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="about-feature style5">
+                            <div class="about-feature_icon">
+                                <img src="assets/img/icon/service_card_3.svg" alt="Icon">
+                            </div>
+                            <div class="media-body">
+                                <h3 class="about-feature_title">Horaires d’ouverture pendant le Ramadan : lundi au
+                                    vendredi de 9h30 à 14h30</h3>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="about-img">
+                        <img src="https://anapec.ma/img/slide2.jpeg" alt="">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>    <div wire:key="lw-2358860366-7-1" wire:snapshot="{&quot;data&quot;:[],&quot;memo&quot;:{&quot;id&quot;:&quot;qW9Lkiw4QA2AkCatpE2u&quot;,&quot;name&quot;:&quot;shared.contact&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;837e07574c593322cb68b740070d6c65750b136508d1f3367c826ba09449d071&quot;}" wire:effects="{&quot;partials&quot;:[],&quot;scriptModule&quot;:3869633978,&quot;styleModule&quot;:3869633978}" wire:id="qW9Lkiw4QA2AkCatpE2u" wire:name="shared.contact" class="space background-image" id="contact-sec"
+    style="background-image: url(&quot;assets/img/bg/appointment_bg_1.jpg&quot;);">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-6 pe-xxl-5 mb-40 mb-xl-0">
+                <div class="title-area mb-35 text-xl-start text-center">
+                    <span class="sub-title">
+                        <div class="icon-masking me-2">
+                            <span class="mask-icon bg-mask"
+                                style="mask-image: url(&quot;assets/img/theme-img/title_shape_1.svg&quot;);"></span>
+                            <img src="assets/img/theme-img/title_shape_1.svg" alt="shape">
+                        </div>
+                        CONTACTEZ-NOUS
+                    </span>
+                    <h2 class="sec-title">À votre écoute pour concrétiser Vos <span class="text-theme">Projets</span>
+                    </h2>
+                </div>
+                <p class="mt-n2 mb-30 text-xl-start text-center">Que vous soyez à la recherche d'un emploi, d'un profil
+                    qualifié pour votre entreprise, ou d'un accompagnement pour créer
+                    votre propre activité, l'ANAPEC est votre partenaire de confiance. Écrivez-nous pour fixer un
+                    rendez-vous.</p>
+                <div class="contact-feature-wrap">
+                    <div class="contact-feature">
+                        <div class="icon-btn">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="media-body">
+                            <p class="contact-feature_label">Télephone:</p>
+                            <a href="tel:" class="contact-feature_link"></a>
+                        </div>
+                    </div>
+                    <div class="contact-feature">
+                        <div class="icon-btn">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="media-body">
+                            <p class="contact-feature_label">E-mail:</p>
+                            <a href="mailto:" class="contact-feature_link"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-6 ps-xl-4">
+                <form action="" method="POST" class="appoitment-form ajax-contact">
+                    <div class="row">
+                        <div class="form-group col-sm-6">
+                            <input type="text" class="form-control" name="name" id="name" placeholder="Nom et prénom">
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <input type="email" class="form-control" name="email" id="email"
+                                placeholder="Adresse e-mail">
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <select name="subject" id="subject" class="form-select">
+                                <option value="" disabled="" selected="" hidden="">Select Subject</option>
+
+
+                                <option value="">Recherche d'emploi</option>
+
+                                <option value="">Recrutement & Besoins en compétences</option>
+
+                                <option value="">Auto-emploi & Entrepreneuriat</option>
+
+                                <option value="">Autre demande</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <input type="tel" class="form-control" name="number" id="number"
+                                placeholder="Numéro de téléphone">
+                        </div>
+                        <div class="form-group col-12">
+                            <textarea name="message" id="message" cols="30" rows="3" class="form-control"
+                                placeholder="Votre message / Précisez votre demande"></textarea>
+                        </div>
+                        <div class="form-btn col-12">
+                            <button class="th-btn w-100">ENVOYER</button>
+                        </div>
+                    </div>
+                    <p class="form-messages mb-0 mt-3"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div></div>
+    <div wire:key="lw-3437951620-1-3" wire:snapshot="{&quot;data&quot;:[],&quot;memo&quot;:{&quot;id&quot;:&quot;IKBF0mdsjIJA7iue3qjI&quot;,&quot;name&quot;:&quot;shared.footer&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;f0021fc649e6867ba203d8e9bfc9247ead08822b45e158cb8b8caaa1e3fd292c&quot;}" wire:effects="{&quot;partials&quot;:[],&quot;scriptModule&quot;:3869633978,&quot;styleModule&quot;:3869633978}" wire:id="IKBF0mdsjIJA7iue3qjI" wire:name="shared.footer">
+
+    <!--==============================
+ Footer Area
+==============================-->
+    <footer class="footer-wrapper footer-layout3" data-bg-src="https://anapec.ma/assets/img/bg/footer_bg_2.jpg">
+        <div class="footer-top">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-xl-3">
+                        <div class="footer-logo">
+                            <a class="icon-masking" href=""><span data-mask-src="https://anapec.ma/img/logo.png"
+                                    class="mask-icon"></span><img src="https://anapec.ma/img/logo.png" alt="ANAPEC"></a>
+                        </div>
+                    </div>
+                    <div class="col-xl-9">
+                        <div class="newsletter-wrap">
+                            <div class="newsletter-content">
+                                <h3 class="newsletter-title">Newsletter</h3>
+                                <p class="newsletter-text">Recevez les dernières offres, abonnez-vous dès maintenant !
+                                </p>
+                            </div>
+                            <form class="newsletter-form">
+                                <div class="form-group">
+                                    <input class="form-control" type="email" placeholder="Email"
+                                        required="">
+                                    <i class="fal fa-envelope"></i>
+                                </div>
+                                <button type="submit" class="th-btn style3">Abonnez-vous</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright-wrap">
+            <div class="container">
+                <div class="row justify-content-between align-items-center">
+                    <div class="col-lg-4">
+                        <p class="copyright-text">Copyright <i class="fal fa-copyright"></i> 2026 <a href="">ANAPEC</a>. All Rights Reserved.</p>
+                    </div>
+                    <div class="col-lg-8 text-lg-end text-center">
+                        <div class="footer-links">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!--********************************
+   Code End  Here
+ ******************************** -->
+
+    <!-- Scroll To Top -->
+    <div class="scroll-top">
+        <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"
+                style="transition: stroke-dashoffset 10ms linear 0s; stroke-dasharray: 307.919, 307.919; stroke-dashoffset: 307.919;">
+            </path>
+        </svg>
+    </div>
+</div>    <!-- Scroll To Top -->
+    <div class="scroll-top">
+        <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"
+                style="transition: stroke-dashoffset 10ms linear 0s; stroke-dasharray: 307.919, 307.919; stroke-dashoffset: 307.919;">
+            </path>
+        </svg>
+    </div>
+
+    <!-- Livewire Scripts -->
+<script src="https://anapec.ma/livewire-568c8989/livewire.js?id=ab6b028c"   data-csrf="3p9jNThr08j1QcHgnHYLzw3lAulVJveqTE5jw34O" data-module-url="https://anapec.ma/livewire-568c8989" data-update-uri="https://anapec.ma/livewire-568c8989/update" data-navigate-once="true"></script>
+
+    <!-- Jquery -->
+    <script src="https://anapec.ma/assets/js/vendor/jquery-3.7.1.min.js"></script>
+    <!-- Swiper Slider -->
+    <script src="https://anapec.ma/assets/js/swiper-bundle.min.js"></script>
+    <!-- Bootstrap -->
+    <script src="https://anapec.ma/assets/js/bootstrap.min.js"></script>
+    <!-- Magnific Popup -->
+    <script src="https://anapec.ma/assets/js/jquery.magnific-popup.min.js"></script>
+    <!-- Counter Up -->
+    <script src="https://anapec.ma/assets/js/jquery.counterup.min.js"></script>
+    <!-- Circle Progress -->
+    <script src="https://anapec.ma/assets/js/circle-progress.js"></script>
+    <!-- Range Slider -->
+    <script src="https://anapec.ma/assets/js/jquery-ui.min.js"></script>
+    <!-- Isotope Filter -->
+    <script src="https://anapec.ma/assets/js/imagesloaded.pkgd.min.js"></script>
+    <script src="https://anapec.ma/assets/js/isotope.pkgd.min.js"></script>
+    <!-- Tilt JS -->
+    <script src="https://anapec.ma/assets/js/tilt.jquery.min.js"></script>
+
+    <!-- gsap -->
+    <script src="https://anapec.ma/assets/js/gsap.min.js"></script>
+    <!-- ScrollTrigger -->
+    <script src="https://anapec.ma/assets/js/ScrollTrigger.min.js"></script>
+    <script src="https://anapec.ma/assets/js/smooth-scroll.js"></script>
+
+    <!-- Particles JS -->
+    <script src="https://anapec.ma/assets/js/particles.min.js"></script>
+
+    <script src="https://anapec.ma/assets/js/particles-config.js"></script>
+    <!-- Main Js File -->
+    <script src="https://anapec.ma/assets/js/main.js"></script>
+
+    <link rel="preload" as="style" href="https://anapec.ma/build/assets/app-1DTFk8zz.css" /><link rel="modulepreload" as="script" href="https://anapec.ma/build/assets/app-D6q0nc3C.js" /><link rel="stylesheet" href="https://anapec.ma/build/assets/app-1DTFk8zz.css" data-navigate-track="reload" /><script type="module" src="https://anapec.ma/build/assets/app-D6q0nc3C.js" data-navigate-track="reload"></script></body>
+
+</html>

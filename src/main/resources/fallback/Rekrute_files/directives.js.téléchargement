@@ -1,0 +1,731 @@
+(function (modules) {
+    modules.push('app.directives');
+    var app = angular.module('app.directives', ['ngSanitize']);
+
+    app.directive('appUserPhoto', ['$rootScope', function ($rootScope) {
+        return {
+            restrict: 'A',
+            scope: {
+                url: '@appUserPhoto'
+            },
+            link: function (scope) {
+                $rootScope.$on('userPhoto', function (event, url) {
+                    scope.url = url;
+                });
+            },
+            template: '<img ng-src="{{url}}"  width="105" height="auto" alt=""/>'
+        };
+    }]);
+    
+    app.directive('appStarRatingLanguage', ['$sce', function ($sce) {
+        return {
+            restrict: 'E',
+            require: ['^ngModel', 'appStarRatingLanguage'],
+            controllerAs: 'appStarRatingLanguage',
+            controller: function () {
+                this.setValue = function (val) {
+
+                };
+
+                this.getValue = function () {
+
+                };
+
+                var classes = ['onestar', 'twostar', 'threestar', 'fourstar'];
+                this.getClass = function () {
+                    var prefix = '';
+                    if (!this.readonly) {
+                        prefix = 'active';
+                    }
+                    var val = this.getValue();
+                    if (val === undefined || val === 0) {
+                        return prefix + ' nostar';
+                    }
+                    return prefix + ' ' + classes[val - 1];
+                };
+
+                this.click = function (val) {
+                    this.setValue(val);
+                };
+
+                this.readonly = false;
+            },
+            link: function (scope, element, attrs, ctrls) {
+                var ngModel = ctrls[0];
+                var appStarRatingLanguage = ctrls[1];
+
+                appStarRatingLanguage.getValue = function () {
+                    return ngModel.$viewValue;
+                };
+
+                appStarRatingLanguage.readonly = (attrs.readonly !== undefined);
+                appStarRatingLanguage.setValue = function (val) {
+                    if (this.readonly) {
+                        return;
+                    }
+                    ngModel.$setViewValue(val);
+                };
+            },
+            template: '<ul class="rating" app-star-rating ng-class="appStarRatingLanguage.getClass()">' +
+            '<li class="one"><a href="" ng-click="appStarRatingLanguage.click(1)" title="Débutant">1</a></li>' +
+            '<li class="two"><a href="" ng-click="appStarRatingLanguage.click(2)" title="Intermédiaire">2</a></li>' +
+            '<li class="three"><a href="" ng-click="appStarRatingLanguage.click(3)" title="Bon">3</a></li>' +
+            '<li class="four"><a href="" ng-click="appStarRatingLanguage.click(4)" title="Bilingue">4</a></li>' +
+            '</ul>'
+        };
+    }]);
+
+    app.directive('appStarRating', ['$sce', function ($sce) {
+        return {
+            restrict: 'E',
+            require: ['^ngModel', 'appStarRating'],
+            controllerAs: 'appStarRating',
+            controller: function () {
+                this.setValue = function (val) {
+
+                };
+
+                this.getValue = function () {
+
+                };
+
+                var classes = ['onestar', 'twostar', 'threestar', 'fourstar'];
+                this.getClass = function () {
+                    var prefix = '';
+                    if (!this.readonly) {
+                        prefix = 'active';
+                    }
+                    var val = this.getValue();
+                    if (val === undefined || val === 0) {
+                        return prefix + ' nostar';
+                    }
+                    return prefix + ' ' + classes[val - 1];
+                };
+
+                this.click = function (val) {
+                    this.setValue(val);
+                };
+
+                this.readonly = false;
+            },
+            link: function (scope, element, attrs, ctrls) {
+                var ngModel = ctrls[0];
+                var appStarRating = ctrls[1];
+
+                appStarRating.getValue = function () {
+                    return ngModel.$viewValue;
+                };
+
+                appStarRating.readonly = (attrs.readonly !== undefined);
+                appStarRating.setValue = function (val) {
+                    if (this.readonly) {
+                        return;
+                    }
+                    ngModel.$setViewValue(val);
+                };
+            },
+            template: '<ul class="rating" app-star-rating ng-class="appStarRating.getClass()">' +
+            '<li class="one"><a href="" ng-click="appStarRating.click(1)" title="Moyen">1</a></li>' +
+            '<li class="two"><a href="" ng-click="appStarRating.click(2)" title="Bon">2</a></li>' +
+            '<li class="three"><a href="" ng-click="appStarRating.click(3)" title="Excellent">3</a></li>' +
+            '<li class="four"><a href="" ng-click="appStarRating.click(4)" title="">4</a></li>' +
+            '</ul>'
+        };
+    }]);
+
+    app.directive('appStarRatingSkills', ['$sce', function ($sce) {
+        return {
+            restrict: 'E',
+            require: ['^ngModel', 'appStarRatingSkills'],
+            controllerAs: 'appStarRatingSkills',
+            controller: function () {
+                this.setValue = function (val) {
+
+                };
+
+                this.getValue = function () {
+
+                };
+
+                var classes = ['onestar', 'twostar', 'threestar', 'fourstar'];
+                this.getClass = function () {
+                    var prefix = '';
+                    if (!this.readonly) {
+                        prefix = 'active';
+                    }
+                    var val = this.getValue();
+                    if (val === undefined || val === 0) {
+                        return prefix + ' nostar';
+                    }
+                    return prefix + ' ' + classes[val - 1];
+                };
+
+                this.click = function (val) {
+                    this.setValue(val);
+                };
+
+                this.readonly = false;
+            },
+            link: function (scope, element, attrs, ctrls) {
+                var ngModel = ctrls[0];
+                var appStarRatingSkills = ctrls[1];
+
+                appStarRatingSkills.getValue = function () {
+                    return ngModel.$viewValue;
+                };
+
+                appStarRatingSkills.readonly = (attrs.readonly !== undefined);
+                appStarRatingSkills.setValue = function (val) {
+                    if (this.readonly) {
+                        return;
+                    }
+                    ngModel.$setViewValue(val);
+                };
+            },
+            template: '<ul class="rating skills" app-star-rating ng-class="appStarRatingSkills.getClass()">' +
+            '<li class="one"><a href="" ng-click="appStarRatingSkills.click(1)" title="Notions">1</a></li>' +
+            '<li class="two"><a href="" ng-click="appStarRatingSkills.click(2)" title="Bon niveau">2</a></li>' +
+            '<li class="three"><a href="" ng-click="appStarRatingSkills.click(3)" title="Expert">3</a></li>' +
+            '</ul>'
+        };
+    }]);
+
+    app.directive('appStarRatingRecruiter', ['$sce', function ($sce) {
+        return {
+            restrict: 'E',
+            require: ['^ngModel', 'appStarRatingRecruiter'],
+            controllerAs: 'appStarRatingRecruiter',
+            controller: function () {
+                this.setValue = function (val) {
+
+                };
+
+                this.getValue = function () {
+
+                };
+
+                var classes = ['onestar', 'twostar', 'threestar', 'fourstar'];
+                this.getClass = function () {
+                    var prefix = '';
+                    if (!this.readonly) {
+                        prefix = 'active';
+                    }
+                    var val = this.getValue();
+                    if (val === undefined || val === 0) {
+                        return prefix + ' nostar';
+                    }
+                    return prefix + ' ' + classes[val - 1];
+                };
+
+                this.click = function (val) {
+                    this.setValue(val);
+                };
+
+                this.readonly = false;
+            },
+            link: function (scope, element, attrs, ctrls) {
+                var ngModel = ctrls[0];
+                var appStarRatingRecruiter = ctrls[1];
+
+                appStarRatingRecruiter.getValue = function () {
+                    return ngModel.$viewValue;
+                };
+
+                appStarRatingRecruiter.readonly = (attrs.readonly !== undefined);
+                appStarRatingRecruiter.setValue = function (val) {
+                    if (this.readonly) {
+                        return;
+                    }
+                    ngModel.$setViewValue(val);
+                };
+            },
+            template: '<ul class="rating recruiter" app-star-rating ng-class="appStarRatingRecruiter.getClass()">' +
+            '<li class="one"><a href="" ng-click="appStarRatingRecruiter.click(1)" title="Moyen">1</a></li>' +
+            '<li class="two"><a href="" ng-click="appStarRatingRecruiter.click(2)" title="Bon">2</a></li>' +
+            '<li class="three"><a href="" ng-click="appStarRatingRecruiter.click(3)" title="Excellent">3</a></li>' +
+            /*'<li class="four"><a href="" ng-click="appStarRatingRecruiter.click(4)" title="4 Stars">4</a></li>' +*/
+            '</ul>'
+        };
+    }]);
+
+    app.directive('compile', ['$compile', function ($compile) {
+        return {
+            restrict: 'A',
+            link: function (scope, element, attrs) {
+                scope.$watch(
+                    function (scope) {
+                        return scope.$eval(attrs.compile);
+                    },
+                    function (value) {
+                        element.html(value);
+                        $compile(element.contents())(scope);
+                    }
+                );
+            }
+        }
+    }]);
+
+    app.directive('appFreeClick', ['$rootScope', function ($rootScope) {
+        return {
+            scope: true,
+            restrict: 'A',
+            link: function ($scope) {
+                $scope.click = function () {
+                    $rootScope.$broadcast('freeClickEvent');
+                };
+            }
+        }
+    }]);
+
+    app.directive('appRelatedModel', [function () {
+
+        return {
+            require: 'ngModel',
+            link: function (scope, element, attrs, ngModel) {
+                var parts = attrs.appRelatedModel.split(',');
+                angular.forEach(parts, function (val) {
+                    ngModel.$viewChangeListeners.push(function () {
+                        var rel = scope.$eval(val);
+                        rel.$validate();
+                    });
+                });
+
+            }
+        };
+    }]);
+
+    app.directive('appFile', [function () {
+
+        return {
+            require: 'ngModel',
+            link: function (scope, element, attrs, ngModel) {
+
+                element.change(function () {
+                    var val = element.val();
+                    ngModel.$setViewValue(val);
+                    ngModel.$setDirty(true);
+                    ngModel.$setTouched(true);
+                });
+            }
+        };
+    }]);
+
+    app.directive('appDate', ['$timeout', function ($timeout) {
+
+        return {
+            require: 'ngModel',
+            link: function (scope, element, attrs, ngModel) {
+                element.datepicker({
+                    yearRange: '1940:',
+                    changeMonth: true,
+                    changeYear: true,
+                    dateFormat: 'dd/mm/yy'
+                });
+                if (attrs.appDate.length > 0) {
+                    $timeout(function () {
+                        element.datepicker('setDate', attrs.appDate);
+                        element.change();
+                    });
+                }
+            }
+        };
+    }]);
+
+    app.directive('appSticky', [function () {
+        return {
+            link: function (scope, element) {
+                $(element).sticky({topSpacing: 0});
+            }
+        };
+    }]);
+
+    app.directive('appFormTooltip', [function () {
+        return {
+            restrict: 'A',
+            require: 'ngModel',
+            scope: {
+                msg: '@appFormTooltip'
+            },
+            link: function (scope, element, attrs, ngModel) {
+                var $tooltip = $('<div class="tooltip">' + scope.msg + '</div>')
+                element.after($tooltip);
+
+                var hasFocus = false;
+                var speed = 700;
+                var effect = 'fade';
+                var isOpen = false;
+                var open = function () {
+                    if (!isOpen) {
+                        isOpen = true;
+                        $tooltip.show(effect, speed);
+                    }
+                };
+
+                var close = function () {
+                    if (isOpen) {
+                        $tooltip.hide(effect, speed);
+                        isOpen = false;
+                    }
+                };
+
+                element.mouseenter(function () {
+                    open();
+                }).mouseout(function () {
+                    close();
+                }).focus(function () {
+                    open();
+                    hasFocus = true;
+                }).blur(function () {
+                    hasFocus = false;
+                    close();
+                }).keydown(function () {
+                    close();
+                });
+            }
+        };
+    }]);
+
+    app.directive('appCaptcha', ['$http', 'appSettings', function ($http, appSettings) {
+        return {
+            restrict: 'A',
+            link: function ($scope, $element, $attrs) {
+                var buildCaptcha = $.proxy(function () {
+                    var defaults = {
+                        url: appSettings.baseUrl() + "/captcha"
+                    };
+
+                    var
+                        key = generatePass(),
+                        $this = $element,
+                        Clr = $('<div>', {'class': 'clr'}),
+                        bgSlider = $('<div>', {id: 'bgSlider'}),
+                        Slider = $('<div>', {id: 'Slider'}),
+                        Icons = $('<div>', {id: 'Icons'});
+
+                    bgSlider.appendTo($this);
+                    Icons.insertAfter(bgSlider);
+                    Clr.insertAfter(Icons);
+                    Slider.appendTo(bgSlider);
+                    $this.show();
+
+                    Slider.draggable({
+                        containment: bgSlider,
+                        axis: 'x',
+                        stop: function (event, ui) {
+                            if (ui.position.left > 150) {
+                                $http.post(defaults.url, {
+                                    action: 'qaptcha',
+                                    qaptchaKey: key
+                                }).success(function (data) {
+                                    if (!data.error) {
+                                        $scope.data.captcha = key;
+                                        Slider.draggable('disable').css('cursor', 'default');
+                                        Icons.css('background-position', '-16px 0');
+                                    }
+                                });
+                            }
+                        }
+                    });
+
+
+                    $scope.$watch($attrs.appCaptcha, function (newValue) {
+                        if (newValue == null) {
+                            Slider.draggable('enable').css('cursor', 'e-resize');
+                            Slider.css('left', 0);
+                            Icons.css('background-position', '0 0');
+                        }
+                    });
+
+                    function generatePass() {
+                        var chars = 'azertyupqsdfghjkmwxcvbn23456789AZERTYUPQSDFGHJKMWXCVBN';
+                        var pass = '';
+                        for (i = 0; i < 10; i++) {
+                            var wpos = Math.round(Math.random() * chars.length);
+                            pass += chars.substring(wpos, wpos + 1);
+                        }
+                        return pass;
+                    }
+
+                });
+
+                buildCaptcha();
+            }
+        }
+    }]);
+
+    app.directive('appTogglePanel', ['$rootScope', function ($rootScope) {
+        return {
+            scope: true,
+            restrict: 'A',
+            link: function ($scope, $element, $attrs) {
+                if ($attrs.opened === undefined) {
+                    $scope.opened = false;
+                } else {
+                    $scope.opened = angular.fromJson($attrs.opened);
+                }
+
+                if ($attrs.ignoreGlobal === undefined) {
+                    $rootScope.$on('freeClickEvent', function () {
+                        $scope.opened = false;
+                    });
+
+                    $rootScope.$on('closePanelEvent', function (e, $excludeScope) {
+                        if ($excludeScope !== $scope) {
+                            $scope.opened = false;
+                        }
+                    });
+                }
+            },
+            controller: function ($scope) {
+                this.open = function () {
+                    $scope.opened = !$scope.opened;
+                };
+            }
+        }
+    }]);
+
+    app.directive('appTogglePanelOpener', ['$rootScope', function ($rootScope) {
+        return {
+            require: "^appTogglePanel",
+            restrict: 'A',
+            link: function ($scope, $element, $attrs, appTogglePanel) {
+                $scope.open = function ($event) {
+                    $rootScope.$broadcast('closePanelEvent', $scope);
+                    appTogglePanel.open();
+                };
+            }
+        }
+    }]);
+
+    app.controller('appTogglePanelCtrl', ['$scope', '$rootScope', '$attrs',
+        function ($scope, $rootScope, $attrs) {
+            if ($attrs.opened === undefined) {
+                this.opened = false;
+            } else {
+                this.opened = angular.fromJson($attrs.opened);
+            }
+            var that = this;
+
+            if ($attrs.ignoreGlobal === undefined) {
+                $rootScope.$on('freeClickEvent', function () {
+                    that.opened = false;
+                });
+
+                $rootScope.$on('closePanelEvent', function (e, $excludeScope) {
+                    if ($excludeScope !== $scope) {
+                        that.opened = false;
+                    }
+                });
+            }
+
+            this.open = function () {
+                $rootScope.$broadcast('closePanelEvent', $scope);
+                this.opened = !this.opened;
+            };
+        }]);
+    
+        app.controller('appToggleCvPanelCtrl', ['$scope', '$rootScope', '$attrs',
+        function ($scope, $rootScope, $attrs) {
+            if ($attrs.opened === undefined) {
+                this.opened = true;
+            } else {
+                this.opened = angular.fromJson($attrs.opened);
+            }
+            var that = this;
+
+            if ($attrs.ignoreGlobal === undefined) {
+                $rootScope.$on('freeClickEvent', function () {
+                    that.opened = false;
+                });
+
+                $rootScope.$on('closePanelEvent', function (e, $excludeScope) {
+                    if ($excludeScope !== $scope) {
+                        that.opened = false;
+                    }
+                });
+            }
+
+            this.open = function () {
+                $rootScope.$broadcast('closePanelEvent', $scope);
+                this.opened = !this.opened;
+            };
+        }]);
+
+    app.directive('appRte', [function () {
+        return {
+            require: "^ngModel",
+            restrict: 'A',
+            link: function ($scope, $element, $attrs, ngModelCtrl) {
+
+                var config = eval('(' + $attrs.appRte + ')');
+                $element.redactor({buttons: config.buttons});
+
+                var handler = function () {
+                    var newContent = $element.getCode();
+                    $scope.$apply(function () {
+                        ngModelCtrl.$setDirty();
+                        if ($('<p>' + newContent + '</p>').text() == '') {
+                            ngModelCtrl.$setViewValue(undefined);
+                        } else {
+                            ngModelCtrl.$setViewValue(newContent);
+                        }
+                    });
+                };
+
+                $element.getEditor().bind('input', handler);
+                $element.getEditor().bind('blur', function () {
+                    $scope.$apply(function () {
+                        ngModelCtrl.$setTouched();
+                    });
+                });
+
+                ngModelCtrl.$render = function () {
+                    if (ngModelCtrl.$viewValue == undefined) {
+                        $element.getEditor().html('');
+                    } else {
+                        $element.getEditor().html(ngModelCtrl.$viewValue);
+                    }
+                };
+            }
+        }
+    }]);
+
+
+    app.directive('appGallery', ['$timeout', function ($timeout) {
+        return {
+            restrict: 'A',
+            scope: {},
+            require: "^appGallery",
+            controllerAs: 'gallery',
+            controller: function () {
+                this.items = [];
+                this.full = '';
+                this.url = '';
+                this.text = '';
+                this.index = 0;
+                this.timeout = 1000;
+
+                var that = this;
+                var timeFunc = function () {
+                    that.index++;
+                    if (that.index > that.items.length) {
+                        that.index = 0;
+                    }
+                    $timeout(timeFunc, that.timeout);
+                };
+                $timeout(timeFunc, that.timeout);
+
+            },
+            link: function (scope, element, attrs, appGallery) {
+                appGallery.timeout = attrs.appGallery;
+                scope.$watch(function () {
+                    return appGallery.index
+                }, function () {
+                    var el = appGallery.items[appGallery.index];
+                    if (el !== undefined) {
+                        $.each(appGallery.items, function (key, val) {
+                            $(val).removeClass('active');
+                        });
+                        $(el).addClass('active');
+                        appGallery.full = $(el).attr('href');
+                        appGallery.url = $(el).data('url');
+                        appGallery.text = $(el).find('.text').html();
+                    }
+                });
+            }
+        }
+    }]);
+
+    app.directive('appGalleryImage', function () {
+        return {
+            restrict: 'A',
+            require: "^appGallery",
+            link: function (scope, element, attrs, appGallery) {
+                scope.$watch(function () {
+                    return appGallery.full
+                }, function () {
+                    $(element).attr('src', appGallery.full);
+                });
+            }
+        }
+    });
+
+    app.directive('appGalleryUrl', function () {
+        return {
+            restrict: 'A',
+            require: "^appGallery",
+            links: function (scope, element, attrs, appGallery) {
+                scope.$watch(appGallery.url, function () {
+                    $(element).attr('href', appGallery.url);
+                });
+            }
+        }
+    });
+
+    app.directive('appGalleryText', function () {
+        return {
+            restrict: 'A',
+            require: "^appGallery",
+            link: function (scope, element, attrs, appGallery) {
+                scope.$watch(function () {
+                    return appGallery.text
+                }, function () {
+                    if (appGallery.text.length > 0) {
+                        $(element).show().find('.text').html(appGallery.text);
+                    } else {
+                        $(element).hide();
+                    }
+                });
+            }
+        }
+    });
+
+    app.directive('appGalleryItem', function () {
+        return {
+            require: "^appGallery",
+            restrict: 'A',
+            link: function (scope, element, attrs, appGallery) {
+                appGallery.items.push(element);
+                $(element).click(function (e) {
+                    appGallery.index = $.inArray(element, appGallery.items);
+                    scope.$apply();
+                    return false;
+                });
+            }
+        }
+    });
+
+    app.directive('appSlider', [function () {
+        return {
+            require: '^appSlider',
+            link: function (scope, element) {
+            },
+            controller: function () {
+            },
+            controllerAs: 'appSlider'
+        };
+    }]);
+
+    app.directive('appSliderRange', [function () {
+        return {
+            require: '^appSlider',
+            link: function (scope, element, attrs, appSlider) {
+                appSlider.min = attrs.currMin;
+                appSlider.max = attrs.currMax;
+
+                $(element).slider({
+                    range: true,
+                    min: parseInt(attrs.min),
+                    max: parseInt(attrs.max),
+                    values: [attrs.currMin, attrs.currMax],
+                    slide: function (event, ui) {
+                        appSlider.min = ui.values[0];
+                        appSlider.max = ui.values[1];
+                        scope.$apply();
+                    }
+                });
+            }
+        };
+    }]);
+
+}(APP_MODULES));

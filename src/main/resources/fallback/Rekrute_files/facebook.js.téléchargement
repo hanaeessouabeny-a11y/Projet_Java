@@ -1,0 +1,132 @@
+(function () {
+    var app = angular.module('app.service.facebook', ['app.settings']);
+
+    app.provider('appFacebook', function () {
+            var appId = null;
+            var channelUrl = null;
+            var sdkUrl = null;
+            var oauthLoginUrl = null;
+            var fbLocales = {
+                'en': 'en_US',
+                'fr': 'fr_FR'
+            };
+            var authResponse = undefined;
+            var info = undefined;
+            var inited = false;
+
+            function setAppId(v) {
+                appId = v;
+            }
+
+            function setChannelUrl(v) {
+                channelUrl = v;
+            }
+
+            function setSdkUrl(v) {
+                sdkUrl = v;
+            }
+
+            function setOauthLoginUrl(v) {
+                oauthLoginUrl = v;
+            }
+
+            function init(lang, success, $scope) {
+                if (inited) {
+                    success();
+                    return;
+                }
+                inited = true;
+
+                window.fbAsyncInit = function () {
+                    FB.init({
+                        appId: appId,
+                        channel: channelUrl,
+                        version: 'v2.1',
+                        xfbml: true
+                    });
+
+                    FB.getLoginStatus(function (response) {
+                        authResponse = response.authResponse;
+                        if (response.status === 'connected') {
+                            $scope.$apply(function () {
+                                success();
+                            });
+                        }
+                        else {
+                            FB.login(function (response) {
+                                authResponse = response.authResponse;
+                                if (response.status == 'not_authorized') {
+                                    authResponse = undefined;
+                                }
+                                if (response.status == 'connected') {
+                                    $scope.$apply(function () {
+                                        success();
+                                    });
+                                }
+
+                            }, {scope: 'email'});
+                        }
+                    });
+                };
+
+                (function (d, s, id) {
+                    var js, fjs = d.getElementsByTagName(s)[0];
+                    if (d.getElementById(id)) {
+                        return;
+                    }
+                    js = d.createElement(s);
+                    js.id = id;
+                    js.src = "//connect.facebook.net/" + fbLocales[lang] + "/sdk.js";
+                    fjs.parentNode.insertBefore(js, fjs);
+                }(document, 'script', 'facebook-jssdk'));
+            }
+
+            function getInfo(callback, $scope) {
+                if (authResponse === undefined) {
+                    alert('You must log in facebook and authorize application');
+                    return false;
+                }
+
+                if (info !== undefined) {
+                    callback(info);
+                }
+
+                FB.api('/me', function (response) {
+                    info = response;
+                    $scope.$apply(function () {
+                        callback(info);
+                    });
+                });
+            }
+
+            return {
+                setAppId: setAppId,
+                setChannelUrl: setChannelUrl,
+                setSdkUrl: setSdkUrl,
+                setOauthLoginUrl: setOauthLoginUrl,
+                $get: ['appSettings', '$rootScope', function (appSettings, $rootScope) {
+                    return {
+                        init: function (callback) {
+                            init(appSettings.locale(), function () {
+                                $rootScope.$broadcast('facebookLogged');
+                                callback();
+                            }, $rootScope);
+                        },
+                        getInfo: function (callback) {
+                            getInfo(callback, $rootScope);
+                        },
+                        getUid: function () {
+                            return authResponse.userID;
+                        },
+                        getToken: function () {
+                            return authResponse.accessToken;
+                        }
+                    }
+                }]
+            }
+
+        }
+    )
+    ;
+
+}());

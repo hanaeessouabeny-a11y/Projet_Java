@@ -18,6 +18,9 @@ public class JobOfferDAO implements DAO<JobOffer> {
 
     @Override
     public void save(JobOffer offer) throws DatabaseException {
+        if (exists(offer)) {
+            return; // Ignore les doublons
+        }
         String sql = "INSERT INTO job_offers (title, company, city, description, publication_date, experience_level, degree, category, source_site) " +
                      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (PreparedStatement ps = DBConnection.getInstance().getConnection().prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -231,4 +234,21 @@ public class JobOfferDAO implements DAO<JobOffer> {
         offer.setSkills(skillDAO.findByOfferId(offer.getId()));
         return offer;
     }
+    public boolean exists(JobOffer offer) throws DatabaseException {
+    String sql = "SELECT COUNT(*) FROM job_offers WHERE LOWER(title) = LOWER(?) AND LOWER(company) = LOWER(?) AND LOWER(city) = LOWER(?) AND LOWER(source_site) = LOWER(?)";
+    try (PreparedStatement ps = DBConnection.getInstance().getConnection().prepareStatement(sql)) {
+        ps.setString(1, offer.getTitle().trim());
+        ps.setString(2, offer.getCompany().trim());
+        ps.setString(3, offer.getCity().trim());
+        ps.setString(4, offer.getSourceSite().trim());
+        try (ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                return rs.getInt(1) > 0;
+            }
+        }
+    } catch (SQLException e) {
+        throw new DatabaseException("Erreur lors de la vérification de doublon", e);
+    }
+    return false;
+}
 }

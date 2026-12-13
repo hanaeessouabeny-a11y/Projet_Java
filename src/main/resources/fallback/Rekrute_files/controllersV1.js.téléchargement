@@ -1,0 +1,150 @@
+(function (modules) {
+    modules.push('app.controllers');
+    var app = angular.module('app.controllers', ['app.service.facebook']);
+
+    app.controller('UserLoginCtrl', ['$scope', '$http', 'appTranslator', '$timeout', 'appFacebook', '$window',
+        function ($scope, $http, appTranslator, $timeout, appFacebook, $window) {
+            var lastServerErrors = {};
+            $scope.data = {};
+
+            $scope.facebookLogin = function (url) {
+                appFacebook.init(function () {
+
+                    var data = {
+                        provider: 'facebook',
+                        token: appFacebook.getToken()
+                    };
+
+                    $http.post(url, data)
+                        .success(function (data) {
+                            if (data.url) {
+                                $window.location = data.url;
+                            }
+                            if (data.success) {
+                                $window.location.reload();
+                            }
+                        });
+                });
+            };
+			
+			/*setTimeout(
+			function() 
+			{
+				if ( $( "#preloadDiv" ).length ) {
+					$( "#preloadDiv" ).hide();
+				};
+				
+				if ( $( "#ConnectloadingDiv" ).length ) {
+					$( "#ConnectloadingDiv" ).hide();
+				};
+				
+			}, 5000);*/
+
+            $scope.submit = function (valid, url) {
+                if (!valid) {
+                    return;
+                }
+
+                if ( $( "#preloadDiv" ).length ) {
+
+                    $( "#preloadDiv" ).show();
+
+                }
+
+                if ( $( "#ConnectloadingDiv" ).length ) {
+					$( "#ConnectloadingDiv" ).show();
+				};
+
+                $scope.userLoginForm.$invalid = true;
+
+                $("#userLoginFormValid").hide();
+
+
+                $http.post(url, $scope.data)
+                    .success(function (data) {
+                        if (data.errors) {
+                            lastServerErrors = data.errors;
+                            angular.forEach(lastServerErrors, function (value, key) {
+                                $scope.userLoginForm[key].$setValidity('server', false);
+                            });
+                            $("#userLoginFormValid").show();
+                            $scope.userLoginForm.$invalid = false;
+
+                            if ( $( "#preloadDiv" ).length ) {
+                                $( "#preloadDiv" ).hide();
+                            }
+
+                            if ( $( "#ConnectloadingDiv" ).length ) {
+								$( "#ConnectloadingDiv" ).hide();
+							};
+                        }
+
+                        if (data.url) {
+                            $timeout(function () {
+                                window.location = data.url;
+                            });
+                        }
+                    });
+            };
+
+            $scope.errorMsg = function (name) {
+                var msg = null;
+                angular.forEach($scope.userLoginForm[name].$error, function (val, key) {
+                    if (key == 'server') {
+                        msg = lastServerErrors[name];
+                    } else {
+                        msg = appTranslator.msg('error_' + key);
+                    }
+                });
+                return msg;
+            };
+
+        }]);
+
+    app.controller('RecruiterLoginCtrl', ['$scope', '$http', 'appTranslator', '$timeout',
+        function ($scope, $http, appTranslator, $timeout) {
+            var lastServerErrors = {};
+            $scope.data = {
+                rememberMe: true
+            };
+
+            $scope.submit = function (valid, url) {
+                if (!valid) {
+                    return;
+                }
+                $scope.recruiterLoginForm.$invalid = true;
+                $("div[id^='loodingImg']").show();
+                $http.post(url, $scope.data)
+                    .success(function (data) {
+                        
+                        $scope.recruiterLoginForm.$invalid = false;
+                        $("div[id^='loodingImg']").hide();
+                        if (data.errors) {
+                            lastServerErrors = data.errors;
+                            angular.forEach(lastServerErrors, function (value, key) {
+                                $scope.recruiterLoginForm[key].$setValidity('server', false);
+                            });
+                        }
+
+                        if (data.url) {
+                            $timeout(function () {
+                                window.location = data.url;
+                            });
+                        }
+                    });
+            };
+
+            $scope.errorMsg = function (name) {
+                var msg = null;
+                angular.forEach($scope.recruiterLoginForm[name].$error, function (val, key) {
+                    if (key == 'server') {
+                        msg = lastServerErrors[name];
+                    } else {
+                        msg = appTranslator.msg('error_' + key);
+                    }
+                });
+                return msg;
+            };
+
+        }]);
+}(APP_MODULES));

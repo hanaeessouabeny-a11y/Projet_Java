@@ -1,0 +1,38 @@
+(function (modules) {
+    modules.push('app.settings');
+    var app = angular.module('app.settings', []);
+
+    app.provider('appSettings', function () {
+        var locale = 'fr';
+        var baseUrl = '/';
+
+
+        var privateLocale = function (l) {
+            if (angular.isDefined(l)) {
+                locale = l;
+            } else {
+                return locale;
+            }
+        };
+
+        var privateBaseUrl = function (l) {
+            if (angular.isDefined(l)) {
+                baseUrl = l;
+            } else {
+                return baseUrl;
+            }
+        };
+
+        return {
+            locale: privateLocale,
+            baseUrl: privateBaseUrl,
+            $get: function () {
+                return {
+                    locale: privateLocale,
+                    baseUrl: privateBaseUrl
+                }
+            }
+        }
+
+    });
+}(APP_MODULES));

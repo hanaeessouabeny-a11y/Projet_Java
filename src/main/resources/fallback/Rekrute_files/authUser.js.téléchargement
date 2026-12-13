@@ -1,0 +1,121 @@
+/* =========================
+ JS : ouverture/fermeture + tabs + œil
+ =========================  */
+(() => {
+    const scope  = document.getElementById('rk-auth-scope');
+if (!scope) return;
+const modal = scope.querySelector('#rk-auth-modal');
+
+function openModal(e){
+    if (e){ e.preventDefault(); e.stopPropagation(); }
+
+    // 1) montrer d'abord (priorité inline)
+    modal.style.display = 'block';
+
+    // (facultatif – si tu as des transitions sur .is-open)
+    // modal.offsetHeight; // force reflow
+
+    // 2) états d’ouverture
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.classList.add('rk-auth-active');
+
+    const email = scope.querySelector('#rk-email');
+    if (email) setTimeout(()=>email.focus(), 40);
+}
+
+function closeModal(e){
+    if (e){ e.preventDefault(); e.stopPropagation(); }
+
+    // états de fermeture
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.classList.remove('rk-auth-active');
+
+    // cacher après les états (si tu as une transition, tu peux décaler ce setTimeout)
+    modal.style.display = 'none';
+}
+
+
+
+// OUVERTURE
+document.addEventListener('click', (ev) => {
+    const opener = ev.target.closest('[data-rk-open="auth"]');
+if (!opener) return;
+ev.preventDefault();
+ev.stopPropagation();
+openModal(ev);
+}, true);
+
+// FERMETURE (bouton/overlay)
+scope.addEventListener('click', (ev) => {
+    if (ev.target.closest('[data-rk-close]') || ev.target.closest('.rk-backdrop')) {
+    closeModal(ev);
+}
+});
+
+// ESC
+window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(e);
+});
+
+// Onglets mobile + mode signup (gradient)
+const tabs   = scope.querySelectorAll('.rk-tab');
+const panels = scope.querySelectorAll('.rk-panel');
+function setActiveTab(tab){
+    const target = tab.getAttribute('data-tab');
+    tabs.forEach(t => {
+        const active = t===tab;
+    t.classList.toggle('is-active', active);
+    t.setAttribute('aria-selected', active ? 'true' : 'false');
+});
+    panels.forEach(p => p.classList.toggle('is-active', p.getAttribute('data-panel')===target));
+    updateSignupModeClass();
+}
+function updateSignupModeClass(){
+    const isMobile = window.matchMedia('(max-width: 820px)').matches;
+    const activePanel = scope.querySelector('.rk-panel.is-active');
+    const isSignup = activePanel && activePanel.getAttribute('data-panel') === 'signup';
+    scope.classList.toggle('rk-signup-mode', isMobile && isSignup);
+}
+tabs.forEach(tab=>tab.addEventListener('click', ()=>setActiveTab(tab)));
+window.addEventListener('resize', updateSignupModeClass);
+
+// Œil : FA + fallback SVG
+scope.querySelectorAll('.rk-input-wrap').forEach(wrap=>{
+    const input = wrap.querySelector('input');
+const btn   = wrap.querySelector('.rk-eye-btn');
+const faI   = btn ? btn.querySelector('i.fa') : null;
+if(!input || !btn) return;
+
+let useFA = false;
+if (faI) {
+    try {
+        const c = getComputedStyle(faI, '::before').content;
+        useFA = !!c && c !== 'none' && c !== '""';
+    } catch(e) { useFA = false; }
+}
+btn.dataset.fallback = useFA ? 'false' : 'true';
+
+function setVisible(v){
+    btn.dataset.visible = String(v);
+    btn.setAttribute('aria-pressed', String(v));
+    btn.setAttribute('aria-label', v ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+    input.type = v ? 'text' : 'password';
+    if (useFA && faI){
+        faI.classList.toggle('fa-eye', !v);
+        faI.classList.toggle('fa-eye-slash', v);
+    }
+}
+setVisible(false);
+
+btn.addEventListener('click', ()=>{
+    const visible = input.type === 'text';
+setVisible(!visible);
+input.focus({ preventScroll:true });
+const end = input.value.length;
+if (typeof input.setSelectionRange === 'function') input.setSelectionRange(end, end);
+});
+});
+})();
+

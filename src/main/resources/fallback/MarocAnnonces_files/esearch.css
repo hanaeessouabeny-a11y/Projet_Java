@@ -1,0 +1,305 @@
+#mobilesearch .esearch-loading {
+    background: url("../loader.gif") no-repeat center center;
+    width: 100%;
+    height: 32px;
+}
+
+#topsearch {
+	background-color: #e1ddde;
+    width: 920px;
+    padding: 15px;
+    margin: 10px 0 0;
+    overflow: hidden;
+}
+
+#topsearch .item-textfield{
+	float: left;
+	padding-right: 5px;
+}
+#topsearch .item-textfield input {
+	background-color: #ffffff;
+    border: 1px solid #d3d3d3;
+    border-radius: 0;
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0.05) inset;
+    color: #333333;
+    font-size: 13px;
+    padding: 5px;
+}
+
+#topsearch .item-textfield input.kw {
+	width: 290px;
+	margin: 0 !important;
+}
+
+#topsearch .form-item {
+	float: left;
+}
+
+#topsearch .form-item #select-ville, #topsearch .form-item #select-quartier{
+	width: 190px;
+}
+
+/* #topsearch .form-item.location{ */
+/* 	width: 200px; */
+/* 	overflow: hidden; */
+/* } */
+
+#topsearch .form-item #select-cat{
+	width: 200px;
+}
+
+#topsearch .form-item input[type='submit'] {
+	background: url(../img/search2.png) no-repeat top left; 
+    border: medium none;
+    color: white;
+    cursor: pointer;
+/*    font-size: 18px;
+     font-weight: bold; 
+    height: 37px;
+    text-align: left;
+    text-indent: unset;
+    width: 148px;*/
+    
+    font-size: 12px;
+    height: 27px;
+    text-align: left;
+    text-indent: unset;
+    width: 107px;
+}
+
+#topsearch .ajax-fields {
+	float: left;
+}
+
+#topsearch .form-item select {
+	background: none repeat scroll 0 0 #fff;
+    border: 1px solid #d3d3d3;
+    border-radius: 0;
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0.05) inset;
+    color: #333333;
+    font-size: 13px;
+    padding: 4px;
+    margin: 0 5px 2px 0;
+}
+
+#topsearch .form-item.checkbox {
+	line-height: 25px;
+	padding: 0 6px 0 0;
+}
+
+#topsearch .form-item.checkbox2 {
+	line-height: 17px;
+	padding: 0 6px 0 0;
+	float: left;
+	width: 100px;
+	margin-top: -5px;
+}
+#topsearch .ajax-fields > div {
+    float: left;
+    margin-top: 10px;
+}
+
+#topsearch .ajax-fields select, #topsearch .ajax-fields input {
+	background: none repeat scroll 0 0 #fff;
+    border: 1px solid #d3d3d3;
+    border-radius: 0;
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0.05) inset;
+    color: #333333;
+    font-size: 13px;
+    padding: 5px;
+    margin: 0 5px 2px 0;
+}
+
+#topsearch .ajax-fields #select-marque, #topsearch .ajax-fields #select-modele {
+	width: 148px;
+}
+
+#topsearch .ajax-fields .item-textfield.range input {
+	width: 80px;
+}
+
+#topsearch .ajax-fields .item-textfield.range {
+	background-color: #f2f2f2;
+    border: 1px solid #ccc;
+    margin-right: 5px;
+    padding: 4px !important;
+}
+
+#topsearch .ajax-fields .item-textfield.range input{
+	font-size: 11px;
+    margin: 0 2px;
+    padding: 4px 0 4px 3px;
+	}
+	
+/* ########## Mobile ###########  */
+
+#mobilesearch {
+	/*background-color: #e1ddde;*/
+    width: 100%;
+    /*padding: 15px;
+    margin: 15px 0 0;*/
+    overflow: hidden;
+}
+
+#mobilesearch form{
+	max-width: none;
+    overflow: hidden;
+    padding: 0;
+    /*width: 100%;*/
+    margin: 0 15px;
+}
+
+#mobilesearch form, #mobilesearch input, #mobilesearch select{
+    font-family: Verdana,Arial,Helvetica,sans-serif;
+}
+
+#mobilesearch .item-textfield{
+	/*float: left;*/
+	padding-right: 5px;
+	/*width: 100%*/
+}
+#mobilesearch .item-textfield input {
+	background-color: #ffffff;
+    border: 0; /*1px solid #d3d3d3*/
+    /*border-radius: 0;
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0.05) inset;*/
+    color: #333333;
+    font-size: 13px;
+    padding: 5px;
+}
+
+#mobilesearch div.keyword {
+	/*margin-top: 15px;*/	
+}
+
+#mobilesearch .item-textfield input.kw {
+	margin: 0 !important;
+	max-width: none;
+	border: 0;
+	background: transparent;
+	font-size: 18px;
+	border-bottom: 1px solid #ccc;
+	width: 100%;
+}
+
+#mobilesearch .item-textfield input.kw:focus {
+    border-bottom: 2px solid #666;
+}
+
+#mobilesearch .fdefaults .form-item {
+	display: block;
+	margin-top: 15px;
+}
+
+#mobilesearch .fdefaults .ajax-quartiers .form-item {
+	display: block;
+	margin-top: 0 !important;
+}
+
+#mobilesearch .form-item label {
+	font-size: 12px;
+	display: block;
+}
+#mobilesearch .form-item label.checkimage{
+	/*font-size: 14px;
+	color: #000;*/
+	margin-bottom: 15px;
+}
+
+#mobilesearch .form-item #select-ville, #mobilesearch .form-item #select-quartier{
+	width: 100%;
+}
+
+#mobilesearch .form-item #select-cat{
+	width: 100%;
+}
+
+#mobilesearch .form-item input[type='submit'] {
+    border: medium none;
+	background: #813a80;
+	background-image: -webkit-linear-gradient(top, #813a80, #6d2d6c);
+	background-image: -moz-linear-gradient(top, #813a80, #6d2d6c);
+	background-image: -ms-linear-gradient(top, #813a80, #6d2d6c);
+	background-image: -o-linear-gradient(top, #813a80, #6d2d6c);
+	background-image: linear-gradient(to bottom, #813a80, #6d2d6c);
+	-webkit-border-radius: 3;
+	-moz-border-radius: 3;
+	border-radius: 3px;
+	-webkit-box-shadow: 0px 1px 3px #666666;
+	-moz-box-shadow: 0px 1px 3px #666666;
+	box-shadow: 0px 1px 3px #666666;
+	color: #ffffff;
+	font-size: 12px;
+	font-weight: bold;
+	padding: 10px 0px;
+	margin:5px 0;
+	text-decoration: none;
+	width:100%;
+}
+
+#mobilesearch .ajax-fields {
+	/*float: left;*/
+}
+
+#mobilesearch .form-item select {
+	background: none repeat scroll 0 0 #fff;
+	border: 0;
+    /*border: 1px solid #d3d3d3;
+    border-radius: 0;
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0.05) inset;*/
+    color: #333333;
+    font-size: 13px;
+    padding: 4px;
+    margin: 10px 5px 2px 0;
+}
+
+#mobilesearch .ajax-fields > div {
+    /*float: left;*/    
+    margin-top: 10px;
+}
+
+#mobilesearch .ajax-fields select, #mobilesearch .ajax-fields input {
+	background: none repeat scroll 0 0 #fff;
+    /*border: 1px solid #d3d3d3;
+    border-radius: 0;
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0.05) inset;*/
+    color: #333333;
+    font-size: 13px;
+    padding: 5px;
+    margin: 0 5px 2px 0;
+    width:100%;
+}
+
+#mobilesearch .ajax-fields #select-marque, #mobilesearch .ajax-fields #select-modele {
+	width: 100%;
+}
+
+#mobilesearch .ajax-fields .item-textfield.range input {
+	width: 48%;
+}
+
+#mobilesearch .ajax-fields .item-textfield.range {
+	background-color: #f2f2f2;
+    border: 1px solid #ccc;
+    margin-right: 5px;
+    padding: 4px !important;
+}
+
+#mobilesearch .ajax-fields .item-textfield.range input{
+	font-size: 12px;
+    margin: 0 2px;
+    padding: 6px 0 6px 3px;
+}
+	
+#mobilesearch div.search_submit {
+	border-top: 1px solid #ccc;
+	position: absolute;
+	bottom: 37px;
+	left: 5px;
+	width: 97%;	
+	background-color: #F2F2F2;
+}
+
+div.margin90{
+	margin-bottom:90px;
+	}

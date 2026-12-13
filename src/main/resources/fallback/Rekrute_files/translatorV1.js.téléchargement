@@ -1,0 +1,67 @@
+(function (modules) {
+    modules.push('app.translator');
+    var app = angular.module('app.translator', ['app.settings']);
+
+    app.provider('appTranslator', function () {
+        var messages = {
+            en: {
+                '': '',
+                undefined: '',
+                'error_url': 'Wrong url format',
+                'error_required': 'Required field',
+                'error_requiredif': 'Required field',
+                'error_requirederrorif':'Required field',
+                'error_richrequired': 'Required field',
+                'error_maxlength': 'Too long',
+                'error_minlength': 'Too short',
+                'error_number': 'Must be number',
+                'error_min': 'Too low',
+                'error_max': 'Too much',
+                'error_email': 'Not is email',
+                'errors_form': 'Please correct the information show in red',
+                'error_phone': 'Wrong phone format',
+                'error_userCvEducationEndDate':'End date must be greater or equals to start date.',
+                'error_userCvExperienceEndYear':'End date must be greater or equals to start date.',
+                'error_equals_repeatPassword':'Not equals to new password.'
+            },
+            fr: {
+                '': '',
+                undefined: '',
+                'error_url': 'Wrong url format',
+                'error_required': 'Champ obligatoire',
+                'error_requiredif': 'Champ obligatoire',
+                'error_requirederrorif':'Champ obligatoire',
+                'error_richrequired': 'Champ obligatoire',
+                'error_maxlength': 'Texte trop long',
+                'error_minlength': 'Trop court',
+                'error_number': 'Doit être un nombre',
+                'error_min': 'Trop faible',
+                'error_max': 'Trop',
+                'error_email': 'Ce n\'est pas un email valide',
+                'error_phone': 'Format de téléphone mauvaise',
+                'errors_form': 'Corrigez les informations indiquées en rouge',
+                'error_userCvEducationEndDate':'La date de fin doit être supérieure ou égale à la date de début.',
+                'error_userCvExperienceEndYear':'La date de fin doit être supérieure ou égale à la date de début.',
+                'error_equals_repeatPassword':'Not equals to new password.'
+            }
+        };
+
+        return {
+            $get: ['appSettings', function (appSettings) {
+                return {
+                    msg: function (key) {
+                        return messages[appSettings.locale()][key]
+                    }
+                }
+            }]
+        }
+
+    });
+
+    app.filter("appTranslate", ["appTranslator", function (appTranslator) {
+        return function (input) {
+            return appTranslator.msg(input);
+        }
+    }]);
+
+}(APP_MODULES));

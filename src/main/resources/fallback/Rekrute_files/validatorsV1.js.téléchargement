@@ -1,0 +1,176 @@
+(function (modules) {
+    modules.push('app.validators');
+    var app = angular.module('app.validators', ['app.translator']);
+
+
+    app.directive('appValidatorUrl', function () {
+
+        var re = /^(https?:\/\/)?(([a-z0-9]+[a-z0-9\.\-]*[a-z0-9]+)|([a-z0-9]+))\.([a-z]{2,6}\.?)(\/.*)*\/?$/;
+
+        return {
+            require: 'ngModel',
+            link: function ($scope, element, attrs, ngModel) {
+                ngModel.$validators.url = function (value) {
+                    return re.test(value);
+                };
+            }
+        };
+    });
+
+    app.directive('appValidatorRequiredIf', function () {
+
+        return {
+            require: 'ngModel',
+            link: function (scope, element, attrs, ngModel) {
+
+                ngModel.$validators.requiredif = function (value) {
+                    return !(
+                    scope.$eval(attrs.appValidatorRequiredIf) &&
+                    (value == undefined || value == null || value == '')
+                    );
+                };
+
+                // La condition dépend d'autres champs (ex : logo obligatoire sauf si displayMode = simple).
+                // Angular ne relance les $validators que quand la valeur de CE champ change :
+                // sans ce watch, le champ restait invalide après passage en mode confidentiel
+                // et bloquait le formulaire.
+                scope.$watch(function () {
+                    return !!scope.$eval(attrs.appValidatorRequiredIf);
+                }, function (newValue, oldValue) {
+                    if (newValue !== oldValue) ngModel.$validate();
+                });
+            }
+        };
+    });
+
+    // Liste "id#id#..." (ex : traits de personnalité) : nombre d'éléments entre min et max.
+    // Usage : app-validator-list-count="1,8"
+    app.directive('appValidatorListCount', function () {
+
+        return {
+            require: 'ngModel',
+            link: function (scope, element, attrs, ngModel) {
+                var params = (attrs.appValidatorListCount || '').split(',');
+                var min = parseInt(params[0], 10) || 0;
+                var max = parseInt(params[1], 10) || Infinity;
+
+                ngModel.$validators.listcount = function (value) {
+                    var count = String(value == null ? '' : value).split('#').filter(function (id) {
+                        return id.trim() !== '';
+                    }).length;
+                    return count >= min && count <= max;
+                };
+            }
+        };
+    });
+
+    // Texte riche (CKEditor) obligatoire : un éditeur "vide" contient quand même du HTML
+    // (<p>&nbsp;</p>, <br />...), on vérifie donc qu'il reste du texte une fois les balises retirées.
+    app.directive('appValidatorRichRequired', function () {
+
+        // Document inerte : ni images chargées ni gestionnaires (onerror...) exécutés
+        var tmp = document.implementation.createHTMLDocument('').createElement('div');
+
+        return {
+            require: 'ngModel',
+            link: function (scope, element, attrs, ngModel) {
+                ngModel.$validators.richrequired = function (value) {
+                    tmp.innerHTML = String(value == null ? '' : value);
+                    var text = tmp.textContent || tmp.innerText || '';
+                    return text.replace(/[\s ​]+/g, '') !== '';
+                };
+            }
+        };
+    });
+
+    app.directive('appValidatorRequiredErrorIf', function () {
+
+        return {
+            require: 'ngModel',
+            link: function (scope, element, attrs, ngModel) {
+
+                ngModel.$validators.requirederrorif = function (value) {
+                    return !scope.$eval(attrs.appValidatorRequiredErrorIf);
+                };
+            }
+        };
+    });
+
+    app.directive('appValidatorServer', function () {
+
+        return {
+            require: 'ngModel',
+            link: function ($scope, element, attrs, ngModel) {
+                ngModel.$validators.server = function (value) {
+                    return true
+                };
+            }
+        };
+    });
+
+    app.directive('appValidatorStringmin', function () {
+
+        return {
+            require: 'ngModel',
+            link: function ($scope, element, attrs, ngModel) {
+                var params = attrs.appValidatorStringmin;
+                var min = 0;
+                if (params.length > 0) {
+                    min = parseInt(params);
+                    if (isNaN(min)) {
+                        min = 0;
+                    }
+                }
+
+                ngModel.$validators.stringmin = function (value) {
+                    if (value !== undefined && value !== null) {
+                        if (value.length < min) {
+                            return false;
+                        }
+                    }
+                };
+            }
+        };
+    });
+
+    app.directive('appValidatorStringmax', function () {
+
+        return {
+            require: 'ngModel',
+            link: function ($scope, element, attrs, ngModel) {
+                var params = $attrs.appValidatorStringmax;
+                var max = 255;
+                if (params.length > 0) {
+                    max = parseInt(params);
+                    if (isNaN(max)) {
+                        max = 255;
+                    }
+                }
+
+                ngModel.$validators.stringmax = function (value) {
+                    if (value !== undefined && value !== null) {
+                        if (value.length > max) {
+                            return false;
+                        }
+                    }
+                };
+            }
+        };
+    });
+
+    app.directive('appValidatorEquals', function () {
+
+        return {
+            require: 'ngModel',
+            link: function (scope, element, attrs, ngModel) {
+
+                var validName = 'equals_' + ngModel.$name;
+                ngModel.$validators[validName] = function (value) {
+                    var argName = attrs.appValidatorEquals;
+                    return scope.$eval(argName) == value;
+                };
+            }
+        };
+    });
+
+}(APP_MODULES));
