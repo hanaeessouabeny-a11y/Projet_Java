@@ -1,4 +1,4 @@
- package nlp;
+package nlp;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -10,13 +10,17 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import model.JobOffer;
 import model.Skill;
 
 /**
  * Service de Traitement Automatique du Langage (NLP) bilingue (FR/EN).
- * Extrait et normalise : entreprise, ville, compétences, expérience, diplôme et catégorie.
+ * Rôle :
+ *  1. Normalisation des entités (entreprise, ville, expérience, diplôme).
+ *  2. Extraction des compétences techniques via skills.dict.
+ *  3. Préparation du texte contextuel pour la classification par le modèle BERT.
  */
 public class NLPService {
 
@@ -70,6 +74,10 @@ public class NLPService {
         }
     }
 
+    /**
+     * Analyse et normalise les entités d'une offre d'emploi.
+     * La prédiction finale de la catégorie est déléguée au modèle BERT.
+     */
     public void analyzeOffer(JobOffer offer) {
         if (offer == null) {
             return;
@@ -79,10 +87,11 @@ public class NLPService {
         offer.setCompany(normalizeCompany(offer.getCompany()));
         offer.setCity(normalizeCity(offer.getCity()));
 
+        // Nettoyage pour extraction par règles (compétences, expérience, diplôme)
         String cleanedText = textCleaner.cleanOfferText(offer.getTitle(), offer.getDescription());
         String titleClean = textCleaner.clean(offer.getTitle());
 
-        // 2. Extraction des compétences (sans doublon si ré-analysée)
+        // 2. Extraction des compétences (sans doublon)
         List<Skill> detectedSkills = extractSkills(cleanedText);
         for (Skill skill : detectedSkills) {
             boolean alreadyExists = offer.getSkills().stream()
@@ -92,7 +101,7 @@ public class NLPService {
             }
         }
 
-        // 3. Normalisation de l'expérience (priorité absolue aux mots-clés du titre)
+        // 3. Normalisation du niveau d'expérience (priorité aux mots-clés du titre)
         if (isJuniorTitle(titleClean)) {
             offer.setExperienceLevel("Junior");
         } else if (isSeniorTitle(titleClean)) {
@@ -126,17 +135,112 @@ public class NLPService {
             }
         }
 
-        // 5. Classification automatique (réévalue aussi "IT et Tech" pour corriger Software Engineer et Vendeur)
-        String rawCat = offer.getCategory();
-        if (rawCat == null || rawCat.isBlank()
-                || rawCat.equalsIgnoreCase("Non précisé")
-                || rawCat.equalsIgnoreCase("Non classé")
-                || rawCat.equalsIgnoreCase("Autre Secteur")
-                || rawCat.equalsIgnoreCase("IT et Tech")
-                || rawCat.equalsIgnoreCase("Informatique & Tech")
-                || rawCat.equalsIgnoreCase("Informatique / IT")) {
-            offer.setCategory(detectCategory(titleClean, cleanedText));
+        // 5. Catégorie par défaut en attente de la prédiction du modèle BERT
+        if (offer.getCategory() == null || offer.getCategory().isBlank()) {
+            offer.setCategory("En attente BERT");
         }
+    }
+
+    /**
+     * Prépare une séquence textuelle propre et naturelle pour le tokenizer BERT.
+     * Contrairement au sac de mots classique, BERT a besoin de la structure des phrases
+     * (majuscules, ponctuation légère) et du contexte complet (Titre + Compétences + Description).
+     */
+    public String prepareTextForBert(JobOffer offer) {
+        if (offer == null) {
+            return "";
+        }
+
+        String title = sanitizeForBert(offer.getTitle());
+        String desc = sanitizeForBert(offer.getDescription());
+        String skills = offer.getSkills().stream()
+                .map(Skill::getName)
+                .collect(Collectors.joining(", "));
+
+        StringBuilder sb = new StringBuilder();
+        if (!title.isBlank()) {
+            sb.append("Poste : ").append(title).append(". ");
+        }
+        if (!skills.isBlank()) {
+            sb.append("Compétences : ").append(skills).append(". ");
+        }
+        if (!desc.isBlank()) {
+            // Limite à ~1500 caractères pour rester dans la fenêtre de 512 tokens de BERT
+            String truncatedDesc = desc.length() > 1500 ? desc.substring(0, 1500) : desc;
+            sb.append("Description : ").append(truncatedDesc);
+        }
+
+        return sb.toString().trim();
+    }
+
+    /**
+     * Nettoie le HTML et les caractères parasites tout en préservant la ponctuation
+     * et la casse nécessaires au modèle BERT.
+     */
+    private String sanitizeForBert(String text) {
+        if (text == null || text.isBlank()) {
+            return "";
+        }
+        return text
+                .replaceAll("<[^>]*>", " ")         // Supprime les balises HTML résiduelles
+                .replaceAll("https?://\\S+", " ")    // Supprime les URLs
+                .replace("\u00A0", " ")              // Supprime les espaces insécables
+                .replaceAll("\\s+", " ")             // Normalise les espaces multiples
+                .trim();
+    }
+
+    /**
+     * Optionnel : Fournit une pré-étiquette heuristique (Weak Supervision) uniquement
+     * si votre collègue a besoin d'amorcer l'annotation du dataset d'entraînement BERT.
+     */
+    public String suggestWeakLabelForTraining(JobOffer offer) {
+        if (offer == null) return "Autre Secteur";
+        String titleClean = textCleaner.clean(offer.getTitle());
+        String cleanedText = textCleaner.cleanOfferText(offer.getTitle(), offer.getDescription());
+
+        if (titleClean.contains(" vendeur ") || titleClean.contains(" vendeuse ")
+                || titleClean.contains(" caissier ") || titleClean.contains(" magasin ")) {
+            return "Commerce, Vente & Marketing";
+        }
+        if (titleClean.contains(" ia ") || titleClean.contains(" ai ")
+                || titleClean.contains(" intelligence artificielle ") || titleClean.contains(" machine learning ")
+                || titleClean.contains(" deep learning ") || titleClean.contains(" data scientist ")
+                || titleClean.contains(" nlp ") || titleClean.contains(" computer vision ")) {
+            return "IA";
+        }
+        if (titleClean.contains(" développeur ") || titleClean.contains(" developpeur ")
+                || titleClean.contains(" developer ") || titleClean.contains(" software engineer ")
+                || titleClean.contains(" fullstack ") || titleClean.contains(" full stack ")
+                || titleClean.contains(" frontend ") || titleClean.contains(" backend ")
+                || titleClean.contains(" web ") || titleClean.contains(" mobile ")) {
+            return "Developpement";
+        }
+        if (titleClean.contains(" it ") || titleClean.contains(" devops ") || titleClean.contains(" cloud ")
+                || titleClean.contains(" informatique ") || titleClean.contains(" réseaux ")
+                || titleClean.contains(" système ") || titleClean.contains(" cybersécurité ")
+                || titleClean.contains(" data ") || titleClean.contains(" sap ") || titleClean.contains(" erp ")) {
+            return "IT et Tech";
+        }
+        if (titleClean.contains(" commercial ") || titleClean.contains(" vente ")
+                || titleClean.contains(" marketing ") || titleClean.contains(" téléconseiller ")) {
+            return "Commerce, Vente & Marketing";
+        }
+        if (titleClean.contains(" assistant ") || titleClean.contains(" administratif ")
+                || titleClean.contains(" ressources humaines ") || titleClean.contains(" rh ")) {
+            return "Administration & RH";
+        }
+        if (titleClean.contains(" comptable ") || titleClean.contains(" finance ")
+                || titleClean.contains(" audit ") || titleClean.contains(" banque ")) {
+            return "Finance, Comptabilité & Banque";
+        }
+        if (titleClean.contains(" acheteur ") || titleClean.contains(" logistique ")
+                || titleClean.contains(" supply chain ")) {
+            return "Achats & Logistique";
+        }
+        if (cleanedText.contains(" machine learning ") || cleanedText.contains(" intelligence artificielle ")) {
+            return "IA";
+        }
+        return "Autre Secteur";
     }
 
     private boolean isJuniorTitle(String titleClean) {
@@ -204,159 +308,6 @@ public class NLPService {
         return rawCity.trim();
     }
 
-    public String detectCategory(String titleClean, String fullCleanText) {
-        String title = titleClean != null ? titleClean : "";
-        String full = fullCleanText != null ? fullCleanText : "";
-
-        // 1. Vendeur / Caissier en priorité (évite que "Vendeur en Magasin Informatique" aille en IT)
-        if (title.contains(" vendeur ") || title.contains(" vendeuse ")
-                || title.contains(" caissier ") || title.contains(" caissiere ")
-                || title.contains(" caissière ") || title.contains(" magasin ")
-                || title.contains(" chef de rayon ") || title.contains(" conseiller de vente ")) {
-            return "Commerce, Vente & Marketing";
-        }
-
-        // 2. Catégorie IA
-        if (title.contains(" ia ") || title.contains(" ai ")
-                || title.contains(" intelligence artificielle ") || title.contains(" artificial intelligence ")
-                || title.contains(" machine learning ") || title.contains(" deep learning ")
-                || title.contains(" data scientist ") || title.contains(" data analyst ")
-                || title.contains(" data engineer ") || title.contains(" big data ")
-                || title.contains(" nlp ") || title.contains(" computer vision ")
-                || title.contains(" llm ") || title.contains(" generative ai ")) {
-            return "IA";
-        }
-
-        // 3. Catégorie Developpement (inclut Software Engineer, Développeur, Full Stack, etc.)
-        if (title.contains(" développeur ") || title.contains(" developpeur ")
-                || title.contains(" développeuse ") || title.contains(" developpeuse ")
-                || title.contains(" developer ") || title.contains(" software engineer ")
-                || title.contains(" software ") || title.contains(" fullstack ")
-                || title.contains(" full stack ") || title.contains(" frontend ")
-                || title.contains(" front end ") || title.contains(" backend ")
-                || title.contains(" back end ") || title.contains(" logiciel ")
-                || title.contains(" web ") || title.contains(" mobile ")
-                || title.contains(" java ") || title.contains(" python ")
-                || title.contains(" php ") || title.contains(" angular ")
-                || title.contains(" react ") || title.contains(" flutter ")
-                || title.contains(" node ") || title.contains(" spring ")
-                || title.contains(" dot net ") || title.contains(" dotnet ")
-                || title.contains(" net ") || title.contains(" csharp ")
-                || title.contains(" qa ") || title.contains(" testeur ")) {
-            return "Developpement";
-        }
-
-        // 4. Catégorie IT et Tech (Cloud, DevOps, Réseaux, Systèmes, Sécurité, ERP, Support, Data)
-        if (title.contains(" it ") || title.contains(" tech ")
-                || title.contains(" devops ") || title.contains(" cloud ")
-                || title.contains(" informatique ") || title.contains(" réseaux ")
-                || title.contains(" reseaux ") || title.contains(" réseau ")
-                || title.contains(" reseau ") || title.contains(" network ")
-                || title.contains(" système ") || title.contains(" systeme ")
-                || title.contains(" systèmes ") || title.contains(" systemes ")
-                || title.contains(" cybersécurité ") || title.contains(" cybersecurite ")
-                || title.contains(" cybersecurity ") || title.contains(" sécurité si ")
-                || title.contains(" sap ") || title.contains(" erp ")
-                || title.contains(" helpdesk ") || title.contains(" support technique ")
-                || title.contains(" administrateur ") || title.contains(" sysadmin ")
-                || title.contains(" architecte si ") || title.contains(" ingénieur si ")
-                || title.contains(" ingenieur si ") || title.contains(" data ")
-                || title.contains(" bi ") || title.contains(" business intelligence ")
-                || title.contains(" scrum master ") || title.contains(" product owner ")) {
-            return "IT et Tech";
-        }
-
-        // 5. Commerce, Vente & Marketing (autres intitulés commerciaux)
-        if (title.contains(" commercial ") || title.contains(" commerciale ")
-                || title.contains(" chargé de compte ") || title.contains(" charge de compte ")
-                || title.contains(" chargée de compte ") || title.contains(" chargee de compte ")
-                || title.contains(" account manager ") || title.contains(" sales ")
-                || title.contains(" business developer ") || title.contains(" vente ")
-                || title.contains(" télévente ") || title.contains(" televente ")
-                || title.contains(" marketing ") || title.contains(" category manager ")
-                || title.contains(" trade ") || title.contains(" téléconseiller ")
-                || title.contains(" teleconseiller ") || title.contains(" conseiller client ")) {
-            return "Commerce, Vente & Marketing";
-        }
-
-        // 6. Administration & RH
-        if (title.contains(" assistant ") || title.contains(" assistante ")
-                || title.contains(" administratif ") || title.contains(" administrative ")
-                || title.contains(" secrétaire ") || title.contains(" secretaire ")
-                || title.contains(" ressources humaines ") || title.contains(" human resources ")
-                || title.contains(" rh ") || title.contains(" hr ")
-                || title.contains(" accueil ") || title.contains(" juridique ")) {
-            return "Administration & RH";
-        }
-
-        // 7. Finance, Comptabilité & Banque
-        if (title.contains(" comptable ") || title.contains(" comptabilité ")
-                || title.contains(" accounting ") || title.contains(" finance ")
-                || title.contains(" financier ") || title.contains(" financial ")
-                || title.contains(" audit ") || title.contains(" contrôle de gestion ")
-                || title.contains(" banque ") || title.contains(" agence ")) {
-            return "Finance, Comptabilité & Banque";
-        }
-
-        // 8. Achats & Logistique
-        if (title.contains(" acheteur ") || title.contains(" achat ")
-                || title.contains(" procurement ") || title.contains(" buyer ")
-                || title.contains(" logistique ") || title.contains(" logistics ")
-                || title.contains(" supply chain ") || title.contains(" transport ")
-                || title.contains(" stock ") || title.contains(" mersh ")) {
-            return "Achats & Logistique";
-        }
-
-        // 9. Santé & Médical
-        if (title.contains(" clinique ") || title.contains(" médical ")
-                || title.contains(" medical ") || title.contains(" infirmier ")
-                || title.contains(" pharmacie ") || title.contains(" santé ")) {
-            return "Santé & Médical";
-        }
-
-        // 10. Industrie & Ingénierie
-        if (title.contains(" production ") || title.contains(" maintenance ")
-                || title.contains(" qualité ") || title.contains(" qualite ")
-                || title.contains(" industrie ") || title.contains(" génie civil ")
-                || title.contains(" mécanique ") || title.contains(" électrique ")) {
-            return "Industrie & Ingénierie";
-        }
-
-        // 11. Direction & Management
-        if (title.contains(" dirigeant ") || title.contains(" directeur ")
-                || title.contains(" directeur général ") || title.contains(" manager ")) {
-            return "Direction & Management";
-        }
-
-        // 12. Fallback sur la description complète si le titre était trop vague
-        if (full.contains(" intelligence artificielle ") || full.contains(" artificial intelligence ")
-                || full.contains(" machine learning ") || full.contains(" deep learning ")) {
-            return "IA";
-        }
-        if (full.contains(" développement logiciel ") || full.contains(" software development ")
-                || full.contains(" développement web ") || full.contains(" programmation ")
-                || full.contains(" développeur ")) {
-            return "Developpement";
-        }
-        if (full.contains(" informatique ") || full.contains(" base de données ")
-                || full.contains(" administration système ") || full.contains(" infrastructure it ")
-                || full.contains(" cloud ") || full.contains(" cybersécurité ")) {
-            return "IT et Tech";
-        }
-        if (full.contains(" prospection ") || full.contains(" portefeuille client ")
-                || full.contains(" chiffre d'affaires ")) {
-            return "Commerce, Vente & Marketing";
-        }
-        if (full.contains(" bilan ") || full.contains(" fiscalité ") || full.contains(" trésorerie ")) {
-            return "Finance, Comptabilité & Banque";
-        }
-        if (full.contains(" secrétariat ") || full.contains(" classement ") || full.contains(" recrutement ")) {
-            return "Administration & RH";
-        }
-
-        return "Autre Secteur";
-    }
-
     public List<Skill> extractSkills(String cleanedText) {
         List<Skill> foundSkills = new ArrayList<>();
         if (cleanedText == null || cleanedText.isBlank()) {
@@ -413,10 +364,8 @@ public class NLPService {
             return "Non précisé";
         }
 
-        // Uniformise les espaces autour du '+' (ex: "bac +5" -> "bac+5", "bac + 3" -> "bac+3")
         String text = cleanedText.replaceAll("bac\\s*\\+\\s*", "bac+");
 
-        // Toujours tester du diplôme le plus élevé au plus bas
         if (text.contains(" bac+5 ") || text.contains(" bac plus 5 ")
                 || text.contains(" stage pfe ") || text.contains(" pfe ")
                 || text.contains(" ingénieur ") || text.contains(" ingenieur ")

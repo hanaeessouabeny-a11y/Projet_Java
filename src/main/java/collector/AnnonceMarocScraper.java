@@ -1,5 +1,7 @@
 package collector;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.Month;
 import java.util.ArrayList;
@@ -19,9 +21,10 @@ import model.JobOffer;
 
 public class AnnonceMarocScraper implements DataCollector {
 
-    public static final String DEFAULT_URL = "https://www.marocannonces.com/maroc/offres-emploi-domaine-informatique-multimedia-internet-b309.html?f_3=Informatique+%2F+Multim%C3%A9dia+%2F+Internet";
+    public static final String DEFAULT_URL = "https://www.marocannonces.com/maroc/offres-emploi-b309.html";
     private static final String FALLBACK_FILE = "MarocAnnonces.html";
-    private static final int MAX_OFFERS = 20;
+    private static final int MAX_PAGES = 5;
+    private static final int MAX_OFFERS = 100;
 
     private static final Map<String, Month> FRENCH_MONTHS = Map.ofEntries(
             Map.entry("jan", Month.JANUARY), Map.entry("janv", Month.JANUARY),
@@ -39,16 +42,37 @@ public class AnnonceMarocScraper implements DataCollector {
     );
 
     @Override
-    public List<JobOffer> collect(String url) throws ScrapingException {
-        if (url == null || url.isBlank()) {
-            url = DEFAULT_URL;
+    public List<JobOffer> collect(String urlOrKeyword) throws ScrapingException {
+        List<JobOffer> allOffers = new ArrayList<>();
+        String baseUrl;
+
+        if (urlOrKeyword == null || urlOrKeyword.isBlank()) {
+            baseUrl = DEFAULT_URL + "?";
+        } else if (urlOrKeyword.startsWith("http")) {
+            baseUrl = urlOrKeyword + (urlOrKeyword.contains("?") ? "&" : "?");
+        } else {
+            String encoded = URLEncoder.encode(urlOrKeyword, StandardCharsets.UTF_8);
+            baseUrl = DEFAULT_URL + "?kw=" + encoded + "&";
         }
 
         try {
-            String html = SeleniumFetcher.fetchRenderedHtml(url, 8000);
-            List<JobOffer> offers = parseDocument(Jsoup.parse(html), true);
-            if (!offers.isEmpty()) {
-                return offers;
+            for (int page = 1; page <= MAX_PAGES; page++) {
+                if (allOffers.size() >= MAX_OFFERS) break;
+                String pageUrl = baseUrl + "pge=" + page;
+
+                String html = SeleniumFetcher.fetchRenderedHtml(pageUrl, 4000);
+                // fetchDetails = false pour extraire rapidement les 5 pages sans timeout
+                List<JobOffer> pageOffers = parseDocument(Jsoup.parse(html), false);
+                if (pageOffers.isEmpty()) break;
+
+                for (JobOffer offer : pageOffers) {
+                    if (!isDuplicate(allOffers, offer)) {
+                        allOffers.add(offer);
+                    }
+                }
+            }
+            if (!allOffers.isEmpty()) {
+                return allOffers;
             }
         } catch (Exception e) {
             System.err.println("Échec réseau/Selenium sur MarocAnnonces (" + e.getMessage() + ") -> Bascule sur le fallback local.");
@@ -84,7 +108,7 @@ public class AnnonceMarocScraper implements DataCollector {
                 title = cleanText(linkEl.attr("title"));
             }
 
-            if (title.isBlank() || title.length() < 3 || isNonItNoise(title)) {
+            if (title.isBlank() || title.length() < 3) {
                 continue;
             }
 
@@ -166,12 +190,8 @@ public class AnnonceMarocScraper implements DataCollector {
         if (dateText == null || dateText.isBlank()) return today;
 
         String lower = dateText.toLowerCase(Locale.ROOT);
-        if (lower.contains("aujourd")) {
-            return today;
-        }
-        if (lower.contains("hier")) {
-            return today.minusDays(1);
-        }
+        if (lower.contains("aujourd")) return today;
+        if (lower.contains("hier")) return today.minusDays(1);
 
         Matcher m = Pattern.compile("(\\d{1,2})\\s+([a-zàâäéèêëîïôöùûüç]+)(?:\\s+(\\d{4}))?").matcher(lower);
         if (m.find()) {
@@ -191,15 +211,6 @@ public class AnnonceMarocScraper implements DataCollector {
             }
         }
         return today;
-    }
-
-    private boolean isNonItNoise(String title) {
-        String lower = title.toLowerCase(Locale.ROOT);
-        return lower.contains("livreur")
-                || lower.contains("coursier")
-                || lower.contains("chauffeur")
-                || lower.contains("aide comptable")
-                || lower.contains("comptable junior");
     }
 
     private boolean isDuplicate(List<JobOffer> offers, JobOffer candidate) {

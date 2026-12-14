@@ -19,51 +19,48 @@ public class LinkedInScraper implements DataCollector {
     public static final String DEFAULT_URL = "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=informatique&location=Maroc&start=0";
     private static final String USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
     private static final String FALLBACK_FILE = "LinkdIn.html";
-    private static final int MAX_OFFERS = 25;
+    private static final int MAX_OFFERS =100;
 
     @Override
-    public List<JobOffer> collect(String url) throws ScrapingException {
-        if (url == null || url.isBlank() || url.contains("/jobs/search")) {
-            url = DEFAULT_URL;
-        }
-
-        List<JobOffer> offers = new ArrayList<>();
+    public List<JobOffer> collect(String urlOrKeyword) throws ScrapingException {
+        List<JobOffer> allOffers = new ArrayList<>();
+        String kw = (urlOrKeyword == null || urlOrKeyword.isBlank() || urlOrKeyword.startsWith("http"))
+                ? "informatique"
+                : urlOrKeyword;
+        String encodedKw = java.net.URLEncoder.encode(kw, java.nio.charset.StandardCharsets.UTF_8);
 
         try {
-            Document doc;
-            try {
-                doc = Jsoup.connect(url)
+            for (int start = 0; start < 100; start += 25) {
+                if (allOffers.size() >= MAX_OFFERS) break;
+                String apiUrl = "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords="
+                        + encodedKw + "&location=Maroc&start=" + start;
+
+                Document doc = Jsoup.connect(apiUrl)
                         .userAgent(USER_AGENT)
                         .header("Accept-Language", "fr-FR,fr;q=0.9")
                         .timeout(TIMEOUT)
                         .get();
-            } catch (Exception e) {
-                // Secours via Playwright/Selenium en cas d'erreur 429
-                String html = SeleniumFetcher.fetchRenderedHtml(url, 4000);
-                doc = Jsoup.parse(html);
+
+                // fetchDetails = false pour récupérer 25 offres par appel en 1 seconde sans blocage 429
+                List<JobOffer> pageOffers = parseDocument(doc, false);
+                if (pageOffers.isEmpty()) break;
+
+                allOffers.addAll(pageOffers);
+                Thread.sleep(1000);
             }
-
-            offers = parseDocument(doc, true);
-
+            if (!allOffers.isEmpty()) {
+                return allOffers;
+            }
         } catch (Exception e) {
-            // On ne lance pas encore d'exception : on laisse le fallback prendre le relais
             System.err.println("Erreur scraping en ligne LinkedIn : " + e.getMessage());
         }
 
-        // Si le scraping en ligne a réussi et trouvé des offres, on les retourne
-        if (!offers.isEmpty()) {
-            return offers;
-        }
-
-        // Si offers est vide OU si Jsoup/Selenium ont planté, on charge le fallback
         List<JobOffer> fallbackOffers = loadFallback(FALLBACK_FILE);
         if (!fallbackOffers.isEmpty()) {
             return fallbackOffers;
         }
-
-        throw new ScrapingException("Aucune offre trouvée sur LinkedIn (en ligne et fallback/" + FALLBACK_FILE + ").");
+        throw new ScrapingException("Aucune offre trouvée sur LinkedIn.");
     }
-
     public List<JobOffer> parseHtml(String html) {
         return parseDocument(Jsoup.parse(html), false);
     }

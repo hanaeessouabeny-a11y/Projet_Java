@@ -19,49 +19,54 @@ public class RekruteScraper implements DataCollector {
 
     public static final String DEFAULT_URL = "https://www.rekrute.com/fr/offres.html?clear=1";
     private static final String FALLBACK_FILE = "Rekrute.html";
-    private static final int MAX_OFFERS = 10;
+    private static final int MAX_PAGES = 5;
+    private static final int MAX_OFFERS = 100;
 
     @Override
-    public List<JobOffer> collect(String url) throws ScrapingException {
-        if (url == null || url.isBlank()) {
-            url = DEFAULT_URL;
+    public List<JobOffer> collect(String urlOrKeyword) throws ScrapingException {
+        List<JobOffer> allOffers = new ArrayList<>();
+        String baseUrl;
+
+        if (urlOrKeyword == null || urlOrKeyword.isBlank()) {
+            baseUrl = "https://www.rekrute.com/fr/offres.html?s=1&o=1";
+        } else if (urlOrKeyword.startsWith("http")) {
+            baseUrl = urlOrKeyword;
+        } else {
+            String encoded = java.net.URLEncoder.encode(urlOrKeyword, java.nio.charset.StandardCharsets.UTF_8);
+            baseUrl = "https://www.rekrute.com/fr/offres.html?s=1&o=1&keyword=" + encoded;
         }
 
-        // 1. Tentative en ligne via SeleniumFetcher
         try {
-            String html = SeleniumFetcher.fetchRenderedHtml(url, 6000);
-            List<JobOffer> offers = parseDocument(Jsoup.parse(html));
-            if (!offers.isEmpty()) {
-                return offers;
+            for (int page = 1; page <= MAX_PAGES; page++) {
+                if (allOffers.size() >= MAX_OFFERS) break;
+                String pageUrl = baseUrl + "&p=" + page;
+                Document doc = Jsoup.connect(pageUrl)
+                        .userAgent(USER_AGENT)
+                        .header("Accept-Language", "fr-FR,fr;q=0.9")
+                        .timeout(TIMEOUT)
+                        .get();
+                List<JobOffer> pageOffers = parseDocument(doc);
+                if (pageOffers.isEmpty()) break;
+
+                for (JobOffer offer : pageOffers) {
+                    if (!isDuplicate(allOffers, offer)) {
+                        allOffers.add(offer);
+                    }
+                }
             }
-        } catch (Exception e) {
-            System.err.println("Échec Selenium sur ReKrute (" + e.getMessage() + ") -> Tentative via Jsoup.");
-        }
-
-        // 2. Tentative secondaire via Jsoup
-        try {
-            Document doc = Jsoup.connect(url)
-                    .userAgent(USER_AGENT)
-                    .header("Accept-Language", "fr-FR,fr;q=0.9")
-                    .timeout(TIMEOUT)
-                    .get();
-            List<JobOffer> offers = parseDocument(doc);
-            if (!offers.isEmpty()) {
-                return offers;
+            if (!allOffers.isEmpty()) {
+                return allOffers;
             }
         } catch (Exception e) {
             System.err.println("Échec Jsoup sur ReKrute (" + e.getMessage() + ") -> Bascule sur le fallback local.");
         }
 
-        // 3. Repli automatique sur fallback/Rekrute.html
         List<JobOffer> fallbackOffers = loadFallback(FALLBACK_FILE);
         if (!fallbackOffers.isEmpty()) {
             return fallbackOffers;
         }
-
-        throw new ScrapingException("Aucune offre récupérée sur ReKrute (ni en ligne, ni depuis fallback/" + FALLBACK_FILE + ").");
+        throw new ScrapingException("Aucune offre récupérée sur ReKrute.");
     }
-
     @Override
     public List<JobOffer> parseHtml(String html) {
         return parseDocument(Jsoup.parse(html));

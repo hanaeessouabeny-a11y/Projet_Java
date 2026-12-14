@@ -1,5 +1,7 @@
 package collector;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,20 +19,25 @@ import model.JobOffer;
  */
 public class AnapecScraper implements DataCollector {
 
-    // URL réelle du moteur de recherche d'offres ANAPEC
     public static final String DEFAULT_URL = "https://www.anapec.org/sigec-app-rv/fr/chercheurs/resultat_recherche/tout:all";
     private static final String FALLBACK_FILE = "Anapec.html";
-    private static final int MAX_OFFERS = 10;
+    private static final int MAX_OFFERS = 100;
 
     @Override
-    public List<JobOffer> collect(String url) throws ScrapingException {
-        if (url == null || url.isBlank() || url.contains("anapec.ma")) {
-            url = DEFAULT_URL;
+    public List<JobOffer> collect(String urlOrKeyword) throws ScrapingException {
+        String targetUrl;
+        if (urlOrKeyword == null || urlOrKeyword.isBlank() || urlOrKeyword.contains("anapec.ma")) {
+            targetUrl = DEFAULT_URL;
+        } else if (urlOrKeyword.startsWith("http")) {
+            targetUrl = urlOrKeyword;
+        } else {
+            String encoded = URLEncoder.encode(urlOrKeyword, StandardCharsets.UTF_8);
+            targetUrl = "https://www.anapec.org/sigec-app-rv/fr/chercheurs/resultat_recherche/motcle:" + encoded + "/tout:all";
         }
 
         // 1. Tentative de récupération en ligne via Selenium
         try {
-            String html = SeleniumFetcher.fetchRenderedHtml(url, 8000);
+            String html = SeleniumFetcher.fetchRenderedHtml(targetUrl, 6000);
             List<JobOffer> offers = parseDocument(Jsoup.parse(html), false);
             if (!offers.isEmpty()) {
                 return offers;
@@ -55,14 +62,12 @@ public class AnapecScraper implements DataCollector {
 
     private List<JobOffer> parseDocument(Document doc, boolean fetchDetails) {
         List<JobOffer> offers = new ArrayList<>();
-        // Cible directement le tableau des résultats #myTable
         Elements rows = doc.select("table#myTable tbody tr, table.tablesorter tbody tr");
 
         for (Element row : rows) {
             if (offers.size() >= MAX_OFFERS) break;
 
             Elements cols = row.select("td");
-            // Le tableau ANAPEC contient exactement 7 colonnes (indices 0 à 6)
             if (cols.size() < 7) {
                 continue;
             }
@@ -86,7 +91,6 @@ public class AnapecScraper implements DataCollector {
                 city = "Maroc";
             }
 
-            // Description enrichie avec les métadonnées disponibles sur la ligne
             String description = title + " - Lieu : " + city
                     + " | Postes disponibles : " + nbPostes
                     + " | Réf : " + ref + " (" + date + ")";

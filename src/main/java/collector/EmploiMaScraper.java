@@ -15,21 +15,43 @@ import model.JobOffer;
 
 public class EmploiMaScraper implements DataCollector {
 
-    public static final String DEFAULT_URL = "https://www.emploi.ma/recherche-jobs-maroc?f%5B0%5D=im_field_offre_metiers%3A31";
+    public static final String DEFAULT_URL = "https://www.emploi.ma/recherche-jobs-maroc";
     private static final String FALLBACK_FILE = "Emploi.ma.html";
-    private static final int MAX_OFFERS = 20;
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+    private static final int MAX_PAGES = 5;
+    private static final int MAX_OFFERS = 100;
 
     @Override
-    public List<JobOffer> collect(String url) throws ScrapingException {
-        if (url == null || url.isBlank()) {
-            url = DEFAULT_URL;
+    public List<JobOffer> collect(String urlOrKeyword) throws ScrapingException {
+        List<JobOffer> allOffers = new ArrayList<>();
+        String baseUrl;
+
+        if (urlOrKeyword == null || urlOrKeyword.isBlank()) {
+            baseUrl = DEFAULT_URL + "?";
+        } else if (urlOrKeyword.startsWith("http")) {
+            baseUrl = urlOrKeyword + (urlOrKeyword.contains("?") ? "&" : "?");
+        } else {
+            String encoded = java.net.URLEncoder.encode(urlOrKeyword, java.nio.charset.StandardCharsets.UTF_8);
+            baseUrl = DEFAULT_URL + "?search_api_views_fulltext=" + encoded + "&";
         }
+
         try {
-            String html = SeleniumFetcher.fetchRenderedHtml(url, 6000);
-            List<JobOffer> offers = parseDocument(Jsoup.parse(html), true);
-            if (!offers.isEmpty()) {
-                return offers;
+            for (int page = 0; page < MAX_PAGES; page++) {
+                if (allOffers.size() >= MAX_OFFERS) break;
+                String pageUrl = baseUrl + "page=" + page;
+                String html = SeleniumFetcher.fetchRenderedHtml(pageUrl, 4000);
+                // fetchDetails = false pour aller 10x plus vite tout en gardant le résumé complet
+                List<JobOffer> pageOffers = parseDocument(Jsoup.parse(html), false);
+                if (pageOffers.isEmpty()) break;
+
+                for (JobOffer offer : pageOffers) {
+                    if (!isDuplicate(allOffers, offer)) {
+                        allOffers.add(offer);
+                    }
+                }
+            }
+            if (!allOffers.isEmpty()) {
+                return allOffers;
             }
         } catch (Exception e) {
             System.err.println("Échec réseau/Selenium sur Emploi.ma (" + e.getMessage() + ") -> Bascule sur le fallback.");
@@ -41,7 +63,6 @@ public class EmploiMaScraper implements DataCollector {
         }
         throw new ScrapingException("Aucune offre trouvée sur Emploi.ma (ni en ligne, ni depuis fallback/" + FALLBACK_FILE + ").");
     }
-
     @Override
     public List<JobOffer> parseHtml(String html) {
         return parseDocument(Jsoup.parse(html), false);
