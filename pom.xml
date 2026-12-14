@@ -1,6 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>ma.jma</groupId>
@@ -11,9 +15,13 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.compiler.release>17</maven.compiler.release>
+
+        <!-- Classe principale par défaut -->
+        <exec.mainClass>ScrapingAndNlpTest</exec.mainClass>
     </properties>
 
     <dependencies>
+
         <!-- Pilote JDBC MySQL -->
         <dependency>
             <groupId>com.mysql</groupId>
@@ -28,21 +36,21 @@
             <version>1.17.2</version>
         </dependency>
 
-        <!-- Weka pour la classification Machine Learning -->
+        <!-- Weka pour le Machine Learning -->
         <dependency>
             <groupId>nz.ac.waikato.cms.weka</groupId>
             <artifactId>weka-stable</artifactId>
             <version>3.8.6</version>
         </dependency>
 
-        <!-- JFreeChart pour les graphiques statistiques -->
+        <!-- JFreeChart pour les graphiques -->
         <dependency>
             <groupId>org.jfree</groupId>
             <artifactId>jfreechart</artifactId>
             <version>1.5.4</version>
         </dependency>
 
-        <!-- JUnit 5 pour les tests unitaires dans src/test/java -->
+        <!-- JUnit 5 pour les tests -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -64,16 +72,41 @@
             <version>4.27.0</version>
         </dependency>
 
-        <!-- Gestion automatique du ChromeDriver selon ta version de Chrome -->
+        <!-- Gestion automatique du ChromeDriver -->
         <dependency>
             <groupId>io.github.bonigarcia</groupId>
             <artifactId>webdrivermanager</artifactId>
             <version>5.9.2</version>
         </dependency>
+
+        <!-- DJL : bibliothèque pour utiliser les modèles IA -->
+        <dependency>
+            <groupId>ai.djl</groupId>
+            <artifactId>api</artifactId>
+            <version>0.27.0</version>
+        </dependency>
+
+        <!-- Moteur PyTorch -->
+        <dependency>
+            <groupId>ai.djl.pytorch</groupId>
+            <artifactId>pytorch-engine</artifactId>
+            <version>0.27.0</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Support des modèles Hugging Face -->
+        <dependency>
+            <groupId>ai.djl.huggingface</groupId>
+            <artifactId>tokenizers</artifactId>
+            <version>0.27.0</version>
+        </dependency>
+
     </dependencies>
 
     <build>
         <plugins>
+
+            <!-- Compilation Java -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -84,23 +117,23 @@
                 </configuration>
             </plugin>
 
+            <!-- Exécution des classes Java -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.6.3</version>
                 <configuration>
-                    <executable>java</executable>
-                    <arguments>
-                        <argument>-Dfile.encoding=UTF-8</argument>
-                        <argument>-Dstdout.encoding=UTF-8</argument>
-                        <argument>-Dstderr.encoding=UTF-8</argument>
-                        <argument>-classpath</argument>
-                        <classpath/>
-                        <!-- Remplacez ci-dessous par le nom exact de votre classe de test -->
-                        <argument>ScrapingAndNlpTest</argument>
-                    </arguments>
+                    <mainClass>${exec.mainClass}</mainClass>
+                    <systemProperties>
+                        <systemProperty>
+                            <key>file.encoding</key>
+                            <value>UTF-8</value>
+                        </systemProperty>
+                    </systemProperties>
                 </configuration>
             </plugin>
+
         </plugins>
     </build>
+
 </project>
